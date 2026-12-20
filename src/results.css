@@ -1,0 +1,310 @@
+#reveal {
+  width: min(94%, 650px);
+  margin-top: 6px;
+}
+#reveal .revealIntro {
+  margin: 0 auto 15px;
+}
+.comparison {
+  --chart-green: #087754;
+  --chart-tint: #def3e4;
+  --chart-track: #e1eadc;
+  --chart-stripe: #a9dfb5;
+  color: var(--body);
+  background: var(--panel);
+  border: 2px solid var(--tile-border);
+  box-shadow: 0 5px 0 var(--tile-border);
+  border-radius: 26px;
+  container-type: inline-size;
+  text-align: left;
+  overflow: hidden;
+}
+@media (prefers-color-scheme: dark) {
+  .comparison {
+    --chart-green: #83e3ad;
+    --chart-tint: #1b4d3c;
+    --chart-track: #315746;
+    --chart-stripe: #174333;
+  }
+}
+.resultPad {
+  padding: clamp(16px, 5cqw, 26px);
+}
+.resultPad + .resultPad {
+  border-top: 1px solid var(--line);
+}
+.resultTag {
+  font-size: 0.78rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--heading);
+}
+#reveal .comparison #headline {
+  margin: 9px 0 8px;
+  font-size: clamp(1.8rem, 7.9cqw, 2.6rem);
+  line-height: 1.07;
+  color: var(--heading);
+  text-wrap: balance;
+  letter-spacing: -0.045em;
+}
+.comparison .gap {
+  background: var(--chart-tint);
+}
+#reveal .gap #headline {
+  color: var(--accent);
+  font-size: clamp(1.85rem, 11cqw, 3.2rem);
+}
+.comparison p {
+  font-size: 1.04rem;
+  line-height: 1.43;
+}
+.comparison b {
+  font-weight: 800;
+}
+.comparison h2 {
+  margin: 0 0 6px;
+  font-weight: 850;
+  font-size: 1.18rem;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--heading);
+}
+.resultBadge {
+  display: inline-block;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  margin-top: 11px;
+  padding: 4px 10px;
+}
+.comparison .chartHelp {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.comparison .chartHelp:empty {
+  display: none;
+}
+.comparison .barRow {
+  color: var(--heading);
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 0 7px;
+  font-size: 1rem;
+  line-height: 1.3;
+  font-weight: 650;
+}
+.comparison div.barRow {
+  margin-top: 5px;
+}
+.barName {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3px 10px;
+  flex-wrap: wrap;
+}
+.barName b {
+  font-variant-numeric: tabular-nums;
+}
+.barRow[aria-pressed="true"] .barName {
+  font-weight: 850;
+  color: var(--accent);
+}
+.comparison .barRow:hover .barName > span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.comparison button.barRow:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.comparison button.barRow {
+  min-height: 48px;
+}
+.dollarTrack,
+.personalFill,
+.medianFill,
+.origin {
+  display: block;
+  border-radius: 12px;
+}
+.dollarTrack {
+  background: var(--chart-track);
+  position: relative;
+  height: 14px;
+  margin-top: 5px;
+}
+.personalFill,
+.medianFill,
+.origin,
+.dollarTrack .striped {
+  position: absolute;
+  height: 100%;
+  top: 0;
+}
+.personalFill {
+  background: var(--action);
+  box-shadow: inset 0 0 0 1.5px #16432e;
+}
+.medianFill {
+  background: var(--chart-green);
+  overflow: hidden;
+}
+.origin {
+  border-left: 2px solid var(--heading);
+  top: -2px;
+  height: 18px;
+}
+.striped {
+  background: repeating-linear-gradient(
+    125deg,
+    var(--chart-stripe) 0 3px,
+    var(--chart-green) 3px 6px
+  );
+  border-right: 2px solid var(--chart-green);
+}
+.dollarTrack .striped {
+  right: 0;
+}
+.chartKey {
+  margin-top: 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.chartKey span {
+  flex: none;
+  width: 19px;
+  height: 12px;
+  border-radius: 3px;
+}
+.resultFoot p + p {
+  margin-top: 12px;
+}
+.bracketMap {
+  margin: 20px auto;
+}
+.rankFlag {
+  position: relative;
+  padding: 54px 0 14px;
+  color: var(--chart-green);
+}
+.littleCoin {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  width: 56px;
+}
+.rankFlag span {
+  display: block;
+  position: relative;
+  text-align: center;
+  width: min(100%, 13.5em);
+  font-weight: 850;
+  font-size: clamp(0.8rem, 4cqw, 0.98rem);
+  text-wrap: balance;
+  transform: translateX(-50%);
+  color: var(--heading);
+}
+.rankFlag i {
+  position: absolute;
+  bottom: -7px;
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top: 10px solid var(--heading);
+}
+.bracketBands {
+  display: grid;
+  grid-template-columns: 30fr 40fr 30fr;
+  border: 2px solid var(--tile-border);
+  border-radius: 13px;
+  overflow: hidden;
+  background: var(--chart-tint);
+}
+.bracketBands div {
+  text-align: center;
+  padding: 13px 0;
+  line-height: 1.3;
+  font-size: clamp(0.8rem, 4.4cqw, 1.03rem);
+  font-weight: 800;
+}
+.bracketBands div + div {
+  border-left: 1.5px solid var(--tile-border);
+}
+.bracketBands .activeBand {
+  background: var(--action);
+  color: var(--ink);
+}
+.bracketBands small {
+  display: block;
+  font-size: 0.9em;
+  font-weight: 650;
+}
+.midLabel {
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.93rem;
+}
+.midLabel:before {
+  content: "";
+  display: block;
+  width: 2px;
+  height: 17px;
+  background: var(--heading);
+  margin: auto auto 4px;
+}
+.wealthWhy {
+  border-radius: 16px;
+  background: var(--chart-tint);
+  border: 1px solid var(--line);
+  padding: 14px 17px;
+}
+.wealthWhy p {
+  font-size: 1rem;
+}
+.moneyRows {
+  margin: 4px auto 16px;
+}
+.moneyRows div {
+  padding: 11px 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.moneyRows dd {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  margin: 0;
+}
+.moneyRows .youRow {
+  color: var(--accent);
+  font-weight: 850;
+}
+@media (forced-colors: active) {
+  .dollarTrack,
+  .bracketBands .activeBand {
+    outline: 1px solid CanvasText;
+  }
+  .personalFill,
+  .medianFill {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .striped {
+    outline: 1px solid Canvas;
+  }
+  .bracketBands .activeBand {
+    border-bottom: 5px solid Highlight;
+  }
+}
+.comparison .gap p {
+  text-wrap: balance;
+}

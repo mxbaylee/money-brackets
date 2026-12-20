@@ -10,6 +10,14 @@ These screens use a fictional household in Dayton, Ohio. The layout follows the 
 | --- | --- | --- |
 | ![Five class choices and a direct route to the calculator](entry.png) | ![The sample household earns 2.3 times the Dayton median](local.png) | ![Splitting the same income between two adults gives a middle national and upper world result](world.png) |
 
+## Two ways to read a result
+
+Income bars compare the same dollar amount with each area’s median, starting with the closest confirmed area. Selecting a row updates the difference and bracket. A striped end shows where the median could fall inside a Census group.
+
+For family wealth, the marker shows the estimated share of U.S. families with less net worth. Here $105,000 falls near the 38th percentile. It is in the middle 40% and below the $216,100 median. The median is a reference point, and the bracket describes a range.
+
+![Family wealth chart with a marker inside the middle bracket and below the median](wealth.png)
+
 ## What someone should be able to do
 
 1. Choose Income or Net Worth. Describe yourself as lower, lower middle, middle, upper middle or upper class, or go straight to the calculator. All five choices have large targets. The intermediate choices have less visual emphasis.

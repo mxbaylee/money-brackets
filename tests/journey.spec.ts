@@ -28,7 +28,7 @@ test("local, world, preview and clean recipient", async ({ page, context }) => {
   const count = requests.length;
   await page.click(".answers button:nth-child(3)");
   await sample(page, "dayton");
-  await expect(page.locator("#headline")).toContainText("Upper in Dayton");
+  await expect(page.locator("#incomeBracket")).toContainText("Upper in Dayton");
   await expect(page.locator("#areas button")).toHaveCount(4);
   await expect(page.locator(".gap")).toContainText("2.3");
   await page.click("#reflect");
@@ -143,7 +143,7 @@ test("ZIP spanning counties and uncertain bracket", async ({ page }) => {
   await expect(page.locator("#validation")).not.toBeEmpty();
   await page.selectOption("#areaPick", "skip");
   await page.click("#moneyForm .go");
-  await expect(page.locator("#headline")).toContainText("Middle or upper");
+  await expect(page.locator("#incomeBracket")).toContainText("Middle or upper");
   await check(page);
   await page.click("#reveal [data-edit]");
   await page.fill("#searchBox", "42223");
@@ -174,7 +174,7 @@ test("state ambiguity and Back preserve the financial drafts", async ({
 test("old editions keep original labels and unknown or ZIP-bearing links fail closed", async ({
   page,
 }) => {
-  await page.route("**/data/editions.json", async (route) => {
+  await page.route("**/data/editions.json*", async (route) => {
     const response = await route.fetch();
     const catalog = await response.json();
     catalog.editions["2001.1"] = {
@@ -223,4 +223,86 @@ test("98122 includes Seattle automatically, while 98065 offers an optional place
   await optional.check();
   await page.click("#moneyForm .go");
   await expect(page.locator("#areas")).toContainText("Snoqualmie");
+});
+
+test("income bars and family wealth map explain the same dollar amount privately", async ({
+  page,
+}) => {
+  await ready(page);
+  await page.click("#skip");
+  await page.fill("#searchBox", "98122");
+  await page.keyboard.press("Enter");
+  await page.click("[value=individual]");
+  await page.fill("#amount", "105000");
+  await page.click("#moneyForm .go");
+  await expect(page.locator("#headline")).toHaveText("$40k–$50k");
+  await expect(page.locator("#headline")).toHaveAccessibleDescription(
+    /105,000.*98122.*above.*Middle or upper/i,
+  );
+  await expect(page.locator("#areas button").first()).toContainText(
+    "$55k–$65k",
+  );
+  await expect(page.locator("#caution")).toContainText("$100,000 or more");
+  await expect(page.locator("#areas .striped")).toHaveCount(5);
+  await check(page);
+  const us = page.locator("#areas button").last();
+  await us.focus();
+  await page.keyboard.press("Enter");
+  await expect(us).toBeFocused();
+  await expect(page.locator("#headline")).toHaveText("$70k–$75k");
+  await expect(page.locator("#gapDetail")).toContainText("3–3.5×");
+  await page.click("#reflect");
+  await expect(page.locator(".c-gap")).toContainText("$70k–$75k");
+  await page.click("#backResult");
+  await page.click("[data-tab=wealth]");
+  await expect(page.locator("#amount")).toHaveValue("");
+  await page.fill("#amount", "105000");
+  await page.click("#moneyForm .go");
+  await expect(page.locator("#headline")).toContainText(
+    "Middle bracket, below the median",
+  );
+  await expect(page.locator("#wealthSummary")).toContainText("38 in 100");
+  await expect(page.locator(".rankFlag")).toContainText("38th percentile");
+  await expect(page.locator(".activeBand")).toContainText("Middle");
+  await expect(page.locator(".moneyRows")).toContainText("$216,100");
+  await expect(page.locator(".resultFoot")).toContainText("$111,100 below");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await check(page);
+  await page.click("#directShare");
+  await expect(page.locator("#asFriend")).toHaveAttribute(
+    "href",
+    /#\/c\/\d{4}\.\d+\/f\/nM$/,
+  );
+  await page.keyboard.press("Escape");
+  await page.click("#reveal [data-clear]");
+  await expect(page.locator("#comparison")).toBeEmpty();
+});
+test("wealth handles the median, uncertain cutoffs and both tails at phone width", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await ready(page);
+  await page.click("#skip");
+  await page.click("[data-tab=wealth]");
+  await page.fill("#searchBox", "98122");
+  await page.keyboard.press("Enter");
+  for (const [value, heading] of [
+    ["216100", "at the median"],
+    ["55200", "Lower or middle"],
+    ["-250000", "Lower bracket"],
+    ["99999999", "Upper bracket"],
+  ]) {
+    await page.fill("#amount", value);
+    await page.click("#moneyForm .go");
+    await expect(page.locator("#headline")).toContainText(heading);
+    await expect(page.locator(".activeBand")).toHaveCount(
+      value === "55200" ? 2 : 1,
+    );
+    expect(
+      await page
+        .locator(".comparison")
+        .evaluate((e) => e.scrollWidth <= e.clientWidth + 1),
+    ).toBe(true);
+    await page.click("#reveal [data-edit]");
+  }
 });

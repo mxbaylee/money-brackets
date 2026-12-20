@@ -1,8 +1,12 @@
 # Data release guide
 
-[Edition 2026.2](https://github.com/mxbaylee/money-brackets/tree/data-2026.2) was published on December 20, 2026. The edition date, the period an estimate represents and the last time downloads were checked have different meanings.
+[Edition 2026.3](https://github.com/mxbaylee/money-brackets/tree/data-2026.3) was published on December 20, 2026. The edition date, the period an estimate represents and the last time downloads were checked have different meanings.
 
-Edition 2026.2 adds a flag for ZIP areas whose entire land area is in one matching place. The browser includes that place automatically. For a single partial match, the visitor can opt in. Edition 2026.1 links keep the original results. Income and wealth thresholds are unchanged.
+Edition 2026.3 adds median income groups and weighted family wealth ranks. It preserves all published bracket labels and cutoffs. For each ACS distribution we find the first income band where the cumulative share reaches 50%. The income chart stripes that band, with no interpolation. Open-ended medians use a one-sided comparison when possible. For households a usable published B19013 median takes priority.
+
+The wealth builder stores weighted quantiles at 0.5%, 1.5%, through 99.5%. Counting thresholds strictly below the submitted amount approximates the percentage of families with less net worth, rounded to a whole point. Retain repeated thresholds so families tied with the visitor stay out of that count. The bracket uses the separate estimates for the 30th and 70th percentiles before rounding. The rank stays on the visitor’s device.
+
+Edition 2026.2 added a flag for ZIP areas whose entire land area is in one matching place. The browser includes that place automatically. For a single partial match, the visitor can opt in. Edition 2026.1 links keep the original results. Income and wealth thresholds are unchanged.
 
 ## Definitions and coverage
 

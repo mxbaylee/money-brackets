@@ -1,7 +1,10 @@
+import { mountResults } from "./Results.tsx";
+import { difference, medianLabel } from "./comparisons.ts";
 import { mountOverlap } from "./Overlap.tsx";
 import { createIndex, normalize, DAYTON, SEATTLE, US } from "./places.ts";
 import {
   estimate,
+  medianBounds,
   bracket,
   familyBracket,
   rangeBins,
@@ -39,7 +42,7 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
   // WebKit can leave focus on the previous field after a pointer click.
   // Give native dialogs a return target and radio groups an arrow-key origin.
   all(
-    '[data-guide], #coverage, #preview, #directShare, #worldShare, #world, #jumpWorld, #globalOnly, #worldEdit, #thoughtWorld, input[type="radio"]',
+    '[data-guide], #coverage, #preview, #directShare, #worldShare, #world, #globalOnly, #worldEdit, #thoughtWorld, input[type="radio"]',
   ).forEach((control) => {
     control.addEventListener("click", () =>
       control.focus({ preventScroll: true }),
@@ -128,6 +131,9 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     manualCurrency = false,
     drafts = {},
     viewed = false;
+  const renderResult = mountResults(one("#comparison"), scf, (i) => {
+    place = i;
+  });
   let resume = false,
     trip = 0;
   function visit(screen) {
@@ -327,6 +333,7 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     } catch {}
   }
   function erase() {
+    renderResult(null);
     adultShare = null;
     opened = null;
     one("#shownCard").replaceChildren();
@@ -347,11 +354,6 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     for (const key of [
       "echo",
       "sampleSum",
-      "areas",
-      "caution",
-      "balanceTitle",
-      "balanceNote",
-      "headline",
       "worldQuestion",
       "reuseYes",
       "response",
@@ -366,12 +368,11 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
       "locations",
     ])
       one("#" + key).replaceChildren();
-    all(
-      ".ledger,.recipient strong,.c-gap strong,.c-gap p,.c-gap small,.gap>*",
-    ).forEach((el) => el.replaceChildren());
+    all(".recipient strong,.c-gap strong,.c-gap p,.c-gap small").forEach((el) =>
+      el.replaceChildren(),
+    );
     one("#echo").hidden = true;
     scenario(0);
-    delete document.body.dataset.sample;
   }
   function reset() {
     identity = "";
@@ -631,7 +632,7 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     return {
       key,
       name: areaName(key),
-      median: u === "individual" ? null : (acs.rows[key]?.[0] ?? null),
+      bounds: medianBounds(acs, key, u),
       ...estimate(acs, key, value, u),
     };
   }
@@ -682,16 +683,15 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
         "</p>";
       copy += order()
         .map((k, i) => {
-          const a = acs.rows[k],
-            r = ranges(k, u);
+          const r = ranges(k, u);
           return (
             "<details " +
             (!i ? "open" : "") +
             "><summary>" +
             areaName(k) +
-            (u === "household"
-              ? " · " + money(a?.[0]) + (a?.[0] ? " median" : "")
-              : " · People aged 15+") +
+            (u === "individual" ? " · People aged 15+" : "") +
+            " · Median " +
+            medianLabel(medianBounds(acs, k, u)) +
             "</summary><p>Lower to middle boundary · " +
             r[0] +
             "<br>Middle to upper boundary · " +
@@ -781,51 +781,9 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     else selected.bracket = familyBracket(scf, total);
     display();
   };
-  function selectPlace(i) {
-    place = i;
-    const r = selected.rows[i],
-      v = selected.total;
-    one(".lens").dataset.place = r.key === US ? 2 : i === 0 ? 0 : 1;
-    all("#areas button").forEach((e, k) =>
-      e.setAttribute("aria-pressed", String(k === i)),
-    );
-    const gap = v - r.median,
-      diff = Math.abs(gap),
-      pct = (100 * diff) / r.median;
-    const label = r.key === US ? "U.S." : r.name;
-    one(".gap strong").textContent = r.median
-      ? (Math.round(gap * 100) > 0 ? "+" : "") + money(gap)
-      : r.b;
-    one(".gap span").textContent = r.median
-      ? (Math.round(diff * 100) === 0
-          ? "At the "
-          : v / r.median >= 2
-            ? (v / r.median).toFixed(1) + "× the "
-            : (pct < 1 ? "Under 1" : Math.round(pct)) +
-              "% " +
-              (gap > 0 ? "above" : "below") +
-              " the ") +
-        label +
-        " median"
-      : label +
-        (selected.u === "individual"
-          ? " · Individual income"
-          : " · Household income");
-    one(".gap small").textContent = r.median
-      ? r.b + " · " + money(r.median) + " median"
-      : selected.u === "individual"
-        ? "People aged 15+, including those with no income"
-        : "Median unavailable";
-    one("#caution").setAttribute("role", "status");
-    one("#caution").hidden = !r.reason;
-    one("#caution").textContent = r.reason;
-  }
   function display() {
     const x = selected;
-    document.body.dataset.sample = chosen === DAYTON ? "dayton" : "";
-    one("#contextNote").textContent = wealth
-      ? "Home equity can raise net worth without increasing cash on hand."
-      : "Rent can stretch a budget. The people around us can shape what feels typical.";
+    renderResult(x);
     one("#echo").hidden = !identity;
     one("#echo").textContent = identity
       ? "You chose “" +
@@ -833,9 +791,6 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
         "” for yourself. The comparison below measures " +
         (wealth ? "wealth." : "income.")
       : "";
-    one("#bank").hidden = one(".balance").hidden = !wealth;
-    one(".scape").toggleAttribute("hidden", wealth);
-    one("#loc").hidden = wealth;
     one("#sampleSum").textContent =
       unitName(x.u) +
       " · " +
@@ -848,64 +803,6 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     one("#source").textContent = wealth
       ? "Federal Reserve · SCF 2025"
       : "U.S. Census · ACS 2020–2024";
-    if (wealth) {
-      one("#headline").innerHTML =
-        "<em>" + x.bracket + "</em> net worth bracket in the U.S.";
-      one("#balanceTitle").textContent =
-        x.total < 0 ? "More debt than assets" : "Snapshot of family wealth";
-      one(".ledger").innerHTML = [
-        ["Net worth in USD", x.total],
-        ["Estimated U.S. median", scf.pooled[1]],
-        ["Difference", x.total - scf.pooled[1]],
-      ]
-        .map(
-          ([l, n]) =>
-            "<div><span>" + l + "</span><b>" + money(n) + "</b></div>",
-        )
-        .join("");
-      one("#balanceNote").textContent =
-        (!reliable(x.bracket)
-          ? "The estimated boundary varies across imputations. Both brackets are possible. "
-          : "") +
-        (x.total < 0
-          ? "Negative net worth means debts exceed assets."
-          : "Assets can include your home and retirement accounts. Debts include your mortgage.") +
-        " This survey supports a national comparison only.";
-      one(".gap strong").textContent = money(x.input, x.code);
-      one(".gap span").textContent = "Family net worth";
-      one(".gap small").textContent = "2025 " + x.code;
-    } else {
-      const first = x.rows[0],
-        last = x.rows.at(-1);
-      one("#headline").innerHTML =
-        (first === last
-          ? ""
-          : "<span><em>" + first.b + "</em> in " + first.name + ".</span> ") +
-        "<span><em>" +
-        last.b +
-        "</em> in the U.S.</span>";
-      one("#compareTitle").textContent =
-        x.u === "individual"
-          ? "Compare with people in…"
-          : "Compare with households in…";
-      const group = one("#areas");
-      group.replaceChildren();
-      x.rows.forEach((r, i) => {
-        const btn = document.createElement("button");
-        btn.innerHTML =
-          '<span class="' +
-          (r.median ? "" : "single") +
-          '">' +
-          r.name +
-          "</span><b>" +
-          r.b +
-          "</b>" +
-          (r.median ? "<small>" + money(r.median) + " median</small>" : "");
-        btn.onclick = () => selectPlace(i);
-        group.append(btn);
-      });
-      selectPlace(0);
-    }
     one("#basis").textContent =
       "Estimated brackets · " +
       (x.code !== "USD"
@@ -958,10 +855,15 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
   one("#reflect").onclick = () => {
     const x = selected;
     const r = wealth
-      ? { name: "United States", key: US, median: scf.pooled[1], b: x.bracket }
+      ? {
+          name: "United States",
+          key: US,
+          bounds: [scf.pooled[1], scf.pooled[1]],
+          b: x.bracket,
+        }
       : x.rows[place];
     const area = r.key === US ? "the U.S." : r.name,
-      gap = x.total - r.median;
+      gap = difference(x.total, r.bounds);
     one("#thoughtLabel").textContent =
       unitName(x.u) + " · " + area + " · " + localYear() + " USD";
     one("#thinkTitle").innerHTML = wealth
@@ -970,31 +872,18 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     one("#lead").textContent = wealth
       ? "Net worth adds up assets and subtracts debt. It can tell a different story from available cash."
       : "Friends and coworkers can shape what feels normal. Rent, debt and care costs can change what an income buys.";
-    one(".c-gap strong").textContent = r.median
-      ? money(Math.abs(gap))
-      : money(x.total);
-    one(".c-gap p").textContent = !r.median
-      ? "a year before tax."
-      : (gap === 0 ? "difference from" : gap > 0 ? "above" : "below") +
-        " the " +
-        (wealth ? "estimated family" : "household") +
-        " median in " +
-        area +
-        ".";
-    one(".c-gap small").textContent = !r.median
-      ? x.u === "individual"
-        ? "We compare your own income with people aged 15 or older, including those with no income."
-        : "The survey does not provide a usable median here."
-      : "Compare " +
+    one(".c-gap strong").textContent = gap.headline;
+    one(".c-gap p").textContent = gap.detail;
+    one(".c-gap small").textContent = r.bounds
+      ? "Compare " +
         money(x.total) +
         " with " +
-        money(r.median) +
+        medianLabel(r.bounds) +
         ". " +
         (wealth
-          ? x.total < 0
-            ? "The balance alone tells us little about cash on hand."
-            : "Some assets can be hard to spend."
-          : "What might change if you had the other income?");
+          ? "Some assets can be hard to spend."
+          : "What might change if you had the other income?")
+      : "Try a wider area for a median estimate.";
     one(".biaslink").hidden = wealth;
     if (r.key !== lastContext) {
       response();
@@ -1488,7 +1377,6 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     ])
       one("#" + id).replaceChildren();
     one("#world span").textContent = "Compare worldwide";
-    one("#jumpWorld").lastChild.textContent = "Compare worldwide →";
     one("#globalOnly").firstChild.textContent = "Compare worldwide ";
   }
   function openPlanet() {
@@ -1584,7 +1472,6 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
         : "Back to " + (wealth ? "family net worth" : x.u + " income");
     one("#planetBias").hidden = wealth;
     one("#world span").textContent = "View world result";
-    one("#jumpWorld").lastChild.textContent = "View world result →";
     one("#globalOnly").firstChild.textContent = "View world result ";
     lastSplit = {
       co,
@@ -1596,10 +1483,7 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     globalModal.close();
     show("planet");
   }
-  one("#globalOnly").onclick =
-    one("#world").onclick =
-    one("#jumpWorld").onclick =
-      openPlanet;
+  one("#globalOnly").onclick = one("#world").onclick = openPlanet;
   one("#closeWorld").onclick = one("#worldNo").onclick = () =>
     globalModal.close();
   one("#worldBack").onclick = () => {

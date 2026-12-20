@@ -1,3 +1,4 @@
+import { difference, medianLabel, scaleFor } from "../src/comparisons.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -5,6 +6,8 @@ import {
   bracket,
   estimate,
   familyBracket,
+  familyRank,
+  medianBounds,
   parseValue,
   type ACS,
   type Countries,
@@ -112,4 +115,48 @@ test("one place can cover all or part of a ZIP area", () => {
       partial.places[0],
     ),
   );
+});
+
+test("individual income ranges and household medians stay distinct", () => {
+  const local = medianBounds(acs, "86000US98122", "individual");
+  assert.deepEqual(local, [55000, 65000]);
+  assert.equal(medianLabel(local), "$55k–$65k");
+  assert.deepEqual(difference(105000, local), {
+    headline: "$40k–$50k",
+    detail: "above the estimated median",
+    relative: "1.6–1.9× the median",
+  });
+  assert.equal(difference(60000, local).headline, "Within the median range");
+  assert.equal(difference(15000, local).headline, "$40k–$50k");
+  assert.equal(difference(15000, local).detail, "below the estimated median");
+  assert.deepEqual(
+    medianBounds(acs, "86000US98122", "household"),
+    [106886, 106886],
+  );
+  assert.equal(
+    difference(105000, medianBounds(acs, US, "individual")).relative,
+    "3–3.5× the median",
+  );
+  assert.equal(
+    difference(216099.999, [216100, 216100]).headline,
+    "At the median",
+  );
+});
+test("open groups and missing data never invent an exact median", () => {
+  assert.equal(difference(20000, [100000, null]).headline, "At least $80,000");
+  assert.equal(difference(105000, [100000, null]).headline, "Median range");
+  assert.equal(difference(105000, [null, 2500]).headline, "Over $102,500");
+  assert.equal(difference(0, null).headline, "Median unavailable");
+  const scale = scaleFor(-10000, [[40000, 90000], [100000, null], null]);
+  assert.deepEqual([-10000, 0, 40000, 90000].map(scale), [0, 10, 50, 100]);
+  assert.equal(scaleFor(0, [null])(0), 0);
+});
+test("SCF weighted rank counts families with less and preserves ties", () => {
+  const scf = data("scf");
+  assert.equal(scf.rankCuts.length, 100);
+  assert.equal(familyRank(scf, 105000), 38);
+  assert.equal(familyRank(scf, 216100), 50);
+  assert.equal(familyRank(scf, -1000000), 0);
+  assert.equal(familyRank(scf, 100000000), 100);
+  assert.equal(familyRank({ ...scf, rankCuts: [-10, 0, 0, 10] }, 0), 1);
 });

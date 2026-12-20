@@ -14,7 +14,7 @@ class ACSMethods(unittest.TestCase):
         # The first band reaches 30%. At the next band's start the rank
         # is exactly 30%, but inside it the rank could reach 70%.
         self.assertEqual(acs.classify([30, 40, 30], [0] * 3, 100, 0),
-                         [100, 0, 1, "ambuu"])
+                         [100, 0, 1, "ambuu", 1])
         self.assertEqual(acs.classify([30, 40, 30], [1] * 3, 100, 0)[3], "aAxBB")
 
     def test_proportion_and_negative_radicand(self):
@@ -34,7 +34,7 @@ class ACSMethods(unittest.TestCase):
         self.assertIsNone(acs.distribution([0] * 4, [0] * 4, groups))
         self.assertIsNone(acs.distribution([0, 10, 4, 6], [0, -222222222, 0, 0], groups))
         self.assertEqual(acs.distribution([0, 10, 4, 6], [0, acs.CONTROLLED, 0, 0], groups),
-                         [10, 0, 1, "amb"])
+                         [10, 0, 1, "amb", 1])
         self.assertIsNone(acs.median(250001, -333333333))
         self.assertIsNone(acs.median(-666666666, -222222222))
 
@@ -62,6 +62,15 @@ class ACSRelease(unittest.TestCase):
         self.assertEqual(self.rows["05000US39113"][0], 66139)
         self.assertEqual(self.rows["04000US39"][0], 71389)
         self.assertEqual(self.rows["86000US98103"][0], 131154)
+
+    def test_individual_median_bins(self):
+        for key, low, high in [('86000US98122', 55000, 65000), ('01000US', 30000, 35000)]:
+            i = self.rows[key][2][4]
+            self.assertEqual(acs.INDIVIDUAL[i:i + 2], [low, high])
+        for _, household, person in self.rows.values():
+            for series in (household, person):
+                if series:
+                    self.assertTrue(series[1] <= series[4] <= series[2])
 
     def test_open_top_band_and_exact_boundary(self):
         # Bellevue's ZIP area puts more than 30% of households in the open

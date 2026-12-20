@@ -86,7 +86,7 @@ def level(share):
 
 
 def classify(counts, variances, total, total_margin):
-    """Return [published total, p30 bin, p70 bin, bracket codes].
+    """Return [published total, p30 bin, p70 bin, bracket codes, median bin].
 
     Code 2*i covers bin i's interior. Code 2*i-1 covers the exact start
     of bin i>0. l/m/u are lower/middle/upper, a and b span adjacent pairs,
@@ -122,7 +122,8 @@ def classify(counts, variances, total, total_margin):
 
     codes = "".join(code((i + 1) // 2, i // 2 + 1) for i in range(2 * size - 1))
     cuts = [next(i for i, v in enumerate(center[1:]) if v >= q) for q in (0.3, 0.7)]
-    return [total, *cuts, codes]
+    middle = next(i for i, v in enumerate(center[1:]) if v >= 0.5)
+    return [total, *cuts, codes, middle]
 
 
 def distribution(estimates, margins, groups):

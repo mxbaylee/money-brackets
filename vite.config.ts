@@ -4,6 +4,11 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 export default defineConfig({
   base: "/money-brackets/",
+  define: {
+    "import.meta.env.VITE_EDITION": JSON.stringify(
+      JSON.parse(readFileSync("public/data/editions.json", "utf8")).current,
+    ),
+  },
   build: { target: "es2022" },
   plugins: [
     {

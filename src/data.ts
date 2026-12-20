@@ -15,19 +15,27 @@ export interface Catalog {
   editions: Record<string, Edition>;
 }
 async function load<T>(path: string): Promise<T> {
-  const url = import.meta.env.BASE_URL + "data/" + path;
+  // Prevent a new chart bundle from picking up cached tables with the old schema.
+  const url = (ext: string) =>
+    import.meta.env.BASE_URL +
+    "data/" +
+    path +
+    "." +
+    ext +
+    "?edition=" +
+    import.meta.env.VITE_EDITION;
   if (
     import.meta.env.PROD &&
     ["geo", "acs"].includes(path) &&
     "DecompressionStream" in window
   ) {
-    const compact = await fetch(url + ".bin", { credentials: "omit" });
+    const compact = await fetch(url("bin"), { credentials: "omit" });
     if (compact.ok && compact.body)
       return new Response(
         compact.body.pipeThrough(new DecompressionStream("gzip")),
       ).json();
   }
-  const response = await fetch(url + ".json", { credentials: "omit" });
+  const response = await fetch(url("json"), { credentials: "omit" });
   if (!response.ok) throw Error("Comparison data unavailable");
   return response.json();
 }
@@ -45,6 +53,8 @@ export async function datasets() {
     !wid.US ||
     !geo.states ||
     !scf.pooled ||
+    scf.rankCuts?.length !== 100 ||
+    acs.rows["01000US"][2]?.[4] == null ||
     !catalog.editions[catalog.current]
   )
     throw Error("Incomplete data");
