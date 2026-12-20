@@ -3,7 +3,10 @@ export type Geo = {
   states: Record<string, [string, string]>;
   counties: Record<string, string>;
   places: Record<string, [string, string[]]>;
-  zctas: Record<string, [string[], string[], string[]]>;
+  zctas: Record<
+    string,
+    [counties: string[], places: string[], states: string[], fullPlace?: true]
+  >;
 };
 export const US = "01000US",
   DAYTON = "16000US3921000",
@@ -106,7 +109,10 @@ export type Extras = { place?: string; county?: string; state?: string };
 export function related(geo: Geo, id: string, selection: Extras = {}) {
   const zip = geo.zctas[id];
   const places = zip?.[1].filter((p) => geo.places[p]) || [];
-  const place = places.includes(selection.place || "") ? selection.place : "";
+  const fullPlace = zip?.[3] && places.length === 1 ? places[0] : "";
+  const place =
+    fullPlace ||
+    (places.includes(selection.place || "") ? selection.place : "");
   const countyList = geo.places[place || id]?.[1];
   let counties = (zip?.[0] || countyList || []).filter((c) => geo.counties[c]);
   if (place && countyList?.length)
@@ -129,7 +135,7 @@ export function related(geo: Geo, id: string, selection: Extras = {}) {
         ? selection.state
         : "";
   return {
-    places,
+    places: fullPlace ? [] : places,
     counties,
     states,
     order: Array.from(

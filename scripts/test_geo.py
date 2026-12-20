@@ -22,9 +22,9 @@ class Geography(unittest.TestCase):
         self.assertEqual(self.index["states"]["04000US72"], ["Puerto Rico", "PR"])
         self.assertEqual(self.zips["86000US00601"][2], ["04000US72"])
         self.assertEqual(self.zips["86000US20001"],
-                         [["05000US11001"], ["16000US1150000"], ["04000US11"]])
+                         [["05000US11001"], ["16000US1150000"], ["04000US11"], True])
         self.assertEqual(self.zips["86000US98103"],
-                         [["05000US53033"], ["16000US5363000"], ["04000US53"]])
+                         [["05000US53033"], ["16000US5363000"], ["04000US53"], True])
 
     def test_index_matches_acs_release(self):
         rows = json.loads(geo.OUTPUT.with_name("acs.json").read_text(encoding="utf-8"))["rows"]
@@ -52,7 +52,10 @@ class Geography(unittest.TestCase):
             for county in linked:
                 self.assertIn(county, counties)
                 self.assertEqual(county[7:9], key[7:9])
-        for key, (linked, options, states) in self.zips.items():
+        for key, (linked, options, states, *contained) in self.zips.items():
+            if contained:
+                self.assertEqual(contained, [True])
+                self.assertEqual(len(options), 1)
             self.assertRegex(key, r"^86000US[0-9]{5}$")
             self.assertTrue(linked and set(linked) <= counties.keys())
             self.assertEqual(states, sorted({"04000US" + c[7:9] for c in linked}))
@@ -63,11 +66,11 @@ class Geography(unittest.TestCase):
     def test_water_only_and_incomplete_records(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "sample.txt"
-            path.write_text("GEOID_ZCTA5_20|GEOID_PLACE_20|NAMELSAD_PLACE_20|AREALAND_PART\n"
+            path.write_text("GEOID_ZCTA5_20|GEOID_PLACE_20|NAMELSAD_PLACE_20|AREALAND_PART|AREALAND_ZCTA5_20\n"
                             "01001|2500001|Example|0\n01001|||27\n|2500001|Example|22\n"
-                            "01001|2500002|Sample|1\n", encoding="utf-8")
+                            "01001|2500002|Sample|1|28\n01002|2500003|Whole|12|12\n", encoding="utf-8")
             self.assertEqual(list(geo.overlaps(path, "place")),
-                             [("86000US01001", "2500002", "Sample")])
+                             [("86000US01001", "2500002", "Sample", False), ("86000US01002", "2500003", "Whole", True)])
 
 
 if __name__ == "__main__":

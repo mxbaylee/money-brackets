@@ -16,22 +16,42 @@ export function mountOverlap(
   const fields = () => {
     const { places, counties, states } = groups();
     const fields: [keyof Extras, string, string[]][] = [];
-    if (places.length) fields.push(["place", "City or place", places]);
+    if (places.length > 1) fields.push(["place", "City or place", places]);
     if (counties.length > 1) fields.push(["county", "County", counties]);
     if (states.length > 1) fields.push(["state", "State", states]);
-    return fields;
+    return { options: fields, partial: places.length === 1 ? places[0] : "" };
   };
   const render = () => {
-    const options = fields();
-    target.hidden = hide || !options.length;
+    const { options, partial } = fields();
+    target.hidden = hide || (!partial && !options.length);
     flushSync(() =>
       root.render(
         target.hidden ? null : (
           <>
-            <p className="helper">
-              Geographic boundaries overlap. Choose only the areas that apply to
-              you.
-            </p>
+            {partial && (
+              <label className="partialPlace">
+                <input
+                  type="checkbox"
+                  checked={choice.place === partial}
+                  onChange={(e) => {
+                    choice = e.target.checked ? { place: partial } : {};
+                    clear();
+                    render();
+                  }}
+                />
+                <span>
+                  Include {names[partial]}
+                  <small>
+                    Only part of this ZIP area is in {names[partial]}.
+                  </small>
+                </span>
+              </label>
+            )}
+            {options.length > 0 && (
+              <p className="helper">
+                More than one area matches. Choose the ones that apply to you.
+              </p>
+            )}
             {options.map(([key, label, ids]) => (
               <label key={key}>
                 {label}

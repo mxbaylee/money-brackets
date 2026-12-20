@@ -1,6 +1,8 @@
 # Data release guide
 
-[Edition 2026.1](https://github.com/mxbaylee/money-brackets/tree/data-2026.1) was published on December 20, 2026. The edition date, the period an estimate represents and the last time downloads were checked have different meanings.
+[Edition 2026.2](https://github.com/mxbaylee/money-brackets/tree/data-2026.2) was published on December 20, 2026. The edition date, the period an estimate represents and the last time downloads were checked have different meanings.
+
+Edition 2026.2 adds a flag for ZIP areas whose entire land area is in one matching place. The browser includes that place automatically. For a single partial match, the visitor can opt in. Edition 2026.1 links keep the original results. Income and wealth thresholds are unchanged.
 
 ## Definitions and coverage
 

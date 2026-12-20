@@ -4377,3 +4377,23 @@ body:is(
 body:has(dialog[open]) #locationMenu {
   display: none;
 }
+
+#overlap .partialPlace {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+#overlap .partialPlace input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+#overlap .partialPlace small {
+  display: block;
+  color: var(--muted);
+  font-weight: 550;
+  font-size: 15px;
+}

@@ -455,14 +455,7 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
       (el.onclick = () => {
         const [area, amt] = examples[el.dataset.id];
         if (!wealth || countryFor(chosen) !== "US")
-          setLocation(
-            area,
-            area === DAYTON
-              ? { county: "05000US39113" }
-              : area === SEATTLE
-                ? { place: "16000US5363000" }
-                : {},
-          );
+          setLocation(area, area === DAYTON ? { county: "05000US39113" } : {});
         drafts[metricName()] = {
           raw: amt.toLocaleString("en-US"),
           currency: "USD",

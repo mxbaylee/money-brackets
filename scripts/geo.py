@@ -52,7 +52,8 @@ def overlaps(path, kind):
             code = row["GEOID_ZCTA5_20"]
             area = row[f"GEOID_{kind.upper()}_20"]
             if code and area and int(row["AREALAND_PART"]) > 0:
-                yield "86000US" + code, area, row[f"NAMELSAD_{kind.upper()}_20"]
+                full_land = int(row["AREALAND_PART"]) == int(row["AREALAND_ZCTA5_20"])
+                yield "86000US" + code, area, row[f"NAMELSAD_{kind.upper()}_20"], full_land
 
 
 def build(files):
@@ -93,23 +94,29 @@ def build(files):
         if not record[1] or not place_counties[place] <= counties.keys():
             raise ValueError(f"Missing ACS county relationship for {place}")
 
-    for zcta, code, _ in overlaps(files["county"], "county"):
+    for zcta, code, _, _ in overlaps(files["county"], "county"):
         if zcta in zctas and not code.startswith("09"):
             zctas[zcta][0].add("05000US" + code)
-    for zcta, code, name in overlaps(files["cousub"], "cousub"):
+    for zcta, code, name, _ in overlaps(files["cousub"], "cousub"):
         if zcta in zctas and code.startswith("09"):
             zctas[zcta][0].add(ct_towns[code[5:], name])
-    for zcta, code, _ in overlaps(files["place"], "place"):
+    # A single listed place can still leave unincorporated land outside it.
+    contained = set()
+    for zcta, code, _, full_land in overlaps(files["place"], "place"):
         # A few 2020 place codes no longer exist. Never guess a replacement.
         place = "16000US" + code
         # Two historical links have no common county in the current ACS.
         if zcta in zctas and place in places and zctas[zcta][0] & place_counties[place]:
             zctas[zcta][1].add(place)
+            if full_land:
+                contained.add(zcta)
     for zcta, (county_ids, place_ids) in zctas.items():
         if not county_ids or not county_ids <= counties.keys():
             raise ValueError(f"Unresolved county for {zcta}")
         state_ids = {"04000US" + code[7:9] for code in county_ids}
         zctas[zcta] = [sorted(county_ids), sorted(place_ids), sorted(state_ids)]
+        if zcta in contained and len(place_ids) == 1:
+            zctas[zcta].append(True)
 
     return dict(states=states, counties=counties, places=places, zctas=zctas)
 

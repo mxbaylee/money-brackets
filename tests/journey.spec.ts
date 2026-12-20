@@ -196,3 +196,31 @@ test("old editions keep original labels and unknown or ZIP-bearing links fail cl
     await expect(page.locator("#invalidInvite")).toBeVisible();
   }
 });
+
+test("98122 includes Seattle automatically, while 98065 offers an optional place", async ({
+  page,
+}) => {
+  await ready(page);
+  await page.click("#skip");
+  await page.fill("#searchBox", "98122");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#overlap")).toBeHidden();
+  await page.click("[value=household]");
+  await page.fill("#amount", "105000");
+  await page.click("#moneyForm .go");
+  await expect(page.locator("#areas button")).toHaveCount(5);
+  await expect(page.locator("#areas button").nth(1)).toContainText("Seattle");
+  await page.click("#reveal [data-edit]");
+  await page.fill("#searchBox", "98065");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#overlap select")).toHaveCount(0);
+  const optional = page.getByRole("checkbox", { name: /Include Snoqualmie/ });
+  await expect(optional).not.toBeChecked();
+  await check(page);
+  await page.click("#moneyForm .go");
+  await expect(page.locator("#areas")).not.toContainText("Snoqualmie");
+  await page.click("#reveal [data-edit]");
+  await optional.check();
+  await page.click("#moneyForm .go");
+  await expect(page.locator("#areas")).toContainText("Snoqualmie");
+});

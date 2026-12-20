@@ -93,3 +93,23 @@ test("converted thresholds tolerate machine roundoff", () => {
   assert.equal(bracket(25815.599999999995, [low, 100000]), "Lower or middle");
   assert.equal(bracket(low - 0.01, [low, 100000]), "Lower");
 });
+
+test("one place can cover all or part of a ZIP area", () => {
+  const full = related(geo, "86000US98122");
+  assert.deepEqual(full.places, []);
+  assert.deepEqual(full.order, [
+    "86000US98122",
+    "16000US5363000",
+    "05000US53033",
+    "04000US53",
+    US,
+  ]);
+  const partial = related(geo, "86000US98065");
+  assert.deepEqual(partial.places, ["16000US5365205"]);
+  assert.ok(!partial.order.includes(partial.places[0]));
+  assert.ok(
+    related(geo, "86000US98065", { place: partial.places[0] }).order.includes(
+      partial.places[0],
+    ),
+  );
+});
