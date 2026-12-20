@@ -45,7 +45,15 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     " · Data updated " +
     edition.published +
     " · Last checked " +
-    status.checked;
+    Object.entries({ acs: "ACS", geo: "Geography", scf: "SCF", wid: "WID" })
+      .map(([id, title]) => title + " " + (status[id] || status.checked))
+      .join(" · ");
+  if (
+    Object.values(status).some(
+      (day) => Date.now() - Date.parse(day) > 40 * 86400000,
+    )
+  )
+    one("#releaseInfo").textContent += " · A scheduled data check is overdue.";
   const currencies = [
     ...new Set(Object.values(wid).map((row) => row.currency)),
   ].sort();
@@ -1087,7 +1095,10 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     if (id) {
       const row = rows.find((o) => o.k === (id.length === 2 ? "n" : "l"));
       if (!row) return null;
-      if (row.k === "l" && Object.hasOwn(geoNames, id)) row.name = geoNames[id];
+      const archive = catalog.editions[ed].names;
+      if (archive && Object.hasOwn(archive, id)) row.name = archive[id];
+      else if (row.k === "l" && Object.hasOwn(geoNames, id))
+        row.name = geoNames[id];
       else if (
         row.k === "n" &&
         Object.hasOwn(countries, id) &&

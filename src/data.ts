@@ -7,6 +7,7 @@ export interface Edition {
   income: number;
   wealth: number;
   method: string;
+  names?: Record<string, string>;
   correctedBy: string | null;
 }
 export interface Catalog {
@@ -37,7 +38,7 @@ export async function datasets() {
     load<Countries>("wid"),
     load<SCF>("scf"),
     load<Catalog>("editions"),
-    load<{ checked: string }>("status"),
+    load<Record<string, string>>("status"),
   ]);
   if (
     !acs.rows["01000US"] ||

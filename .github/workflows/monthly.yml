@@ -1,0 +1,53 @@
+name: Monthly data
+on:
+  schedule:
+    - cron: '17 9 3 * *'
+  workflow_dispatch:
+    inputs:
+      apply:
+        type: boolean
+        description: Record checks, manage alerts and open a review if needed
+        default: false
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  actions: write
+concurrency: monthly-data
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: python3 scripts/monitor.py
+        id: monitor
+      - name: Validate candidate and comparison examples
+        id: validate
+        run: |
+          npm ci
+          npm run build
+          npm test
+          python3 -m unittest discover -s scripts
+          npx playwright install --with-deps chromium --only-shell
+          npm run test:e2e
+      - uses: actions/github-script@v8
+        if: always() && steps.monitor.outcome == 'success'
+        env:
+          APPLY: ${{ inputs.apply }}
+          VALIDATED: ${{ steps.validate.outcome }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        with:
+          script: await require('./scripts/report.cjs')({github, context, core, exec})
