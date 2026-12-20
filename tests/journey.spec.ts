@@ -1,0 +1,172 @@
+import { test, expect, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+async function ready(page: Page) {
+  await page.goto("./");
+  await expect(page.locator("#home")).toBeVisible({ timeout: 20000 });
+}
+async function sample(page: Page, id: string) {
+  await page.click("#examples");
+  await page.click("[data-id=" + id + "]");
+  await page.click("#moneyForm .go");
+}
+async function check(page: Page) {
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(violations.map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual(
+    [],
+  );
+}
+test("local, world, preview and clean recipient", async ({ page, context }) => {
+  const requests: string[] = [];
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("request", (r) => requests.push(r.url()));
+  await ready(page);
+  await check(page);
+  const count = requests.length;
+  await page.click(".answers button:nth-child(3)");
+  await sample(page, "dayton");
+  await expect(page.locator("#headline")).toContainText("Upper in Dayton");
+  await expect(page.locator("#areas button")).toHaveCount(4);
+  await expect(page.locator(".gap")).toContainText("2.3");
+  await page.click("#reflect");
+  await expect(page.locator("#lead")).toContainText("Friends");
+  await page.click("#backResult");
+  await page.click("#world");
+  await page.click("[value=yes]");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  await expect(page.locator("[value=separate]")).toBeFocused();
+  await page.click("[value=yes]");
+  await page.fill("#adults", "2");
+  await page.click("#globalForm .go");
+  await expect(page.locator("#planetTitle")).toContainText("Upper worldwide");
+  await expect(page.locator("#math")).toContainText("52,500");
+  await page.click("#worldEdit");
+  await page.fill("#adults", "5");
+  await page.keyboard.press("Escape");
+  await page.click("#worldEdit");
+  await expect(page.locator("#adults")).toHaveValue("2");
+  await page.keyboard.press("Escape");
+  await page.click("#worldShare");
+  await expect(page.locator("#quote")).not.toBeChecked();
+  await page.selectOption("#set", "h");
+  await page.selectOption("#geo", "16000US3921000");
+  await expect(page.locator("#asFriend")).toHaveAttribute("href", /3921000$/);
+  await page.selectOption("#set", "a");
+  const link = await page.locator("#asFriend").getAttribute("href");
+  expect(link).toMatch(/#\/c\/\d{4}\.\d+\/a\/nM.wU$/);
+  await page.click("#quote");
+  await expect(page.locator("#asFriend")).toHaveAttribute("href", link!);
+  const dl = page.waitForEvent("download");
+  await page.click("#saveCard");
+  expect((await dl).suggestedFilename()).toBe("money-brackets.png");
+  await page.click("#linkPreview summary");
+  expect(
+    await page.evaluate(() => [localStorage.length, sessionStorage.length]),
+  ).toEqual([0, 0]);
+  expect(new URL(page.url()).hash).toBe("#income");
+  expect(requests.slice(count).filter((u) => /^https?:/.test(u))).toEqual([]);
+  const opened = context.waitForEvent("page");
+  await page.click("#asFriend");
+  const friend = await opened;
+  await expect(friend.locator("#shownCard")).toHaveText(
+    (await page.locator("#linkCard").textContent()) || "",
+    { timeout: 15000 },
+  );
+  await expect(friend.locator("#opened")).not.toContainText(
+    /Dayton|105,000|52,500|2 adults|middle class/i,
+  );
+  await friend.reload();
+  await friend.click("#opened .own");
+  await expect(friend.locator("#amount")).toHaveValue("");
+  await expect(friend.locator("#searchBox")).toHaveValue("");
+  expect(errors).toEqual([]);
+});
+test("skip, switch tabs, negative wealth, help and reset", async ({ page }) => {
+  await ready(page);
+  await page.click("#skip");
+  await sample(page, "seattle");
+  await expect(page.locator("#echo")).toBeHidden();
+  await expect(page.locator(".gap")).toContainText("14%");
+  await page.click("#areas button:last-child");
+  await expect(page.locator(".gap")).toContainText("86%");
+  await page.click("[data-tab=wealth]");
+  await expect(page.locator("#searchBox")).toHaveValue(/98103/);
+  await expect(page.locator("#amount")).toHaveValue("");
+  await page.fill("#amount", "-15000");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(page.locator("#amount")).toBeFocused();
+  await page.click("#moneyForm .go");
+  await expect(page.locator("#headline")).toContainText("Lower");
+  await page.click(".how");
+  await page.click("#intro [data-guide=privacy]");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".how")).toBeFocused();
+  await page.click("[data-tab=income]");
+  await expect(page.locator("#amount")).toHaveValue("150,000");
+  await page.click("#entryPage [data-clear]");
+  await page.click("#skip");
+  await expect(page.locator("#amount")).toHaveValue("");
+  await expect(page.locator("#searchBox")).toHaveValue("");
+});
+test("Mexico, residence, world and accessibility", async ({ page }) => {
+  await ready(page);
+  await page.click("#skip");
+  await page.fill("#searchBox", "Mexico");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#currency")).toHaveValue("MXN");
+  await page.click("[value=household]");
+  await page.fill("#amount", "300000");
+  await page.click("#moneyForm .go");
+  await page.click("#globalOnly");
+  await page.click("[value=yes]");
+  await page.fill("#adults", "2");
+  await page.click("#globalForm .go");
+  await expect(page.locator("#worldResult")).toContainText("Mexico");
+  await check(page);
+  await page.click("#worldShare");
+  await expect(page.locator("#allowQuote")).toBeHidden();
+  await check(page);
+});
+test("ZIP spanning counties and uncertain bracket", async ({ page }) => {
+  await ready(page);
+  await page.click("#skip");
+  await page.fill("#searchBox", "98004");
+  await page.keyboard.press("Enter");
+  await page.click("[value=household]");
+  await page.fill("#amount", "250000");
+  await page.click("#moneyForm .go");
+  await expect(page.locator("#validation")).not.toBeEmpty();
+  await page.selectOption("#areaPick", "skip");
+  await page.click("#moneyForm .go");
+  await expect(page.locator("#headline")).toContainText("Middle or upper");
+  await check(page);
+  await page.click("#reveal [data-edit]");
+  await page.fill("#searchBox", "42223");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#countyPick")).toBeVisible();
+});
+test("state ambiguity and Back preserve the financial drafts", async ({
+  page,
+}) => {
+  await ready(page);
+  await page.click("#skip");
+  await page.fill("#searchBox", "CA");
+  await expect(page.locator("#locations")).toContainText("Canada");
+  await expect(page.locator("#locations")).toContainText("California");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#validation")).not.toBeEmpty();
+  await page.click("#clearPlace");
+  await page.keyboard.press("Escape");
+  await sample(page, "dayton");
+  await page.click("[data-tab=wealth]");
+  await page.fill("#amount", "225000");
+  await page.goBack();
+  await expect(page.locator("#amount")).toHaveValue("105,000");
+  await page.click("[data-tab=wealth]");
+  await expect(page.locator("#amount")).toHaveValue(/225,?000/);
+});

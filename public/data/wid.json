@@ -1,0 +1,1668 @@
+{
+  "US": {
+    "name": "United States",
+    "currency": "USD",
+    "income": {
+      "fx": 1.0,
+      "country": [
+        29586.717838168144,
+        85443.14657248855
+      ],
+      "world": [
+        5888.171098852158,
+        25448.603141516447
+      ],
+      "countryMedian": 50862.10207893253,
+      "worldMedian": 11652.359205383062,
+      "countryQuality": 5,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 1.0,
+      "country": [
+        14390.9,
+        348022.7
+      ],
+      "world": [
+        3608.5,
+        30522.2
+      ],
+      "countryMedian": 94071.0,
+      "worldMedian": 11166.5,
+      "countryQuality": 4,
+      "worldQuality": 0
+    }
+  },
+  "CA": {
+    "name": "Canada",
+    "currency": "CAD",
+    "income": {
+      "fx": 1.369359731674194,
+      "country": [
+        36592.08229697347,
+        94993.16772608757
+      ],
+      "world": [
+        6773.114313356173,
+        29273.316841340948
+      ],
+      "countryMedian": 63158.23262172341,
+      "worldMedian": 13403.612020332223,
+      "countryQuality": 2,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 1.360676050186157,
+      "country": [
+        29788.7,
+        448588.7
+      ],
+      "world": [
+        4909.999527096747,
+        41530.826538991925
+      ],
+      "countryMedian": 148142.4,
+      "worldMedian": 15193.989114403723,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "GB": {
+    "name": "United Kingdom",
+    "currency": "GBP",
+    "income": {
+      "fx": 0.7824145555496216,
+      "country": [
+        24950.163360291717,
+        49183.33530863525
+      ],
+      "world": [
+        4029.497793105266,
+        17415.43995152288
+      ],
+      "countryMedian": 35677.26510344148,
+      "worldMedian": 7974.149343539616,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 0.7282789945602417,
+      "country": [
+        25815.6,
+        200733.5
+      ],
+      "world": [
+        2627.994751870632,
+        22228.67712776661
+      ],
+      "countryMedian": 80373.0,
+      "worldMedian": 8132.327392756939,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "MX": {
+    "name": "Mexico",
+    "currency": "MXN",
+    "income": {
+      "fx": 18.30485916137695,
+      "country": [
+        60183.94526444078,
+        199831.83164903522
+      ],
+      "world": [
+        61015.434381282146,
+        263707.9577017017
+      ],
+      "countryMedian": 112208.62396103739,
+      "worldMedian": 120746.1105574491,
+      "countryQuality": 3,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 18.7534008026123,
+      "country": [
+        86460.0,
+        588420.4
+      ],
+      "world": [
+        67671.64679622649,
+        572395.0499774932
+      ],
+      "countryMedian": 251489.3,
+      "worldMedian": 209409.85006237027,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "IN": {
+    "name": "India",
+    "currency": "INR",
+    "income": {
+      "fx": 83.66928100585938,
+      "country": [
+        98571.08307766914,
+        187422.6673550248
+      ],
+      "world": [
+        121518.39999488332,
+        525201.0316861696
+      ],
+      "countryMedian": 133713.27157155276,
+      "worldMedian": 240478.07426652912,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 85.70404815673828,
+      "country": [
+        267612.8,
+        1057037.3
+      ],
+      "world": [
+        309263.0577735901,
+        2615876.0986495973
+      ],
+      "countryMedian": 547120.9,
+      "worldMedian": 957014.253742218,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "AU": {
+    "name": "Australia",
+    "currency": "AUD",
+    "income": {
+      "fx": 1.515358090400696,
+      "country": [
+        44393.95838012695,
+        124132.60190734864
+      ],
+      "world": [
+        8273.852695204258,
+        35759.48968817595
+      ],
+      "countryMedian": 83266.59700927735,
+      "worldMedian": 16373.488813146236,
+      "countryQuality": 5,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 1.520681023597717,
+      "country": [
+        54475.0,
+        759778.2000000001
+      ],
+      "world": [
+        5487.377473652362,
+        46414.53033845424
+      ],
+      "countryMedian": 328380.9,
+      "worldMedian": 16980.684650003906,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "DE": {
+    "name": "Germany",
+    "currency": "EUR",
+    "income": {
+      "fx": 0.9238895177841187,
+      "country": [
+        25768.821510994432,
+        55075.86492880583
+      ],
+      "world": [
+        4244.250245703416,
+        18343.5974129973
+      ],
+      "countryMedian": 38391.36287823915,
+      "worldMedian": 8399.132360490068,
+      "countryQuality": 3,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 0.848438024520874,
+      "country": [
+        19370.4,
+        304429.2
+      ],
+      "world": [
+        3061.588611483574,
+        25896.195072031023
+      ],
+      "countryMedian": 123013.4,
+      "worldMedian": 9474.08320081234,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "FR": {
+    "name": "France",
+    "currency": "EUR",
+    "income": {
+      "fx": 0.9238895177841187,
+      "country": [
+        22824.45565524101,
+        51341.533723998065
+      ],
+      "world": [
+        4020.5439013700943,
+        17376.74134145958
+      ],
+      "countryMedian": 37091.840764904024,
+      "worldMedian": 7956.43009574047,
+      "countryQuality": 4,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 0.848438024520874,
+      "country": [
+        20962.8,
+        222834.8
+      ],
+      "world": [
+        3061.588611483574,
+        25896.195072031023
+      ],
+      "countryMedian": 107638.5,
+      "worldMedian": 9474.08320081234,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "ES": {
+    "name": "Spain",
+    "currency": "EUR",
+    "income": {
+      "fx": 0.9238895177841187,
+      "country": [
+        18159.647123765943,
+        37067.66072502136
+      ],
+      "world": [
+        3487.103229952447,
+        15071.217313956682
+      ],
+      "countryMedian": 26293.32163910866,
+      "worldMedian": 6900.78103022149,
+      "countryQuality": 3,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 0.848438024520874,
+      "country": [
+        33293.3,
+        183661.3
+      ],
+      "world": [
+        3061.588611483574,
+        25896.195072031023
+      ],
+      "countryMedian": 99521.3,
+      "worldMedian": 9474.08320081234,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "IT": {
+    "name": "Italy",
+    "currency": "EUR",
+    "income": {
+      "fx": 0.9238895177841187,
+      "country": [
+        17005.965634793043,
+        42373.974711596966
+      ],
+      "world": [
+        3623.365397914246,
+        15660.140729639776
+      ],
+      "countryMedian": 29024.295119851828,
+      "worldMedian": 7170.436191482793,
+      "countryQuality": 4,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 0.848438024520874,
+      "country": [
+        24722.5,
+        189713.0
+      ],
+      "world": [
+        3061.588611483574,
+        25896.195072031023
+      ],
+      "countryMedian": 81276.20000000001,
+      "worldMedian": 9474.08320081234,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "JP": {
+    "name": "Japan",
+    "currency": "JPY",
+    "income": {
+      "fx": 151.3662872314453,
+      "country": [
+        2129260.690904248,
+        4519589.098645962
+      ],
+      "world": [
+        551599.2715669988,
+        2384005.2742344006
+      ],
+      "countryMedian": 3741396.265408218,
+      "worldMedian": 1091583.9132085133,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 143.8081359863281,
+      "country": [
+        2830681.3,
+        38454576.0
+      ],
+      "world": [
+        518931.6587066649,
+        4389340.688201903
+      ],
+      "countryMedian": 16835090.0,
+      "worldMedian": 1605833.5504913328,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "CN": {
+    "name": "China",
+    "currency": "CNY",
+    "income": {
+      "fx": 7.19749116897583,
+      "country": [
+        31412.19760503769,
+        100031.34949309827
+      ],
+      "world": [
+        20770.014603327,
+        89767.74791524131
+      ],
+      "countryMedian": 63020.97145857811,
+      "worldMedian": 41102.689917790834,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 7.164100170135498,
+      "country": [
+        96507.90000000001,
+        333206.6
+      ],
+      "world": [
+        25851.655463933945,
+        218664.0982129097
+      ],
+      "countryMedian": 178910.7,
+      "worldMedian": 79997.92454981804,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "BR": {
+    "name": "Brazil",
+    "currency": "BRL",
+    "income": {
+      "fx": 5.388935089111328,
+      "country": [
+        15117.168300151825,
+        41042.4072930813
+      ],
+      "world": [
+        14624.49341206607,
+        63206.88083638444
+      ],
+      "countryMedian": 26324.662140846252,
+      "worldMedian": 28941.049363761143,
+      "countryQuality": 4,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 5.431700229644775,
+      "country": [
+        21247.0,
+        145120.6
+      ],
+      "world": [
+        19600.290278673172,
+        165787.44074926377
+      ],
+      "countryMedian": 62085.8,
+      "worldMedian": 60653.080614328384,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "KR": {
+    "name": "South Korea",
+    "currency": "KRW",
+    "income": {
+      "fx": 1363.375,
+      "country": [
+        20920692.199109912,
+        49724803.24761016
+      ],
+      "world": [
+        4640610.902671158,
+        20056663.302344356
+      ],
+      "countryMedian": 33519136.144024953,
+      "worldMedian": 9183507.792577986,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 1350.878784179688,
+      "country": [
+        9939543.0,
+        180500176.0
+      ],
+      "world": [
+        4874646.092712404,
+        41231792.42648927
+      ],
+      "countryMedian": 48866032.0,
+      "worldMedian": 15084587.943542486,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "ZA": {
+    "name": "South Africa",
+    "currency": "ZAR",
+    "income": {
+      "fx": 18.32865715026855,
+      "country": [
+        18134.616431593895,
+        89219.04403030874
+      ],
+      "world": [
+        43696.79898421533,
+        188857.02830895878
+      ],
+      "countryMedian": 40669.969829916954,
+      "worldMedian": 86473.50583761954,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 17.71694946289063,
+      "country": [
+        7778.400000000001,
+        134415.6
+      ],
+      "world": [
+        63931.612136840835,
+        540760.2748962403
+      ],
+      "countryMedian": 41846.9,
+      "worldMedian": 197836.3161773682,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "NZ": {
+    "name": "New Zealand",
+    "currency": "NZD",
+    "income": {
+      "fx": 1.652308344841003,
+      "country": [
+        40750.81222869158,
+        90153.77892336846
+      ],
+      "world": [
+        8677.267890904575,
+        37503.04520724636
+      ],
+      "countryMedian": 63262.9852354467,
+      "worldMedian": 17171.824780340932,
+      "countryQuality": 5,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 1.641669988632202,
+      "country": [
+        67551.40000000001,
+        538139.0
+      ],
+      "world": [
+        5923.9661539793005,
+        50107.379727029795
+      ],
+      "countryMedian": 235672.8,
+      "worldMedian": 18331.70792806148,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "ID": {
+    "name": "Indonesia",
+    "currency": "IDR",
+    "income": {
+      "fx": 15855.4482421875,
+      "country": [
+        28502874.652015653,
+        88218856.89978783
+      ],
+      "world": [
+        27915871.042362705,
+        120652051.64390162
+      ],
+      "countryMedian": 49021236.87667703,
+      "worldMedian": 55243937.626094595,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 16148.78515625,
+      "country": [
+        25318464.0,
+        356002592.0
+      ],
+      "world": [
+        58272891.236328125,
+        492896450.29609376
+      ],
+      "countryMedian": 128945264.0,
+      "worldMedian": 180325409.44726562,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "SG": {
+    "name": "Singapore",
+    "currency": "SGD",
+    "income": {
+      "fx": 1.336233377456665,
+      "country": [
+        61399.3962110281,
+        124837.65943688154
+      ],
+      "world": [
+        4727.504556919755,
+        20432.216608347935
+      ],
+      "countryMedian": 87522.9207904339,
+      "worldMedian": 9355.465443769606,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 1.270843982696533,
+      "country": [
+        59835.2,
+        466765.4
+      ],
+      "world": [
+        4585.840511560439,
+        38788.95420866012
+      ],
+      "countryMedian": 205138.1,
+      "worldMedian": 14190.879332780836,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "PH": {
+    "name": "Philippines",
+    "currency": "PHP",
+    "income": {
+      "fx": 57.29065322875977,
+      "country": [
+        117080.93008768559,
+        301622.7465287447
+      ],
+      "world": [
+        113809.01761799544,
+        491881.17577813275
+      ],
+      "countryMedian": 184362.63431868554,
+      "worldMedian": 225221.64044369754,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 56.35000610351563,
+      "country": [
+        84720.3,
+        663385.8
+      ],
+      "world": [
+        203338.99702453616,
+        1719926.156292725
+      ],
+      "countryMedian": 291460.2,
+      "worldMedian": 629232.3431549073,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "NG": {
+    "name": "Nigeria",
+    "currency": "NGN",
+    "income": {
+      "fx": 1478.965209960938,
+      "country": [
+        1225127.88751629,
+        2894731.2861481905
+      ],
+      "world": [
+        1036762.1105999016,
+        4480873.103358225
+      ],
+      "countryMedian": 1884098.6796976924,
+      "worldMedian": 2051693.8656208813,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 1537.809814453125,
+      "country": [
+        956359.6000000001,
+        7583181.0
+      ],
+      "world": [
+        5549186.715454102,
+        46937338.71870118
+      ],
+      "countryMedian": 3324780.8,
+      "worldMedian": 17171953.29309082,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "IE": {
+    "name": "Ireland",
+    "currency": "EUR",
+    "income": {
+      "fx": 0.9238895177841187,
+      "country": [
+        38285.22980911732,
+        77865.0672650516
+      ],
+      "world": [
+        4446.588827457403,
+        19218.102277211972
+      ],
+      "countryMedian": 53727.55957493186,
+      "worldMedian": 8799.549025719927,
+      "countryQuality": 3,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 0.848438024520874,
+      "country": [
+        10077.7,
+        297338.5
+      ],
+      "world": [
+        3061.588611483574,
+        25896.195072031023
+      ],
+      "countryMedian": 115617.3,
+      "worldMedian": 9474.08320081234,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "NL": {
+    "name": "Netherlands",
+    "currency": "EUR",
+    "income": {
+      "fx": 0.9238895177841187,
+      "country": [
+        39680.483966541295,
+        77400.3203143716
+      ],
+      "world": [
+        4577.025844441825,
+        19781.849461944243
+      ],
+      "countryMedian": 57124.04503220916,
+      "worldMedian": 9057.676541049335,
+      "countryQuality": 3,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 0.848438024520874,
+      "country": [
+        83602.8,
+        401256.9
+      ],
+      "world": [
+        3061.588611483574,
+        25896.195072031023
+      ],
+      "countryMedian": 178996.1,
+      "worldMedian": 9474.08320081234,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "CH": {
+    "name": "Switzerland",
+    "currency": "CHF",
+    "income": {
+      "fx": 0.8804408311843872,
+      "country": [
+        54230.34476767779,
+        99565.66818703414
+      ],
+      "world": [
+        5755.849154043612,
+        24876.70932188835
+      ],
+      "countryMedian": 74774.93547902108,
+      "worldMedian": 11390.501523977604,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 0.7928659915924072,
+      "country": [
+        45588.4,
+        532347.2000000001
+      ],
+      "world": [
+        2861.0569306612015,
+        24200.01436858177
+      ],
+      "countryMedian": 216679.3,
+      "worldMedian": 8853.538095116615,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "PT": {
+    "name": "Portugal",
+    "currency": "EUR",
+    "income": {
+      "fx": 0.9238895177841187,
+      "country": [
+        14431.926919001342,
+        28449.855094242095
+      ],
+      "world": [
+        3317.4107299663547,
+        14337.808414021745
+      ],
+      "countryMedian": 20307.013694125413,
+      "worldMedian": 6564.9691234168695,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 0.848438024520874,
+      "country": [
+        22034.6,
+        145985.5
+      ],
+      "world": [
+        3061.588611483574,
+        25896.195072031023
+      ],
+      "countryMedian": 67335.8,
+      "worldMedian": 9474.08320081234,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "SE": {
+    "name": "Sweden",
+    "currency": "SEK",
+    "income": {
+      "fx": 10.56763648986816,
+      "country": [
+        412470.34851979016,
+        767792.5286815464
+      ],
+      "world": [
+        50010.46211384689,
+        216144.60277950024
+      ],
+      "countryMedian": 578142.1586678863,
+      "worldMedian": 98967.88982428587,
+      "countryQuality": 3,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 9.452739715576172,
+      "country": [
+        251971.7,
+        3425248.3
+      ],
+      "world": [
+        34110.211263656616,
+        288518.41214675904
+      ],
+      "countryMedian": 1534701.0,
+      "worldMedian": 105554.01803398132,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "NO": {
+    "name": "Norway",
+    "currency": "NOK",
+    "income": {
+      "fx": 10.74583339691162,
+      "country": [
+        699515.5388847829,
+        1196880.997053337
+      ],
+      "world": [
+        52948.51882814259,
+        228842.847798901
+      ],
+      "countryMedian": 964998.7811445238,
+      "worldMedian": 104782.1387015705,
+      "countryQuality": 4,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 10.0819673538208,
+      "country": [
+        64312.60000000001,
+        1675349.0
+      ],
+      "world": [
+        36380.77919626236,
+        307723.82396678923
+      ],
+      "countryMedian": 564240.4,
+      "worldMedian": 112580.28845643997,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "DK": {
+    "name": "Denmark",
+    "currency": "DKK",
+    "income": {
+      "fx": 6.894481182098389,
+      "country": [
+        274071.2880044162,
+        562014.7936176538
+      ],
+      "world": [
+        35658.45661124011,
+        154115.4113397508
+      ],
+      "countryMedian": 412118.93004742864,
+      "worldMedian": 70566.07869712463,
+      "countryQuality": 4,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 6.329904079437256,
+      "country": [
+        215078.0,
+        2935569.5
+      ],
+      "world": [
+        22841.458870649338,
+        193202.59829339982
+      ],
+      "countryMedian": 873847.0,
+      "worldMedian": 70682.87390303612,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "FI": {
+    "name": "Finland",
+    "currency": "EUR",
+    "income": {
+      "fx": 0.9238895177841187,
+      "country": [
+        29577.33200483322,
+        54952.06526942253
+      ],
+      "world": [
+        4526.174845027236,
+        19562.07206727858
+      ],
+      "countryMedian": 40633.03713884354,
+      "worldMedian": 8957.045275214172,
+      "countryQuality": 3,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 0.848438024520874,
+      "country": [
+        10167.0,
+        156759.3
+      ],
+      "world": [
+        3061.588611483574,
+        25896.195072031023
+      ],
+      "countryMedian": 66007.2,
+      "worldMedian": 9474.08320081234,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "BE": {
+    "name": "Belgium",
+    "currency": "EUR",
+    "income": {
+      "fx": 0.9238895177841187,
+      "country": [
+        29174.470055758953,
+        61243.487157821655
+      ],
+      "world": [
+        4238.894681582288,
+        18320.450730669385
+      ],
+      "countryMedian": 41444.53557884693,
+      "worldMedian": 8388.534000517308,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 0.848438024520874,
+      "country": [
+        1538.4,
+        330031.8
+      ],
+      "world": [
+        3061.588611483574,
+        25896.195072031023
+      ],
+      "countryMedian": 138731.7,
+      "worldMedian": 9474.08320081234,
+      "countryQuality": 4,
+      "worldQuality": 0
+    }
+  },
+  "AT": {
+    "name": "Austria",
+    "currency": "EUR",
+    "income": {
+      "fx": 0.9238895177841187,
+      "country": [
+        31938.481428599356,
+        57469.53651953935
+      ],
+      "world": [
+        4365.4411025930685,
+        18867.38280740717
+      ],
+      "countryMedian": 42669.770915293695,
+      "worldMedian": 8638.962245386194,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 0.848438024520874,
+      "country": [
+        28340.9,
+        231145.5
+      ],
+      "world": [
+        3061.588611483574,
+        25896.195072031023
+      ],
+      "countryMedian": 103391.5,
+      "worldMedian": 9474.08320081234,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "GR": {
+    "name": "Greece",
+    "currency": "EUR",
+    "income": {
+      "fx": 0.9238895177841187,
+      "country": [
+        13390.86168625355,
+        24643.20586502552
+      ],
+      "world": [
+        3133.250150355072,
+        13541.868651715453
+      ],
+      "countryMedian": 18974.31985845566,
+      "worldMedian": 6200.525701329401,
+      "countryQuality": 3,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 0.848438024520874,
+      "country": [
+        22777.9,
+        113864.9
+      ],
+      "world": [
+        3061.588611483574,
+        25896.195072031023
+      ],
+      "countryMedian": 58546.9,
+      "worldMedian": 9474.08320081234,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "CZ": {
+    "name": "Czechia",
+    "currency": "CZK",
+    "income": {
+      "fx": 23.21683311462402,
+      "country": [
+        464366.8957924009,
+        767334.5341122866
+      ],
+      "world": [
+        79390.34144926134,
+        343124.0802777602
+      ],
+      "countryMedian": 617382.5440211238,
+      "worldMedian": 157109.01746471686,
+      "countryQuality": 3,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 20.98445510864258,
+      "country": [
+        330375.5,
+        2746579.5
+      ],
+      "world": [
+        75722.40625953676,
+        640491.7357170106
+      ],
+      "countryMedian": 1183093.8,
+      "worldMedian": 234322.91797065738,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "HU": {
+    "name": "Hungary",
+    "currency": "HUF",
+    "income": {
+      "fx": 365.6908264160156,
+      "country": [
+        5180385.374422253,
+        9447185.550381541
+      ],
+      "world": [
+        1083336.2541940708,
+        4682165.979717585
+      ],
+      "countryMedian": 7086096.758422911,
+      "worldMedian": 2143861.4744983036,
+      "countryQuality": 3,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 338.889892578125,
+      "country": [
+        5235797.0,
+        23644466.0
+      ],
+      "world": [
+        1222884.177368164,
+        10343665.079248047
+      ],
+      "countryMedian": 12254634.0,
+      "worldMedian": 3784213.985473633,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "RO": {
+    "name": "Romania",
+    "currency": "RON",
+    "income": {
+      "fx": 4.598375,
+      "country": [
+        43961.872394871716,
+        110200.56947032212
+      ],
+      "world": [
+        11756.418509985102,
+        50811.09634951201
+      ],
+      "countryMedian": 66628.95099588633,
+      "worldMedian": 23265.290554118852,
+      "countryQuality": 3,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 4.309000015258789,
+      "country": [
+        46631.60000000001,
+        374154.5
+      ],
+      "world": [
+        15549.02655506134,
+        131520.16026573183
+      ],
+      "countryMedian": 163516.5,
+      "worldMedian": 48116.44867038727,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "TR": {
+    "name": "T\u00fcrkiye",
+    "currency": "TRY",
+    "income": {
+      "fx": 32.80586242675781,
+      "country": [
+        211222.3232970953,
+        423480.8190738678
+      ],
+      "world": [
+        74394.2065434475,
+        321530.8466021424
+      ],
+      "countryMedian": 293943.42625799176,
+      "worldMedian": 147221.94767959387,
+      "countryQuality": 3,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 39.83090209960938,
+      "country": [
+        228321.5,
+        1691867.0
+      ],
+      "world": [
+        143729.81022644046,
+        1215726.7600646976
+      ],
+      "countryMedian": 738634.4,
+      "worldMedian": 444771.76829528814,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "IL": {
+    "name": "Israel",
+    "currency": "ILS",
+    "income": {
+      "fx": 3.699719667434692,
+      "country": [
+        90046.78673830033,
+        229043.07876005172
+      ],
+      "world": [
+        21894.571595182268,
+        94628.06941665303
+      ],
+      "countryMedian": 147510.94867415426,
+      "worldMedian": 43328.124912126696,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 3.367500066757202,
+      "country": [
+        133502.6,
+        1018708.4
+      ],
+      "world": [
+        12151.623990893364,
+        102783.51053757667
+      ],
+      "countryMedian": 447266.3,
+      "worldMedian": 37603.1894954443,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "AE": {
+    "name": "United Arab Emirates",
+    "currency": "AED",
+    "income": {
+      "fx": 3.672499895095825,
+      "country": [
+        72404.73145980838,
+        175823.73477268222
+      ],
+      "world": [
+        13701.479103426846,
+        59217.62433548557
+      ],
+      "countryMedian": 115074.47789955142,
+      "worldMedian": 27114.45599624348,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 3.672600030899048,
+      "country": [
+        98555.8,
+        750441.1000000001
+      ],
+      "world": [
+        13252.577211499214,
+        112095.83266310692
+      ],
+      "countryMedian": 329383.6,
+      "worldMedian": 41010.08824503422,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "SA": {
+    "name": "Saudi Arabia",
+    "currency": "SAR",
+    "income": {
+      "fx": 3.75,
+      "country": [
+        45562.66668319703,
+        130685.33617401126
+      ],
+      "world": [
+        10905.136158707259,
+        47131.864486961334
+      ],
+      "countryMedian": 75509.17005386355,
+      "worldMedian": 21580.65069298672,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 3.750773906707764,
+      "country": [
+        82282.90000000001,
+        574469.3
+      ],
+      "world": [
+        13534.667642354967,
+        114481.87133531572
+      ],
+      "countryMedian": 247201.8,
+      "worldMedian": 41883.01682925225,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "EG": {
+    "name": "Egypt",
+    "currency": "EGP",
+    "income": {
+      "fx": 45.29925918579102,
+      "country": [
+        84726.31647949219,
+        170101.861126709
+      ],
+      "world": [
+        40784.31063400163,
+        176269.28944496292
+      ],
+      "countryMedian": 117783.33749389648,
+      "worldMedian": 80709.8553138093,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 49.59030151367188,
+      "country": [
+        67848.40000000001,
+        520778.1
+      ],
+      "world": [
+        178946.603012085,
+        1513605.100860596
+      ],
+      "countryMedian": 228803.7,
+      "worldMedian": 553750.1018524171,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "BD": {
+    "name": "Bangladesh",
+    "currency": "BDT",
+    "income": {
+      "fx": 115.6036529541016,
+      "country": [
+        187806.05693793297,
+        409014.748090446
+      ],
+      "world": [
+        177246.97135085272,
+        766059.2323519439
+      ],
+      "countryMedian": 270725.63824260235,
+      "worldMedian": 350761.78045318613,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 122.7370834350586,
+      "country": [
+        201879.5,
+        1600600.0
+      ],
+      "world": [
+        442896.76557540894,
+        3746205.8080215454
+      ],
+      "countryMedian": 701783.7000000001,
+      "worldMedian": 1370543.6421775818,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "PK": {
+    "name": "Pakistan",
+    "currency": "PKR",
+    "income": {
+      "fx": 278.5807189941406,
+      "country": [
+        356805.5897927165,
+        751526.5845953346
+      ],
+      "world": [
+        408204.8470612809,
+        1764256.333402241
+      ],
+      "countryMedian": 505151.25552066567,
+      "worldMedian": 807814.4176659107,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 283.75,
+      "country": [
+        346068.5,
+        2737525.5
+      ],
+      "world": [
+        1023911.875,
+        8660674.25
+      ],
+      "countryMedian": 1200857.0,
+      "worldMedian": 3168494.375,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "KE": {
+    "name": "Kenya",
+    "currency": "KES",
+    "income": {
+      "fx": 134.8224792480469,
+      "country": [
+        171567.31642341614,
+        420347.85519862175
+      ],
+      "world": [
+        254418.67494667825,
+        1099594.387087469
+      ],
+      "countryMedian": 259455.40498495102,
+      "worldMedian": 503480.23847578117,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 129.3520812988281,
+      "country": [
+        148586.8,
+        1149161.6
+      ],
+      "world": [
+        466766.9853668212,
+        3948110.095819091
+      ],
+      "countryMedian": 505118.0,
+      "worldMedian": 1444410.015823364,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "CO": {
+    "name": "Colombia",
+    "currency": "COP",
+    "income": {
+      "fx": 4074.43408203125,
+      "country": [
+        5881888.006605787,
+        23791560.938968968
+      ],
+      "world": [
+        9013952.218804007,
+        38958190.735600844
+      ],
+      "countryMedian": 11790834.390294416,
+      "worldMedian": 17838104.115917977,
+      "countryQuality": 3,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 4080.242431640625,
+      "country": [
+        12072773.0,
+        85160168.0
+      ],
+      "world": [
+        14723554.814575195,
+        124537975.5470215
+      ],
+      "countryMedian": 36741416.0,
+      "worldMedian": 45562027.11291504,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "CL": {
+    "name": "Chile",
+    "currency": "CLP",
+    "income": {
+      "fx": 943.5721435546875,
+      "country": [
+        3515304.7723165867,
+        11555933.374472784
+      ],
+      "world": [
+        2702088.4477433157,
+        11678393.07069402
+      ],
+      "countryMedian": 7207384.798628617,
+      "worldMedian": 5347280.95859152,
+      "countryQuality": 4,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 931.6400146484375,
+      "country": [
+        4639390.5,
+        31785776.0
+      ],
+      "world": [
+        3361822.9928588867,
+        28435702.85510254
+      ],
+      "countryMedian": 13610119.0,
+      "worldMedian": 10403158.223571777,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "PE": {
+    "name": "Peru",
+    "currency": "PEN",
+    "income": {
+      "fx": 3.752500057220459,
+      "country": [
+        10086.294441443682,
+        28237.095783537625
+      ],
+      "world": [
+        10479.25640096857,
+        45291.21740678226
+      ],
+      "countryMedian": 18550.800732779506,
+      "worldMedian": 20737.858621873143,
+      "countryQuality": 3,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 3.544250011444092,
+      "country": [
+        13096.1,
+        89688.40000000001
+      ],
+      "world": [
+        12789.426166296005,
+        108178.30769929886
+      ],
+      "countryMedian": 38398.8,
+      "worldMedian": 39576.86775279045,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "TH": {
+    "name": "Thailand",
+    "currency": "THB",
+    "income": {
+      "fx": 35.29353713989258,
+      "country": [
+        67485.16691551205,
+        208884.56120567312
+      ],
+      "world": [
+        61691.150071665434,
+        266628.3926130466
+      ],
+      "countryMedian": 117649.99113807673,
+      "worldMedian": 122083.31387794946,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 32.42380905151367,
+      "country": [
+        87874.1,
+        658881.4
+      ],
+      "world": [
+        117001.31496238708,
+        989645.9846321106
+      ],
+      "countryMedian": 288391.7,
+      "worldMedian": 362060.4637737274,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "VN": {
+    "name": "Vietnam",
+    "currency": "VND",
+    "income": {
+      "fx": 24164.8858333333,
+      "country": [
+        49458054.94780616,
+        130642027.56980962
+      ],
+      "world": [
+        40904064.5860859,
+        176786864.55445915
+      ],
+      "countryMedian": 79870543.75804858,
+      "worldMedian": 80946841.64496775,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 26119.890625,
+      "country": [
+        61094200.0,
+        481333632.0
+      ],
+      "world": [
+        94253625.3203125,
+        797236525.634375
+      ],
+      "countryMedian": 211301248.0,
+      "worldMedian": 291667758.6640625,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "MY": {
+    "name": "Malaysia",
+    "currency": "MYR",
+    "income": {
+      "fx": 4.576427936553955,
+      "country": [
+        29747.89231896399,
+        64541.49488031861
+      ],
+      "world": [
+        8244.995482559627,
+        35634.76916969327
+      ],
+      "countryMedian": 43130.42577749489,
+      "worldMedian": 16316.38201347003,
+      "countryQuality": 1,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 4.211999893188477,
+      "country": [
+        22362.5,
+        179267.3
+      ],
+      "world": [
+        15199.001614570618,
+        128559.50313987733
+      ],
+      "countryMedian": 78367.1,
+      "worldMedian": 47033.29680728912,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  },
+  "TW": {
+    "name": "Taiwan",
+    "currency": "TWD",
+    "income": {
+      "fx": 32.51946640014648,
+      "country": [
+        325745.23918509483,
+        1121255.0191440582
+      ],
+      "world": [
+        80561.7434525843,
+        348186.8653431525
+      ],
+      "countryMedian": 671294.783103466,
+      "worldMedian": 159427.1561002068,
+      "countryQuality": 2,
+      "worldQuality": 1
+    },
+    "wealth": {
+      "fx": 29.22179985046387,
+      "country": [
+        1004500.7,
+        7760975.0
+      ],
+      "world": [
+        105446.86476039888,
+        891913.6193958283
+      ],
+      "countryMedian": 3411256.5,
+      "worldMedian": 326305.22803020483,
+      "countryQuality": 0,
+      "worldQuality": 0
+    }
+  }
+}

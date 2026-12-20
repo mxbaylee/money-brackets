@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#ddf7df">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#062721">
+<title>Money Brackets</title><meta name="referrer" content="no-referrer"><meta property="og:title" content="Money Brackets · Try it yourself"><meta property="og:description" content="What class do you consider yourself? Compare income or net worth.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNb25leSBCcmFja2V0cyBjb2luIj4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDM5IDQwKSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPHBhdGggZD0iTTM1IDZDMTcgNiA0IDIwIDQgNDBTMTcgNzQgMzUgNzRINDVDNjIgNzQgNzUgNTkgNzUgNDBTNjIgNiA0NSA2WiIgZmlsbD0iI0U2OUIyNyIgc3Ryb2tlPSIjMDkyRDIyIiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTTkgMjJMMjEgMjJNNiAzMEgxNk01IDM5SDE2TTYgNDhIMTdNMTAgNTdIMjFNMTYgNjVIMjYiIHN0cm9rZT0iIzcxMzgwQyIgc3Ryb2tlLXdpZHRoPSIyLjYiLz4KPGVsbGlwc2UgY3g9IjQ1IiBjeT0iNDAiIHJ4PSIzMCIgcnk9IjM0IiBmaWxsPSIjRkZFOTkyIiBzdHJva2U9IiMwOTJEMjIiIHN0cm9rZS13aWR0aD0iMy44Ii8+CjxlbGxpcHNlIGN4PSI0NSIgY3k9IjQwIiByeD0iMjQiIHJ5PSIyNyIgZmlsbD0iI0ZGQzY0NyIgc3Ryb2tlPSIjRDk4NDEyIiBzdHJva2Utd2lkdGg9IjIuNyIvPgo8cGF0aCBkPSJNMjEgMzJDMjMgMjEgMzIgMTEgNDQgMTEiIHN0cm9rZT0iI0ZGRkNFMyIgc3Ryb2tlLXdpZHRoPSI0Ii8+CjxwYXRoIGQ9Ik0zMCA1NFE0NiA3MyA2MiA1MyIgc3Ryb2tlPSIjRkZFOTk0IiBzdHJva2Utd2lkdGg9IjMuNSIvPgo8cGF0aCBkPSJNMzQgMjlIMjlWNTBIMzRNNTYgMjlINjFWNTBINTYiIHN0cm9rZT0iIzEwMzIyMyIgc3Ryb2tlLXdpZHRoPSIzLjYiLz4KPHBhdGggZD0iTTQwIDM0djRNNTAgMzR2NCIgc3Ryb2tlPSIjMTAzMjIzIiBzdHJva2Utd2lkdGg9IjQuNSIvPgo8cGF0aCBkPSJNMzcuNSA0NFE0NSA1NCA1Mi41IDQ0IiBzdHJva2U9IiMxMDMyMjMiIHN0cm9rZS13aWR0aD0iMy42Ii8+CjwvZz4KPHBhdGggZD0iTTY2IDFRNjcgMTIgNzcgMTNRNjcgMTUgNjYgMjVRNjQgMTUgNTUgMTNRNjQgMTIgNjYgMVoiIGZpbGw9IiNGRkY4REEiIHN0cm9rZT0iIzEwMzIyMyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPg==">
+<link rel="canonical" href="https://mxbaylee.github.io/money-brackets/">
+<meta name="description" content="Compare your income or net worth locally, nationally and worldwide. See how the same amount can land in different brackets.">
+<meta property="og:image" content="https://mxbaylee.github.io/money-brackets/invitation.png">
+<meta property="og:image:alt" content="What class do you consider yourself? Try Money Brackets.">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<svg class="artlib" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="star" viewBox="0 0 36 40"><path d="M18 0Q20 17 36 20Q20 23 18 40Q15 23 0 20Q15 17 18 0" fill="currentColor"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V2M7 7l5-5 5 5M4 13v7q0 2 2 2h12q2 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+
+<symbol id="shoe" viewBox="0 0 80 48">
+ <g stroke="#061d17" stroke-linejoin="round" stroke-width="3.4">
+ <path d="M7 9Q12-4 30 4L44 14Q69 4 76 30Q65 43 24 42L5 36Z" fill="#df633e"/>
+ <path d="M4 30Q42 38 76 27L78 36Q53 49 4 40Z" fill="#fff5dc"/>
+ <path d="M44 11l-6 7m-3-10-6 8" stroke="#fff5dc" fill="none" stroke-linecap="round"/>
+ </g>
+</symbol>
+<symbol id="glove" viewBox="0 0 76 80">
+ <g stroke="#061d17" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="#fff5dc">
+ <path d="M40 68C32 65 20 62 16 51L4 33C-2 20 11 16 21 30L15 13C11-1 28-1 33 13L39 27L40 12C42-2 57 0 56 15L55 36C68 20 78 31 70 43L60 62L60 68Z"/>
+ <path d="M55 36Q41 36 39 47" fill="none"/>
+ <rect x="31" y="62" rx="6" width="36" height="13" transform="rotate(8 50 69)"/>
+ </g>
+</symbol>
+<symbol id="coin" viewBox="0 0 330 300">
+ <use href="#star" x="261" y="53" width="34" height="36"/>
+ <use href="#star" x="282" y="28" width="18" height="19"/>
+ <g stroke="#061d17" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <g stroke-width="10"><path d="M101 133Q39 159 46 93M249 140Q280 137 298 175M134 196Q126 243 77 239M194 198Q220 243 260 213"/><path stroke-width="5" stroke="var(--limb)" d="M101 133Q39 159 46 93M249 140Q280 137 298 175M134 196Q126 243 77 239M194 198Q220 243 260 213"/></g>
+  <use href="#glove" x="3" y="38" width="63" height="67" transform="rotate(-6 40 88)"/>
+  <use href="#glove" x="270" y="165" width="50" height="54" transform="rotate(150 295 190)"/>
+  <use href="#shoe" width="81" height="49" transform="translate(88 228) rotate(18) scale(-1 1)"/>
+  <use href="#shoe" width="76" height="46" transform="translate(237 210) rotate(-31)"/>
+  <g stroke-width="4.4"><ellipse cx="162" cy="127" rx="95" ry="97" fill="#c98232"/>
+   <path d="M80 79l12 2M72 98l10 2M68 119l13 1M69 141l17 4M76 162l13 3M86 180l20 4M101 201l17 1" stroke-width="3"/>
+   <ellipse cx="175" cy="125" rx="88" ry="97" fill="#ffdd7d"/>
+   <ellipse cx="175" cy="125" rx="71" ry="80" fill="#ffc554" stroke="#d68d26" stroke-width="4"/>
+   <path d="M107 104Q121 37 182 45" stroke="#fff1c6" stroke-width="7"/>
+   <g fill="#061d17" stroke="none"><ellipse cx="155" cy="104" rx="9" ry="19"/><ellipse cx="205" cy="104" rx="9" ry="19"/></g>
+   <path d="M143 143Q175 160 215 134Q212 169 188 175Q159 179 143 143Z" fill="#061d17"/>
+   <path d="M165 166Q176 153 201 165Q185 181 165 166" fill="#fb8e66" stroke="none"/>
+   <path d="M135 147q3-8 12-9M211 130q7 1 10 8" stroke-width="3.6"/>
+   <path d="M133 126h-10m114-4h-10" stroke="#ea8146" stroke-width="9"/>
+  </g>
+  <path d="M61 168l-26 4m28 11-16 6M178 239l-10 22m24-21-3 15" stroke="var(--glint)" stroke-width="4"/>
+ </g>
+</symbol>
+<symbol id="bill" viewBox="0 0 330 300">
+ <use href="#star" x="37" y="33" width="28" height="32"/>
+ <use href="#star" x="292" y="209" width="22" height="24"/>
+ <g stroke="#061d17" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M85 135Q30 130 28 185M242 102Q279 104 290 65M117 170Q109 221 76 215M194 170Q198 226 240 238" stroke-width="10"/><path stroke-width="5" stroke="var(--limb)" d="M85 135Q30 130 28 185M242 102Q279 104 290 65M117 170Q109 221 76 215M194 170Q198 226 240 238"/>
+ <use href="#glove" x="4" y="165" width="51" height="54" transform="rotate(219 30 191)"/>
+ <use href="#glove" x="259" y="4" width="61" height="65" transform="rotate(24 289 36)"/>
+ <use href="#shoe" width="80" height="48" transform="translate(94 214) rotate(28) scale(-1 1)"/>
+ <use href="#shoe" width="78" height="47" transform="translate(222 222) rotate(-6)"/>
+ <g stroke-width="4.5">
+  <path d="M46 97Q91 57 163 73T260 56L286 162Q244 207 171 187Q112 176 74 213Z" fill="#4f9a61"/>
+  <path d="M44 86Q91 46 163 62T258 45L284 151Q245 194 171 176Q112 165 72 202Z" fill="#a6dfa1"/>
+  <path d="M66 91Q80 94 85 80Q119 66 164 76Q203 86 236 73Q238 84 250 80L265 140Q248 141 248 151Q224 169 175 162Q132 152 96 170Q94 160 83 163Z" stroke="#478956" stroke-width="3.5"/>
+  <ellipse cx="163" cy="119" rx="47" ry="50" fill="#d7f0b5" stroke="#539a64" stroke-width="3.6"/>
+  <g fill="#061d17" stroke="none"><ellipse cx="139" cy="106" rx="7.5" ry="15"/><ellipse cx="177" cy="104" rx="7.5" ry="15"/></g>
+  <path d="M132 133Q159 155 187 130" stroke-width="5"/>
+  <path d="M129 138l6-10m48-1 8 7" stroke-width="3.6"/>
+  <path d="M96 118l2 6m134-15 2 6" stroke="#418354" stroke-width="12"/>
+  <path d="M115 35l-8-14m24 13 2-20M265 190l21-9m-16 20 14-3" stroke="var(--glint)" stroke-width="4"/>
+ </g>
+ </g>
+</symbol>
+<symbol id="pin" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" fill="none"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.8" ry="10"/><path d="M2 12h20"/></g></symbol>
+<symbol id="house" viewBox="0 0 60 63">
+ <path d="M10 26h44v33H10z" fill="var(--siding)"/>
+ <path d="M8 26h33v33H8z" fill="var(--walls)"/>
+ <path d="M4 26L21 5h19l18 21Z" fill="var(--roof)"/>
+ <path d="M12 26L23 8l13 18Z" fill="var(--walls)"/>
+ <path d="M16 59V41h10v18" fill="#174735"/>
+ <path d="M31 37h7v8h-7zm16 0h5v8h-5z" fill="var(--windows)"/>
+</symbol>
+<symbol id="hill" viewBox="0 0 500 280">
+ <path d="M0 16L48 16v41h31V29h33v34h22v17h24V58h30v35h16V82h37v28h26V99h33v31h51v26h42v50H0Z" fill="var(--city)"/>
+ <g fill="var(--windows)"><path d="M18 34h12v12H18zm0 23h12v12H18zm71-14h12v12H89zm0 24h12v12H89zm80 3h9v9h-9zm48 27h10v10h-10zm57 13h7v7h-7z"/></g>
+ <path d="M0 88Q174 69 437 216L0 267Z" fill="#084332"/>
+ <use href="#house" x="70" y="47" width="68" height="73"/>
+ <use href="#house" x="200" y="92" width="68" height="72"/>
+ <use href="#house" x="260" y="118" width="48" height="49"/>
+ <path d="M0 95Q180 97 456 239H0Z" fill="var(--hill)"/>
+ <g fill="var(--trees)"><path d="M0 117Q225 155 406 227L0 240Z"/><ellipse cx="39" cy="66" rx="18" ry="49"/><ellipse cx="169" cy="109" rx="20" ry="33"/><ellipse cx="318" cy="161" rx="8" ry="24"/></g>
+ <path d="M38 117V72m131 69v-30m149 71v-18" stroke="#154433" stroke-width="4" stroke-linecap="round"/>
+</symbol>
+</defs></svg>
+<div role="status" id="loading"><noscript>Enable JavaScript to run this calculator on your device.</noscript>Loading comparison tables…</div><div class="wrap" inert>
+<div aria-hidden="true" class="weather">
+<svg class="morning" viewBox="0 0 180 100" fill="none">
+<g stroke="#EFAD2E" stroke-width="4" stroke-linecap="round">
+<path d="M79 7v9m27 4 7-10m-9 32 14-2M55 24l-8-8M43 45l-13 1"/>
+<circle cx="78" cy="50" r="24" fill="#FFDB65" stroke="none"/></g>
+<path d="M21 72c0-11 11-19 24-15 8-20 40-20 47 1 20-10 33 0 33 14Z" fill="#FCFFED"/><path d="M73 84h46m8 0h13" stroke="#FCFFED" stroke-width="4" stroke-linecap="round"/>
+</svg>
+<svg class="evening" viewBox="0 0 180 100">
+<path d="M93 10A32 32 0 1 0 118 59A33 33 0 0 1 93 10" fill="#FFE397"/>
+<path d="M121 13q1 11 11 11-10 2-11 12-2-11-11-12 10-1 11-11M46 49q1 8 8 9-8 0-8 9-2-8-9-9 8-1 9-9" fill="#D4F9CD"/>
+<circle r="2" cx="65" cy="16" fill="#ffedc7"/><circle r="2.2" cx="130" cy="52" fill="#ffedc7"/>
+</svg></div>
+<svg class="sky" viewBox="0 0 1440 960" preserveAspectRatio="none" aria-hidden="true">
+<defs><pattern id="sprinkle" width="46" height="46" patternUnits="userSpaceOnUse"><circle cx="4" cy="7" r="1.5" fill="var(--texture)" opacity=".10"/></pattern></defs>
+<path d="M0 0h350l-39 960H0Zm1110 0h330v960h-280Z" fill="url(#sprinkle)"/>
+<use href="#star" x="130" y="170" width="29" height="34"/><use href="#star" x="371" y="169" width="15" height="16"/><use href="#star" x="1270" y="148" width="16" height="21"/><use href="#star" x="1354" y="473" width="29" height="37"/><use href="#star" x="375" y="681" width="18" height="20"/><use href="#star" x="1020" y="714" width="20" height="24"/><use href="#star" x="68" y="523" width="22" height="26"/>
+</svg>
+<svg class="horizon" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true">
+<use href="#hill" width="500" height="280"/>
+<use href="#hill" width="500" height="280" transform="translate(1440 0) scale(-1 1)"/>
+<path d="M0 127Q180 135 403 204Q521 161 646 191T929 190Q1010 173 1096 181Q1362 111 1440 139V280H0Z" fill="var(--valley)"/>
+<path d="M0 149Q426 187 647 220Q948 251 1440 158V280H0Z" fill="var(--land)"/>
+<path d="M0 253Q324 209 720 212Q1180 205 1440 237V280H0Z" fill="var(--land)"/>
+</svg>
+<header>
+<a href="#home" class="brand" aria-label="Money Brackets, start over"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+<g transform="rotate(-12 39 40)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M35 6C17 6 4 20 4 40S17 74 35 74H45C62 74 75 59 75 40S62 6 45 6Z" fill="#E69B27" stroke="#092D22" stroke-width="4"/>
+<path d="M9 22L21 22M6 30H16M5 39H16M6 48H17M10 57H21M16 65H26" stroke="#71380C" stroke-width="2.6"/>
+<ellipse cx="45" cy="40" rx="30" ry="34" fill="#FFE992" stroke="#092D22" stroke-width="3.8"/>
+<ellipse cx="45" cy="40" rx="24" ry="27" fill="#FFC647" stroke="#D98412" stroke-width="2.7"/>
+<path d="M21 32C23 21 32 11 44 11" stroke="#FFFCE3" stroke-width="4"/>
+<path d="M30 54Q46 73 62 53" stroke="#FFE994" stroke-width="3.5"/>
+<path d="M34 29H29V50H34M56 29H61V50H56" stroke="#103223" stroke-width="3.6"/>
+<path d="M40 34v4M50 34v4" stroke="#103223" stroke-width="4.5"/>
+<path d="M37.5 44Q45 54 52.5 44" stroke="#103223" stroke-width="3.6"/>
+</g>
+<path d="M66 1Q67 12 77 13Q67 15 66 25Q64 15 55 13Q64 12 66 1Z" fill="#FFF8DA" stroke="#103223" stroke-width="2" stroke-linejoin="round"/>
+</svg>Money Brackets</a>
+<nav aria-label="Compare"><button type="button" aria-pressed="true" data-tab="income">Income</button><button type="button" aria-pressed="false" data-tab="wealth">Net Worth</button></nav>
+<button aria-label="How it works" class="how" type="button" data-guide="intro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 9q.4-3 3.2-3 3 0 3 2.9 0 1.5-1.9 2.8Q12 12.5 12 14m0 3v.2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="2.2"/></svg><span>How it works</span></button>
+</header>
+<main><section class="page" hidden id="opened">
+ <div class="friend">
+ <div class="kicker">Your friend’s result</div>
+ <h1 tabindex="-1" id="sharedHeadline">Financial brackets</h1>
+ </div>
+ <div class="ticketBlock"><div id="shownCard"></div>
+ <div id="oldNotice" hidden></div>
+ <details class="dates"><summary>How to read this result</summary><div id="sourceNote"></div><button class="under" data-guide="sources" id="cardSource"><span>Data &amp; sources</span> ↗</button></details>
+ </div>
+ <div class="friend after">
+ <p id="yourReply"></p>
+ <p id="reflection"></p>
+ <button class="key own">Try it yourself <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+ <small>Use your own numbers. Your friend won’t see them.</small>
+ </div>
+</section>
+<section id="invalidInvite" class="page inset" hidden><h1 tabindex="-1">We can’t open this result.</h1><p id="whyBad"></p><button class="key own">Try it yourself →</button></section>
+
+<div id="home" class="page" hidden>
+<section id="start">
+<div class="cast" aria-hidden="true"><svg class="coin" viewBox="0 0 330 300"><use href="#coin"/></svg><svg class="bill" viewBox="0 0 330 300"><use href="#bill"/></svg></div>
+
+<div class="kicker">Go with your gut · Optional</div>
+<h1 tabindex="-1"><span>What class do you</span>consider <em>yourself?<svg aria-hidden="true" viewBox="0 0 339 13" preserveAspectRatio="none"><path d="M3 11Q138-6 334 8Q190 3 103 11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></em></h1>
+
+<p class="intro">Compare your <span id="kind">income</span> close to home and around the world.</p>
+<button class="under" id="skip"><span>Skip to the numbers</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+<div class="answers" aria-label="Optional self-description" role="group">
+<button class="key">Lower</button><button class="key hybrid">Lower middle</button><button class="key">Middle</button><button class="key hybrid">Upper middle</button><button class="key">Upper</button>
+</div>
+<button class="under" data-guide="privacy"><span>What stays private?</span></button>
+</section>
+</div>
+<section id="entryPage" class="page" hidden>
+<div class="leftside">
+<svg viewBox="0 0 400 280" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs><clipPath id="mb-atlas-rim"><circle cx="149" cy="148" r="105"/></clipPath></defs>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <g fill="var(--spark,#459676)" opacity=".34">
+   <ellipse cx="152" cy="254" rx="92" ry="9"/>
+   <ellipse cx="306" cy="262" rx="63" ry="6"/>
+  </g>
+  <g fill="none" stroke="var(--glint,#21835b)" stroke-width="3">
+   <path d="M54 159C-9 141 6 218 60 222Q76 223 91 216M204 85C221 17 291 32 285 56C278 79 234 58 280 33C316 14 350 45 342 83" stroke-dasharray="6 8"/>
+   <path d="m332 71 10 14 13-11"/>
+  </g>
+  <g clip-path="url(#mb-atlas-rim)">
+   <circle cx="149" cy="148" r="105" fill="#60ccc3"/>
+   <g fill="none" stroke="#198d87" stroke-width="1.8" opacity=".65" transform="rotate(-15 149 148)">
+    <ellipse cx="149" cy="148" rx="57" ry="105"/>
+    <path d="M149 43V253M44 148Q146 187 254 148M52 105Q149 143 246 105M62 207Q149 237 236 207M78 70Q149 98 220 70"/>
+   </g>
+   <g stroke="#103d2e" stroke-width="2.5" fill="#a8e37f">
+    <path d="M37 104Q59 43 134 34L156 44L147 60Q144 69 159 67L170 70Q174 73 170 77L162 83L175 87L184 99L169 103L163 110L157 109Q140 116 144 126L145 134Q141 137 137 131L132 125Q114 122 116 133Q117 141 126 137Q131 135 130 141L128 145L139 153L136 158Q125 156 121 148L107 143L96 126L98 136Q94 139 90 130L79 112L76 95L67 91L57 100L49 98Z"/>
+    <path d="M166 44Q187 33 207 55L199 65L187 68L181 78Q173 78 174 66L164 59Z"/>
+    <path d="M137 154L149 149Q156 146 163 154L176 156L183 167L200 173Q207 178 200 185L193 191L189 204Q187 211 176 211L171 222L164 226L162 235L166 241Q155 245 151 232L147 213L148 195Q132 187 128 173L131 162Z"/>
+    <path d="M258 76L229 77L226 87L215 90L218 99L208 105Q206 111 215 111L226 106L231 115L246 119L258 109ZM262 133L241 128L233 120L217 120L202 133L199 148L210 160L226 160L233 177L230 194L240 209L265 189Z"/>
+    <path d="M46 188L57 194L61 204L76 209L78 220L93 231L88 242H42Z"/>
+    <path d="M115 252L133 241L145 244L150 248L161 248L183 239L205 244L206 261H112Z" fill="#e3f9d8"/>
+   </g>
+   <path d="m143 139 10 3m6 3 3 1m34-55 2 4m-6 5 1 1" fill="none" stroke="#103d2e" stroke-width="3.5"/>
+   <path d="M69 160q4 4 8 0q4 4 8 0M94 194q4 4 8 0q4 4 8 0M178 124q4 4 8 0q4 4 8 0" fill="none" stroke="#d2fff0" stroke-width="2.5"/>
+   <path d="M44 143C59 252 234 278 237 93L275 115V264H40Z" fill="#086457" opacity=".22"/>
+   <path d="M58 128Q62 105 79 86M57 141v3" fill="none" stroke="#fffce6" stroke-width="6" opacity=".85"/>
+  </g>
+  <circle cx="149" cy="148" r="105" stroke="#092e22" stroke-width="4" fill="none"/>
+  <ellipse cx="124" cy="111" rx="15" ry="5" fill="#2d824b"/>
+  <g transform="rotate(-10 124 110)" stroke="#092e22" stroke-width="3.8">
+   <path d="M124 110C111 95 87 67 87 47A37 37 0 0 1 161 47C161 67 138 95 124 110Z" fill="#ff754b"/>
+   <path d="M124 106Q150 65 149 45Q148 23 130 13A35 35 0 0 1 159 47Q159 66 124 106Z" stroke="none" fill="#d95134"/>
+   <circle cx="124" cy="47" r="15" fill="#fff5dc"/>
+   <path d="M98 41Q101 25 116 21" fill="none" stroke="#ffd8a1" stroke-width="5"/>
+  </g>
+  <g fill="var(--glint,#21835b)">
+   <path d="M47 41Q49 57 63 59Q49 61 47 77Q45 61 31 59Q45 57 47 41M26 75Q27 83 35 85Q27 86 26 95Q25 86 17 85Q25 83 26 75M371 88Q373 100 384 102Q373 104 371 116Q369 104 358 102Q369 100 371 88"/>
+  </g>
+  <path d="M191 11Q193 24 204 26Q193 28 191 41Q189 28 178 26Q189 24 191 11" fill="#ffd05a" stroke="#092e22" stroke-width="2.2"/>
+  <g transform="translate(388 105) scale(-.57 .57)" color="var(--glint,#21835b)">
+   <use href="#coin" width="330" height="300"/>
+  </g>
+  <path d="m371 119 5-9m2 15 10-5" fill="none" stroke="var(--glint,#21835b)" stroke-width="3.2"/>
+ </g>
+</svg>
+
+<div class="invitation">
+<div class="kicker">Your turn</div>
+<h1 tabindex="-1">Where do you <em>stand?</em></h1>
+<p id="introLine">Compare your income from home to the world.</p>
+</div>
+<p class="safe"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"/></svg> Your numbers stay in this browser tab.</p>
+<button type="button" class="under" id="examples"><span>Try a sample instead</span> →</button>
+</div>
+<form id="moneyForm" class="card" autocomplete="off" novalidate>
+<div class="formRow locate">
+<label for="searchBox">Where do you live? <small>Optional</small></label>
+<div class="fieldbox">
+<svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
+<input id="searchBox" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="locations" aria-describedby="locationHint" spellcheck="false" autocomplete="off" placeholder="Country, city, region or postal code">
+<button type="button" id="clearPlace" aria-label="Clear location" hidden>×</button>
+</div>
+<div id="locationMenu" role="region" aria-label="Location suggestions" tabindex="0" hidden><div id="locations" role="listbox" aria-label="Matching places"></div><p id="noMatches" hidden></p></div>
+<p class="helper" id="locationHint">Try a ZIP, city, county, state or country. <button type="button" class="inline" id="coverage">See coverage</button></p>
+<div id="overlap" hidden></div>
+</div>
+<fieldset class="formRow" id="unitField"><legend>Whose income is it?</legend>
+<div class="segment"><label><input type="radio" name="unit" value="individual"><span>Individual</span></label><label><input type="radio" name="unit" value="household"><span>Household</span></label></div>
+<p class="helper" id="unitHelp">Choose the people included in your total.</p>
+</fieldset>
+<div class="formRow" id="wealthUnit" hidden><b>Family net worth</b><p class="helper">Count just yourself if you manage finances alone. Otherwise include everyone who shares your finances.</p></div>
+<div class="formRow">
+<label for="amount" id="amountLabel">Annual income before tax</label>
+<div class="fieldbox amountBox">
+<input id="amount" inputmode="text" type="text" placeholder="Enter amount" aria-describedby="amountHelp" autocomplete="off" maxlength="25" spellcheck="false">
+<select id="currency" aria-label="Currency"><option value="">Currency</option><option>USD</option><option>CAD</option><option>MXN</option><option>GBP</option></select>
+</div>
+<p class="helper" id="amountHelp"></p>
+</div>
+<div id="validation" role="alert"></div>
+<button type="submit" class="key go">See my bracket <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+<button type="button" class="under" id="browse"><span>Explore without an amount</span></button>
+</form>
+<div class="underform"><button class="under" data-clear><span>Start over</span></button><button class="under" data-guide="sources"><span>Data &amp; sources</span> ↗</button></div>
+</section>
+<section class="page inset" id="browsePage" hidden>
+<div class="kicker">No amount needed</div>
+<h1 tabindex="-1">Explore the <em>brackets.</em></h1>
+<div class="card readbox" id="rangeData"></div>
+<div class="control"><button class="key" data-edit>Back to my inputs</button><button class="under" data-guide="sources"><span>Data &amp; sources</span> ↗</button></div>
+</section>
+<section class="page inset" id="limited" hidden>
+<div class="kicker">Country &amp; world</div>
+<h1 tabindex="-1" id="limitedHeading">Look <em>worldwide.</em></h1>
+<div class="card readbox"><h2 id="where"></h2><p id="coverageNote"></p><p id="nextHelp"></p>
+<button id="globalOnly" class="key go">Compare worldwide <svg class="icon" aria-hidden="true"><use href="#globe"/></svg></button>
+</div>
+<div class="control"><button class="under" data-edit><span>Edit inputs</span></button><button class="under" id="otherExample"><span>Try a sample</span></button><button class="under" data-clear><span>Start over</span></button></div>
+</section>
+<section id="pick" class="page inset" hidden>
+<div class="kicker">Choose an example</div>
+<h1 tabindex="-1">Meet the <em id="picktitle">households.</em></h1>
+<p id="explain"></p>
+<div id="incomeGroup" class="samples">
+<button class="sample-btn" data-id="dayton">
+<svg viewBox="0 0 360 140" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="var(--ink,#092e22)" stroke-linejoin="round" stroke-linecap="round" stroke-width="2">
+  <defs>
+    <linearGradient id="dayton-sky" x2="0" y2="1">
+      <stop stop-color="var(--sky,#ddf7df)"/><stop offset="1" stop-color="var(--low,#9addbd)"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#dayton-sky)" stroke="none" d="M0 0h360v140H0z"/>
+  <g class="morning" stroke="#efad2e" stroke-width="2.8">
+    <circle cx="306" cy="34" r="18" fill="#ffdb65" stroke="none"/>
+    <path d="M306 5v6m-21 2 5 5m-12 16h6m38-16 5-5m2 21h6"/>
+  </g>
+  <g class="evening" fill="#ffe397" stroke="none">
+    <path d="M310 12a20 20 0 1 0 14 32 23 23 0 0 1-14-32M333 9q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7M192 24q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5"/>
+    <circle cx="53" cy="13" r="2"/><circle cx="270" cy="16" r="2"/>
+  </g>
+  <g fill="#fcffed" stroke="none">
+    <path d="M-5 37q3-13 15-9c5-17 29-15 31 1q14-4 17 8zM284 56q2-12 17-10c3-11 17-13 24-6 7-20 33-17 38-3v19zM169 64q2-10 12-8c6-16 27-15 32 1q11-2 13 7z"/>
+  </g>
+  <path stroke="#fcffed" stroke-width="3" d="M13 44h16m8 0h6M313 63h20m6 0h8"/>
+  <path fill="var(--hill,#89cf79)" stroke="none" d="M0 69q46-4 107 20Q188 66 229 89q68-25 131-15v31H0z"/>
+  <path fill="var(--city,#75c7a2)" stroke-width="1.6" d="M116 96V81h16v6h18V70h23v9h10V61h25v11h12V58h18v14h31V61h18v15h23V66h15v13h17v17z"/>
+  <path fill="var(--walls,#ffefbf)" d="M199 94V52h6V41h17v11h6v42m12 0V31h31v63m13 0V70h6v-9h14v9h5v24"/>
+  <path fill="var(--siding,#edb579)" stroke="none" d="M262 32h8v56h-8zM219 53h8v34h-8zM301 71h7v13h-7z"/>
+  <path stroke="var(--windows,#38755e)" stroke-width="3.5" d="M246 38h10m-10 7h10m-10 7h10m-10 7h10m-10 7h10m-10 7h10m-49-14v15m6-15v15m81 1v6m-133-5h6m24-8h2m0 7h2"/>
+  <path fill="var(--trees,#439b61)" d="M-4 83q8-11 18-5 5-17 20-8 12-2 16 12 8-6 14 3 11-9 20 1 10-4 13 3h68q6-10 15-5 8-11 19-1 12-7 18 4 15-17 29 0 13-9 23-1 9-13 21-3 8-5 14 0 3-15 17-11 14-16 25 0 10-6 19 1v30H-4z"/>
+  <path fill="var(--city,#75c7a2)" stroke="none" d="M0 94h360v46H0z"/>
+  <path fill="var(--valley,#247e5b)" stroke="none" opacity=".55" d="M0 98h360v21h-73l-7-8-8 9-44-1-9-11-6 11h-49l-6-10-6 11h-46l-8-6-8 6H0z"/>
+  <path fill="var(--walls,#ffefbf)" d="M0 93h360v22h-20q-24-25-54 0h-9q-24-25-54 0h-9q-24-25-54 0h-9q-24-25-54 0h-9q-24-25-54 0H0z"/>
+  <path d="M0 98h360M84 115h16m47 0h16m47 0h16m47 0h16" stroke-width="3"/>
+  <path d="M82 123h27m8 0h8m17 8h48m15-9h28m9 0h5m16 10h35" stroke="#fcffed" stroke-width="2.7"/>
+  <path fill="var(--land,#0c4836)" d="M-3 98q15-12 26 1 18-7 25 13 13-5 24 10 44 0 58 21H-3zm363 13q-13-6-21 7-23-7-30 13-23-2-33 12h87z"/>
+  <path fill="var(--hill,#89cf79)" d="M-3 113q10-6 21 6 16-6 24 9 21-6 32 15H-3zM327 143q12-23 36-17v17z"/>
+  <g transform="translate(109 45) rotate(-10)" stroke-width="2.5">
+    <path d="M-95 3h20m7 0h5m-21 8h12" stroke="var(--spark,#459676)"/>
+    <path d="M9 14l13 14 9-15"/>
+    <circle cx="22" cy="27" r="5.5" fill="var(--ink,#092e22)"/>
+    <circle cx="22" cy="27" r="2" fill="#ffefbf" stroke="none"/>
+    <path fill="#ed553a" d="M-55 6l-2-20q13-3 20 15l24-1q4 12 18 0l34-2q13 12-5 22Q-5 23-55 6z"/>
+    <path d="M-51 4h23m-25-13h7" stroke="#ffefbf" stroke-width="3.5"/>
+    <path fill="#ffce54" d="M32-2h9q12 9 0 21h-9z"/>
+    <path d="M48 8q-7-21-1-21t3 21q8 20 2 20t-4-20z" fill="var(--ink,#092e22)"/>
+    <circle cx="49" cy="8" r="4.4" fill="#ffce54"/>
+    <path d="M56-6q7 10 3 22" stroke-width="1.8"/>
+    <path d="M7-1v-7q8 0 9 7" fill="#bcf2e1"/>
+    <path d="M-15 11l-8-29m38 29 13-29M9 11 3-18"/>
+    <path fill="#ff6447" d="M-31-23h61q8 0 8 8h-66q-9 0-3-8zM-20 10h42q7 0 8 8h-47q-9 0-3-8z"/>
+    <path d="M-26-19h15m-4 33h10" stroke="#ffdb99" stroke-width="2"/>
+  </g>
+</svg>
+
+<span class="sample-inner"><b>Dayton, Ohio</b><strong>$105,000 <span>a year</span></strong><small>Montgomery County</small></span><span class="forward">Compare <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+</button>
+<button class="sample-btn" data-id="seattle">
+<svg viewBox="0 0 360 140" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="var(--ink,#092e22)" stroke-linejoin="round" stroke-linecap="round" stroke-width="2">
+  <defs>
+    <linearGradient id="seattle-sky" x2="0" y2="1">
+      <stop stop-color="var(--sky,#ddf7df)"/><stop offset="1" stop-color="var(--low,#9addbd)"/>
+    </linearGradient>
+    <path id="seattle-fir" d="M0 0l-11 26 6-2-11 23 8-3-14 25h44L8 44l8 3L5 24l6 2z"/>
+  </defs>
+  <path d="M0 0h360v140H0z" fill="url(#seattle-sky)" stroke="none"/>
+  <g class="morning" stroke="#efad2e" stroke-width="2.8">
+    <circle cx="207" cy="37" r="19" fill="#ffdb65" stroke="none"/>
+    <path d="M207 7v6m-22 3 5 5m-13 16h6m41-16 5-5m2 21h6"/>
+  </g>
+  <g class="evening" fill="#ffe397" stroke="none">
+    <path d="M210 15a20 20 0 1 0 14 32 23 23 0 0 1-14-32M236 7q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7M48 9q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5"/>
+    <circle cx="153" cy="16" r="2"/><circle cx="279" cy="12" r="2"/>
+  </g>
+  <path fill="#fcffed" stroke="none" d="M-4 38V19q12-1 17 9c7-17 31-11 33 1q13-2 17 9zM138 55q3-12 18-10 11-21 28-4 8-5 16 3 17-3 21 11zM304 34q2-11 14-9 8-21 26-7 13-4 20 5v11z"/>
+  <path stroke="#fcffed" stroke-width="3" d="M26 45h15m7 0h6m273-4h21"/>
+  <path fill="var(--hill,#89cf79)" stroke="none" d="M0 77l49-25 51 33 48-19 41 18 47-18 38 13 50-32 36 22v35H0z"/>
+  <path fill="var(--city,#75c7a2)" d="M150 100l65-39 15-4 26-25 21-2 13 14 10 3 20 21 40 21v12z"/>
+  <path fill="var(--trees,#439b61)" stroke="none" d="M268 35l15 28-3 9 24 27h44l-43-27-14-16z"/>
+  <path fill="#fcffed" d="M209 65l21-8 26-25 21-2 13 14 10 3 20 21-26-9 3 11-22-18-6 12-8-15-22 25 4-15-12 8 1-5-35 11z"/>
+  <path fill="var(--valley,#247e5b)" stroke="none" d="M148 98q66-6 107-23 43 17 105-11v41H148z"/>
+  <path fill="var(--city,#75c7a2)" d="M17 105V69h28V55h19v29h23V72h37v8h10V61h23v12h16v-7h18v18h15V73h18v14h10v-6h14v23z"/>
+  <path fill="var(--walls,#ffefbf)" d="M116 98V64h9V51h21v47m17 0V81h6v-9h11v9h6v17M56 98V74h23v24"/>
+  <path stroke="var(--windows,#38755e)" stroke-width="3.5" d="M131 57v26m8-26v19m-73 4h6m-6 7h6m104 0h3m32-7h5m-87-34v-4"/>
+  <path fill="var(--trees,#439b61)" d="M0 94q10-13 24-4 13-16 25-1 11-7 21 5 11-7 22 1 11-11 27-1 15-14 27-2 13-9 22 0 15-4 19 4 12-12 24-2 10-10 23 0 10-11 23-3 13-10 23-4 10-11 24-6 18-16 32-2l24-7v34H0z"/>
+  <path fill="var(--city,#75c7a2)" d="M-2 103h364v40H-2z"/>
+  <path stroke="var(--windows,#38755e)" d="M131 111h22m8 0h16m-72 16h38m141-15h14m-33 20h46" opacity=".7"/>
+  <path stroke="#fcffed" stroke-width="2.6" d="M144 120h11m18 12h27m13 0h8m18-21h21m-10 10h19"/>
+  <g stroke-width="2.4">
+    <path fill="#fff3cc" d="M79 112q23-40 5-68h7q17 28-5 68zm38 0q-23-40-5-68h-7q-17 28 5 68z"/>
+    <path fill="#fff3cc" d="M94 110l2-65h4l2 65z"/>
+    <path fill="#eb6541" d="M86 46h24l-5 8H91z"/>
+    <path fill="#fff3cc" d="M68 37l18-7 5-7h14l5 7 18 7-13 8q-17 6-34 0z"/>
+    <path fill="var(--ink,#092e22)" d="M70 37h56l-8 5H78z"/>
+    <path stroke="#ffd05a" stroke-width="2.7" d="M82 38v2m8-2v2m8-2v2m8-2v2m8-2v2"/>
+    <path d="M84 30h28M98 23V8"/>
+    <circle cx="98" cy="9" r="2.6" fill="#ff6447" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(200 119)">
+    <path d="M-25 0v-8h12v-7h8v7h12v-7h8v7h10v8" fill="#fff3cc"/>
+    <path d="M-27-8h54M-15-15h12m8 0h12M1-8v-13"/>
+    <path d="M1-21h9l-9 4z" stroke="#eb553a" fill="#eb553a"/>
+    <path stroke-width="3" stroke-dasharray="1 6" d="M-20-4h42"/>
+    <path d="M-32 0h64l-9 8h-46z" fill="var(--valley,#247e5b)"/>
+    <path d="M-37 8h69" stroke="#fcffed" stroke-width="2.5"/>
+  </g>
+  <g fill="var(--trees,#439b61)">
+    <use href="#seattle-fir" transform="translate(41 63) scale(.92)"/>
+    <use href="#seattle-fir" transform="translate(317 79) scale(.78)"/>
+  </g>
+  <g fill="var(--land,#0c4836)">
+    <use href="#seattle-fir" transform="translate(12 46) scale(1.25)"/>
+    <use href="#seattle-fir" transform="translate(349 49) scale(1.33)"/>
+    <path d="M-3 109q65-9 104 1 29 9 53 33H-3zM245 143q64-35 118-26v26z"/>
+  </g>
+  <path fill="var(--hill,#89cf79)" d="M-3 126q62-8 105 17H-3zm294 17q34-18 72-15v15z"/>
+</svg>
+
+<span class="sample-inner"><b>Seattle, Washington</b><strong>$150,000 <span>a year</span></strong><small>ZIP area 98103 · King County</small></span><span class="forward">Compare <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+</button>
+</div>
+<div id="wealthGroup" class="samples" hidden>
+<button class="sample-btn" data-id="homeowner">
+<span class="sample-inner"><b>Home and savings</b><strong>$225,000</strong><small>$375,000 in assets<br>− $150,000 in debt</small></span><span class="forward">Compare <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+</button>
+<button class="sample-btn" data-id="debt">
+<span class="sample-inner"><b>More debt than assets</b><strong>−$15,000</strong><small>$10,000 in assets<br>− $25,000 in debt</small></span><span class="forward">Compare <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+</button>
+</div>
+<p id="unitnote"></p>
+<div class="util"><button class="under" id="backhome"><span>Back to my inputs</span></button> <button class="under" data-guide="sources"><span>Data &amp; sources</span> ↗</button></div>
+</section>
+<section id="reveal" class="page inset" hidden>
+<div id="echo" hidden></div>
+<div class="revealIntro"><div id="sampleSum" class="kicker"></div></div>
+<h1 id="headline" tabindex="-1"></h1><p id="contextNote"></p>
+<button id="jumpWorld"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>Compare worldwide →</button>
+<div class="lens" data-place="0">
+<div class="postcard">
+<div class="view">
+<svg class="scape" viewBox="0 0 500 246" preserveAspectRatio="xMidYMax slice" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <g id="lens-fir"><path d="M-2 0v-24h5V0" fill="var(--land)"/><path d="M0-68l-14 30h6l-13 28h42L8-38h7Z" fill="var(--trees)" stroke="var(--land)" stroke-width="2"/><path d="M0-55v38" stroke="var(--land)" stroke-width="3"/></g>
+          <g id="lens-cloud" fill="#fffdef"><path d="M0 0q0-13 17-12C19-40 57-42 60-19Q80-23 83-9Q98-12 102 0Z"/><rect x="22" y="7" width="39" height="4" rx="2"/></g>
+          <g id="lens-tower"><path d="M0 0v-100h38V0" fill="var(--city)" stroke="var(--valley)" stroke-width="2"/><path d="M10-88h17m-17 15h17m-17 15h17m-17 15h17m-17 15h17" stroke="var(--windows)" stroke-dasharray="2 10" stroke-width="6"/></g>
+        </defs>
+        <g class="morning" stroke="#ecab24" stroke-width="4"><circle cx="398" cy="62" r="27" fill="#ffd460" stroke="none"/><path d="M398 17v9m32 4-7 7m11 25h10m-21 25 7 7m-32 4v9m-26-20-6 7m-5-32h-9m20-25-6-7"/></g>
+        <g class="evening" fill="#ffe294"><path d="M397 27a34 34 0 1 0 36 48 36 36 0 0 1-36-48"/><use href="#star" x="80" y="25" width="19" height="19"/><use href="#star" x="335" y="29" width="13" height="13"/></g>
+        <g opacity=".86"><use href="#lens-cloud" x="54" y="83"/><use href="#lens-cloud" x="408" y="99"/></g>
+        <path d="M111 109q7-3 12 4 2-9 12-9m15-12q6 0 8 4 3-6 8-6" fill="none" stroke="var(--valley)" stroke-width="3"/>
+        <path d="M-85 228L65 120l19 10 16-4 70 57 119 1 80-65 21 5 12-12 160 100v62H-85Z" fill="var(--city)"/>
+        <path d="M31 145l34-25 19 10 16-4 36 29-31-11-7 14-22-19-10 11-6-16zm299 6 39-32 21 5 12-12 47 30-40-9-14 18-18-16-9 12-7-9z" fill="#fffbe4"/>
+        <path d="M-90 165q133-34 350 35 135-50 330-28v110H-90Z" fill="var(--hill)"/>
+        <g class="metro-zoom">
+          <use href="#lens-tower" x="32" y="207"/><use href="#lens-tower" x="76" y="239"/><use href="#lens-tower" x="112" y="220"/><use href="#lens-tower" x="250" y="239"/><use href="#lens-tower" x="418" y="217"/><use href="#lens-tower" x="462" y="233"/>
+          <g stroke="var(--land)" stroke-width="3" fill="var(--walls)">
+            <path d="M344 49V21m-18 69q20 41-8 122h52q-28-81-8-122Z"/><path d="M344 85v125m-24-38h48"/>
+            <path d="M301 71l23-12 6-10h28l6 10 23 12-18 6-7 14h-36l-7-14Z"/><path d="M304 71h80l-15 6h-50Z" fill="var(--roof)"/><path d="M325 82h38" stroke-dasharray="3 5"/>
+          </g>
+          <path d="M-80 190q166 6 257 19t400-13v70H-80" fill="var(--valley)"/>
+          <path d="M12 215h42m18 9h61m245-6h42m17-7h85" stroke="#bce7c2" stroke-width="4"/>
+        </g>
+        <g class="block-zoom">
+          <path d="M-310 229Q169 174 569 217L810 254H-310Z" fill="var(--trees)"/>
+          <use href="#house" x="-98" y="135" width="95" height="99"/><use href="#house" x="527" y="151" width="90" height="95"/>
+          <use href="#lens-fir" transform="translate(39 224) scale(1.89)"/><use href="#lens-fir" transform="translate(334 217) scale(1.1)"/>
+          <use href="#house" x="154" y="166" width="62" height="65"/>
+          <use href="#house" x="326" y="134" width="94" height="99"/>
+          <use href="#lens-fir" transform="translate(453 242) scale(2)"/>
+          <g stroke="var(--ink)" stroke-width="3" fill="var(--walls)">
+            <path d="M62 169h108v64H62Z"/><path d="M130 169h40v64h-40Z" fill="var(--siding)"/><path d="M139 141v-27h14v32"/>
+            <path d="M50 172l46-55h45l39 55Z" fill="var(--roof)"/><path d="M60 172l36-46 36 46V234H60Z"/>
+            <path d="M73 234v-46h21v46" fill="var(--valley)"/><path d="M106 187h16v18h-16zm36 0h16v18h-16z" fill="var(--windows)"/><circle cx="96" cy="156" r="7" fill="var(--windows)"/><circle cx="87" cy="211" r="2" stroke="none" fill="#ffd561"/>
+          </g>
+          <path d="M-42 249Q50 216 229 237Q386 195 559 239v29H-42Z" fill="var(--hill)" stroke="var(--land)" stroke-width="3"/>
+        </g>
+        <g class="country-zoom">
+          <circle cx="250" cy="555" r="413" fill="#5abfb8" stroke="var(--ink)" stroke-width="4"/>
+          <path d="M-8 235Q74 168 184 149l65-4-19 26 72 11 32-25q95 15 165 74l-9 23H351l-28-30-69 8-43 19H-8Z" fill="var(--hill)"/>
+          <path d="M-20 247Q234 42 520 247" fill="none" stroke="var(--land)" stroke-width="3"/>
+          <use href="#lens-tower" transform="translate(365 193) scale(.66 .88)"/><use href="#lens-tower" transform="translate(395 203) scale(.71 1.28)"/><use href="#lens-tower" transform="translate(426 214) scale(.71)"/>
+          <use href="#lens-fir" x="183" y="170"/><use href="#lens-fir" transform="translate(214 164) scale(.7)"/>
+          <g stroke="#c54d30" fill="none"><path d="M68 214V124m39 81V100" stroke-width="8"/><path d="M11 220l145-53M14 214q45-38 54-89 20 56 39-23 14 40 49 65M81 149v48m15-54v45m-45-20v34m75-64v38" stroke-width="3"/></g>
+          <path d="M83 127Q235 24 404 107" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="5 9"/>
+        </g>
+        <g class="traveler"><use href="#coin" x="160" y="30" width="180" height="164"/></g>
+      </svg>
+
+<div id="bank" hidden><svg viewBox="0 0 500 246" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">
+ <defs>
+  <linearGradient id="worth-sky" x2="0" y2="1">
+   <stop stop-color="var(--sky,#ddf7df)"/>
+   <stop offset=".7" stop-color="var(--mid,#c5f2da)"/>
+   <stop offset="1" stop-color="var(--low,#9addbd)"/>
+  </linearGradient>
+  <path id="worth-glint" d="M0-15Q1-2 13 0Q2 1 0 15Q-2 2-13 0Q-2-2 0-15Z"/>
+  <g id="worth-piece" stroke="#061d17" stroke-width="3">
+   <path fill="#d68d26" d="M-32 0A32 9 0 0 1 32 0V11C32 24-32 24-32 11Z"/>
+   <path fill="#ffc554" stroke="none" d="M-23 2H13V18Q-8 20-23 16Z"/>
+   <path d="M-25 6v9m9-6v8m10-7v8M6 10v8m12-10v9m8-11v9" fill="none" stroke-width="2"/>
+   <ellipse rx="32" ry="9" fill="#ffdd7d"/>
+   <ellipse rx="22" ry="4.5" fill="#ffc554" stroke="#d68d26" stroke-width="1.8"/>
+   <path d="M-26-2q5-4 20-4" stroke="#fff5cf" fill="none"/>
+  </g>
+ </defs>
+ <path fill="url(#worth-sky)" d="M0 0H500V246H0Z"/>
+ <g fill="#fffef0" opacity=".65">
+  <path d="M9 69q1-13 20-11c5-22 38-25 45-1q20-5 23 12Z"/>
+  <path d="M369 65q3-12 18-10c4-16 22-22 34-12c9-33 51-30 58 1q20-3 25 21Z"/>
+  <path stroke="#fffef0" stroke-width="4" d="M36 79h21m9 0h9m320-4h11m10 0h42"/>
+ </g>
+ <path fill="var(--city,#75c7a2)" d="M0 111Q72 84 175 128T365 121Q449 81 500 95V234H0Z"/>
+ <path fill="var(--hill,#89cf79)" d="M0 126Q83 99 233 168Q408 104 500 118V246H0Z"/>
+ <g fill="var(--trees,#439b61)">
+  <ellipse cx="39" cy="118" rx="16" ry="32"/>
+  <ellipse cx="75" cy="127" rx="11" ry="24"/>
+  <ellipse cx="457" cy="109" rx="14" ry="37"/>
+  <ellipse cx="428" cy="128" rx="10" ry="24"/>
+  <path d="M0 136Q90 130 230 191Q391 138 500 137V246H0Z"/>
+ </g>
+ <path d="M39 123v31m36-23v28m382-48v38m-29-18v28" stroke="var(--valley,#247e5b)" stroke-width="4"/>
+ <path fill="var(--valley,#247e5b)" d="M0 151Q95 143 262 196Q364 159 500 145V246H0Z"/>
+ <path fill="var(--hill,#89cf79)" d="M0 197Q245 150 500 187V246H0Z"/>
+ <path d="M34 211l-5-5m13 5 4-8m47 28-3-4m10 4 3-6m347-17-4-6m12 6 6-7m-34 29 3-4" fill="none" stroke="var(--trees,#439b61)" stroke-width="3"/>
+ <ellipse cx="230" cy="212" rx="127" ry="14" fill="var(--valley,#247e5b)" opacity=".75"/>
+ <ellipse cx="363" cy="214" rx="53" ry="10" fill="var(--valley,#247e5b)" opacity=".75"/>
+ <g fill="var(--glint,#21835b)">
+  <use href="#worth-glint" transform="translate(109 89) scale(.84)"/>
+  <use href="#worth-glint" transform="translate(183 35) scale(.65)"/>
+  <use href="#worth-glint" transform="translate(313 47)"/>
+  <use href="#worth-glint" transform="translate(333 29) scale(.53)"/>
+ </g>
+ <g stroke="#061d17" stroke-width="3.7" fill="none">
+  <path d="M307 137C344 146 349 107 332 111C311 116 353 149 360 111" stroke-width="10"/>
+  <path d="M307 137C344 146 349 107 332 111C311 116 353 149 360 111" stroke-width="4" stroke="#ffabb4"/>
+  <path fill="#d86676" d="M137 178l6 24q1 6 8 6h13q5 0 6-6l4-18m61 1 5 19q1 5 6 5h14q5 0 6-6l5-21"/>
+  <path fill="#ffabb4" d="M136 108Q119 58 135 62Q160 65 172 89Z"/>
+  <path fill="#df697b" stroke="none" d="M140 96q-10-30 0-23q11 6 17 17Z"/>
+  <defs><path id="worth-body" d="M126 133C129 92 167 73 224 73C276 73 315 94 317 139Q319 174 295 190L292 209Q291 216 285 216H267Q260 216 259 210L258 203Q225 210 195 204L194 210Q193 216 187 216H169Q163 216 162 209L159 194Q121 174 126 133Z"/></defs><use href="#worth-body" fill="#ffb4b8"/>
+  <path fill="#f08390" stroke="none" d="M130 150C152 190 213 197 265 183Q308 172 313 121Q322 168 293 189L290 209Q289 214 285 214H267Q262 214 261 209L259 200Q225 208 193 201L192 210Q191 214 187 214H169Q165 214 164 209L161 193Q136 179 130 150Z"/>
+  <use href="#worth-body" fill="none"/>
+  <path stroke="#fff0d9" stroke-width="6" d="M150 100q13-13 35-16m91 9q11 5 17 13m6 9 1 2"/>
+  <path stroke="#d86676" stroke-width="7" d="M232 87q17-1 34 4"/>
+  <path stroke-width="6" d="M232 85q17-1 34 4"/>
+  <path fill="#ffb4b8" d="M188 93C194 77 212 60 224 61Q235 65 220 105Q214 116 201 110"/>
+  <path fill="#e26d80" stroke="none" d="M197 96q4-12 21-24q5 11-6 31q-7 4-15-7"/>
+  <g fill="#061d17" stroke="none">
+   <ellipse cx="141" cy="124" rx="5.6" ry="11"/>
+   <ellipse cx="189" cy="124" rx="6.3" ry="11.8"/>
+   <ellipse cx="206" cy="144" rx="11" ry="6.5" fill="#f26e78"/>
+  </g>
+  <path fill="#061d17" d="M148 159Q171 166 188 151Q185 176 167 175Q155 173 148 159Z"/>
+  <path fill="#ff9077" stroke="none" d="M159 170q8-8 20-2q-8 10-20 2"/>
+  <path d="M184 149q5-1 8 4" stroke-width="3"/>
+  <g transform="translate(145 147) rotate(-8)">
+   <ellipse cx="4" rx="26" ry="18" fill="#df697b"/>
+   <ellipse cx="-3" cy="-1" rx="23" ry="18" fill="#ff929f" stroke-width="3"/>
+   <path stroke="#ffe0ce" stroke-width="3.5" d="M-19-9q5-6 14-6"/>
+   <path stroke-width="6" d="M-12-4v7M4-4v7"/>
+  </g>
+  <g transform="translate(250 39) rotate(15)" stroke-width="3">
+   <ellipse cx="-2" rx="26" ry="28" fill="#c98232"/>
+   <path d="M-25-13h7m-10 10h7m-6 10h7m-3 9h8" stroke-width="2"/>
+   <ellipse cx="3" rx="24" ry="28" fill="#ffdd7d"/>
+   <ellipse cx="3" rx="18" ry="21.5" fill="#ffc554" stroke="#d68d26" stroke-width="2.5"/>
+   <path d="M-15-8Q-10-23 3-23" stroke="#fff1c6" stroke-width="4"/>
+   <use href="#worth-glint" transform="translate(3 0) scale(.84)" fill="#fff6c7" stroke="none"/>
+  </g>
+  <path stroke="var(--glint,#21835b)" stroke-width="3" d="M210 27l2 13m78-23-5 13m8 9-2 7"/>
+ </g>
+ <use href="#worth-piece" x="361" y="196"/>
+ <use href="#worth-piece" x="358" y="184"/>
+ <use href="#worth-piece" x="362" y="172"/>
+ <use href="#worth-piece" x="361" y="160"/>
+ <use href="#worth-glint" transform="translate(388 136) scale(.86)" fill="#fff4af"/>
+ <use href="#worth-glint" transform="translate(102 167) scale(.74)" fill="#fff4af"/>
+</svg>
+</div>
+<div class="gap" role="status" aria-atomic="true"><strong></strong><span></span><small></small></div>
+</div>
+<div class="places" id="loc" role="group" aria-labelledby="compareTitle">
+<h3 id="compareTitle">Compare with households in…</h3>
+<div id="areas"></div>
+<div id="caution" hidden></div>
+</div>
+<div class="balance" hidden>
+<h2 id="balanceTitle"></h2>
+<div class="ledger"></div>
+<p id="balanceNote"></p>
+</div>
+</div>
+</div>
+<div class="control">
+<button id="world" class="key"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span>Compare worldwide</span> →</button>
+<button class="under" id="reflect"><span>What could change?</span></button>
+<button class="under" id="directShare"><span>Share my result</span></button>
+</div>
+<p id="basis"></p><div class="aux">
+<button class="under" data-guide="sources"><span id="source"></span> ↗</button>
+<button class="under" data-edit><span>Edit inputs</span></button>
+<button class="under" data-clear><span>Start over</span></button>
+</div>
+</section><section id="planet" class="page inset" hidden>
+ <p id="internationalEcho"></p>
+ <div id="planetMetric" class="kicker"></div>
+ <h1 tabindex="-1" id="planetTitle"></h1>
+ <div class="globeCard">
+  <div id="orbital"><div aria-hidden="true" class="atlas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 300" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <clipPath id="mb-full-ocean"><circle cx="205" cy="147" r="114"/></clipPath>
+  <path id="mb-full-orbit" d="M14 147C14 190 100 224 205 224S396 190 396 147" transform="rotate(-18 205 147)"/>
+  <path id="mb-full-twinkle" d="M0-21Q2-3 18 0Q2 3 0 21Q-3 3-18 0Q-3-3 0-21Z"/>
+ </defs>
+ <ellipse cx="205" cy="281" rx="84" ry="7" fill="var(--spark,#459676)" opacity=".28"/>
+ <g fill="var(--glint,#21835b)">
+  <use href="#mb-full-twinkle" transform="translate(40 105) scale(.51)"/>
+  <use href="#mb-full-twinkle" transform="translate(315 254) scale(.62)"/>
+  <circle cx="103" cy="29" r="3.5"/><circle cx="390" cy="194" r="3.6"/>
+  <circle cx="66" cy="271" r="3.6"/><circle cx="268" cy="23" r="3"/>
+ </g>
+ <g fill="var(--sun,#ffd05a)" stroke="var(--ink,#092e22)" stroke-width="2.8">
+  <use href="#mb-full-twinkle" transform="translate(68 69)"/>
+  <use href="#mb-full-twinkle" transform="translate(352 226) scale(1.05)"/>
+ </g>
+ <path transform="rotate(-18 205 147)" d="M14 147C14 104 100 70 205 70S396 104 396 147" stroke="var(--glint,#21835b)" stroke-width="4.5" stroke-dasharray="8 11"/>
+ <g clip-path="url(#mb-full-ocean)">
+  <circle cx="205" cy="147" r="114" fill="#6ad7cf"/>
+  <g stroke="#178c82" stroke-width="2" opacity=".45" transform="rotate(-10 205 147)">
+   <ellipse cx="205" cy="147" rx="71" ry="114"/>
+   <path d="M97 107Q205 69 313 107M89 150H321M97 195Q205 232 313 195M205 33V93M205 185V262"/>
+  </g>
+  <g fill="#abe983" stroke="#104a34" stroke-width="2.8">
+   <path d="M86 84L156 23L175 38L164 48L172 55L161 65Q159 72 168 73L176 69L186 83L174 86L170 94L161 93L153 105Q140 108 141 118L141 124Q136 126 133 116Q118 113 121 124L126 130L133 127L130 137L140 144L137 149L125 142L115 139L105 126L100 116L90 118Z"/>
+   <path d="M180 45Q196 32 224 40L216 56L204 61L199 73Q192 79 189 66L190 60L180 55Z" fill="#d9f6b7"/>
+   <path d="M137 148Q144 138 151 144L160 145L166 153L173 155L178 166L193 172Q202 176 193 184L186 191L182 203L170 208L167 217L160 224Q158 232 165 238Q153 239 148 223L146 198L143 187Q125 175 129 160Z"/>
+   <path d="M319 66L267 42L258 58L247 69L249 76L257 74L269 63L264 79L253 84L251 90L240 92L237 103L247 104L255 98L262 106L266 103L263 95L274 103L279 99L290 105L298 104L305 116L320 119Z"/>
+   <path d="M247 114L261 111L268 119L285 119L301 142L313 141Q312 150 299 159L294 169L296 179L286 184L281 198Q276 208 265 208L259 191L260 179L254 167L254 157L237 158L227 148L228 134Z"/>
+   <path d="M291 117L302 118L309 125L319 126L309 135L302 135ZM304 178Q306 191 297 196L297 186Z"/>
+   <path d="M129 266L170 249L188 250L200 242L221 246L252 237L265 256Z" fill="#e4ffe8"/>
+  </g>
+  <path d="M139 132l8 2m6 2 2 1M232 82l3 4M227 87l-1 2M213 73h5" stroke="#104a34" stroke-width="4"/>
+  <path d="M104 154q4 5 9 0q4 5 9 0M198 199q5 5 10 0q5 5 10 0M194 90q4 4 8 0q4 4 8 0" stroke="#ddfff1" stroke-width="3"/>
+  <path d="M87 130C106 270 301 267 301 94L334 117V273H88Z" fill="#086657" opacity=".22"/>
+  <path d="M105 119Q113 89 141 68M151 61l5-3" stroke="#fffde1" stroke-width="7" opacity=".88"/>
+ </g>
+ <circle cx="205" cy="147" r="114" stroke="var(--ink,#092e22)" stroke-width="5"/>
+ <g transform="rotate(-9 201 137)">
+  <g fill="#062e23">
+   <ellipse cx="180" cy="123" rx="8.5" ry="16"/><ellipse cx="218" cy="123" rx="8.5" ry="16"/>
+   <path d="M178 150Q201 159 225 147Q222 173 203 174Q186 174 178 150Z" stroke="#062e23" stroke-width="3.5"/>
+  </g>
+  <circle cx="183" cy="116" r="3.3" fill="#fffdf2"/><circle cx="221" cy="116" r="3.3" fill="#fffdf2"/>
+  <path d="M191 165Q201 157 215 165Q204 178 191 165" fill="#ff936f"/>
+  <path d="M173 153q1-6 9-7M220 144q7-1 10 5" stroke="#062e23" stroke-width="3.8"/>
+  <path d="M160 140h7M233 137h7" stroke="#ff9a71" stroke-width="8"/>
+ </g>
+ <use href="#mb-full-orbit" stroke="var(--ink,#092e22)" stroke-width="10"/>
+ <use href="#mb-full-orbit" stroke="var(--sun,#ffd05a)" stroke-width="5"/>
+ <path d="M45 227q16 6 44 4M315 169q23-12 34-23" stroke="#fff6d6" stroke-width="3.4"/>
+ <g transform="translate(361 73) rotate(11) scale(.41) translate(-165 -127)" color="var(--glint,#21835b)">
+  <use href="#coin" width="330" height="300"/>
+ </g>
+ <path d="M307 83l-17 3M311 93l-14 5" stroke="var(--glint,#21835b)" stroke-width="3.6"/>
+ <use href="#mb-full-twinkle" fill="#fff8ce" stroke="var(--ink,#092e22)" stroke-width="3" transform="translate(109 231) scale(.78)"/>
+</svg>
+</div><div id="math"></div></div>
+  <div id="perAdult"><div id="worldResult"></div>
+   <button type="button" class="under" id="worldMethod" data-guide="sources" data-at="widGuide"><span>World Inequality Database</span> ↗</button>
+  </div>
+ </div>
+ <p id="distance"></p>
+ <div class="control">
+ <button class="key" id="worldShare"><svg class="icon" aria-hidden="true"><use href="#upload"/></svg>Share my result</button>
+ <button class="under" id="worldBack"><span>Back to results</span></button>
+ <button class="under" id="worldEdit"><span>Edit world inputs</span></button>
+ </div>
+ <div class="util"><button class="under" data-guide="bias" id="planetBias"><span>Why the middle moves</span> ↗</button><button class="under" data-clear><span>Start over</span></button></div>
+</section>
+
+<section id="thought" class="page inset" hidden>
+<div class="kicker" id="thoughtLabel"></div>
+<h1 tabindex="-1" id="thinkTitle"></h1>
+<p id="lead"></p>
+<div class="choices">
+<div class="c-deck">
+<div class="c-gap"><strong></strong><p></p><small></small></div>
+<div class="c-pick">
+   <h3 id="c-prompt">What choices could that change?</h3>
+   <div class="c-hand" role="group" aria-labelledby="c-prompt">
+    <button type="button" aria-pressed="true" aria-controls="c-scene">
+     <svg viewBox="0 0 112 88" aria-hidden="true" fill="none" stroke="#092e22" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="54" cy="78" rx="37" ry="5" fill="#092e22" stroke="none" opacity=".2"/>
+      <g transform="rotate(-9 55 44)">
+       <rect x="23" y="16" width="65" height="58" rx="9" fill="#56c294"/>
+       <rect x="19" y="12" width="65" height="57" rx="8" fill="#fffbed"/>
+       <path d="M19 31V20q0-8 8-8h49q8 0 8 8v11Z" fill="#fa7752"/>
+       <path d="M34 7v12M69 7v12" stroke-width="6"/>
+       <path d="M32 42h3m10 0h3m10 0h3m10 0h1M32 54h3m10 0h3" stroke-width="5"/>
+      </g>
+      <circle cx="76" cy="58" r="21" fill="#83dfc3"/>
+      <circle cx="76" cy="58" r="15" fill="#fffbed" stroke-width="2"/>
+      <path d="M76 47v12l7 4M7 34l5 2M13 21l4 5"/>
+     </svg>Time off
+    </button>
+    <button type="button" aria-pressed="false" aria-controls="c-scene" data-scene="The car breaks down on Monday. Could you pay for the repair without borrowing or putting off another bill?">
+     <svg viewBox="0 0 112 88" aria-hidden="true" fill="none" stroke="#092e22" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="55" cy="78" rx="42" ry="5" fill="#092e22" stroke="none" opacity=".2"/>
+      <path d="M24 51 33 27q3-8 11-8h20q9 0 12 8l10 24Z" fill="#fa7752"/>
+      <path d="m34 43 6-15h29l7 15Z" fill="#b0eee3"/>
+      <path d="m45 38 5-6m5 6 4-5" stroke="#fff"/>
+      <rect x="20" y="56" width="15" height="21" rx="5" fill="#43625a"/>
+      <rect x="74" y="56" width="15" height="21" rx="5" fill="#43625a"/>
+      <path d="M18 65V52q0-10 11-10h51q11 0 11 10v13Z" fill="#fa7752"/>
+      <circle cx="32" cy="54" r="6" fill="#ffea98"/>
+      <circle cx="77" cy="54" r="6" fill="#ffea98"/>
+      <path d="M47 55h15"/>
+      <rect x="15" y="62" width="79" height="8" rx="4" fill="#c6e1d9"/>
+      <path d="m12 38 13-15a12 12 0 0 1 14-16l-7 8 5 5 8-7a12 12 0 0 1-14 16L19 44q-9 6-7-6Z" fill="#b3cfee"/>
+      <path d="m88 26 6-8m-2 16 9-2"/>
+     </svg>Repairs
+    </button>
+    <button type="button" aria-pressed="false" aria-controls="c-scene" data-scene="The rent goes up. Could you stay near friends and family, or would you need to look farther away?">
+     <svg viewBox="0 0 112 88" aria-hidden="true" fill="none" stroke="#092e22" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="56" cy="78" rx="43" ry="5" fill="#092e22" stroke="none" opacity=".2"/>
+      <path d="M70 33V14h11v30" fill="#f9a06a"/>
+      <path d="M22 40 53 12l32 29v34H22Z" fill="#fff2c6"/>
+      <path d="M13 39 50 8q3-3 7 0l37 31-7 8-34-28-33 28Z" fill="#ff7853"/>
+      <path d="M34 75V48q0-7 8-7t8 7v27" fill="#5fc49b"/>
+      <path d="M44 58h1"/>
+      <path d="M60 43h15v14H60Z" fill="#a1dcf3"/>
+      <path d="M67.5 44v12m-7-6h14" stroke-width="2"/>
+      <path d="M64 75q-5-13 8-12 8-18 20-2 15 0 8 14Z" fill="#82d489"/>
+      <path d="M12 75h89"/>
+     </svg>Housing
+    </button>
+   </div>
+   <p class="c-scene" id="c-scene" role="status" aria-atomic="true">Someone you love needs care. Could you afford to take a week off without pay?</p>
+  </div>
+</div>
+</div>
+<button class="under biaslink" data-guide="bias"><span>Why the middle moves</span> ↗</button>
+<div class="feedback">
+<h2 id="expected"></h2>
+<p>Optional · Only you see your answer.</p>
+<div class="votes" role="group" aria-labelledby="expected">
+<button aria-pressed="false">Lower than I expected</button><button aria-pressed="false">As expected</button><button aria-pressed="false">Higher than I expected</button>
+</div>
+<p role="status" id="response"></p>
+</div>
+<div class="control">
+<button class="key" id="preview"><svg class="icon" aria-hidden="true"><use href="#upload"/></svg>Share my result</button>
+<button class="under" id="thoughtWorld"><span>Compare worldwide</span></button><button class="under" id="backResult"><span>Back to results</span></button>
+<button class="under" data-clear><span>Start over</span></button>
+</div>
+</section>
+
+</main>
+<footer><svg viewBox="0 0 20 20" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1.8"><rect x="3" y="8" width="14" height="10" rx="3"/><path d="M6 8V6a4 4 0 0 1 8 0v2m-4 4v2"/></g></svg>Calculated on your device <span>·</span> <span id="edition"></span></footer>
+<div class="footlinks" role="navigation" aria-label="Project links"><button data-guide="privacy">Privacy</button><span aria-hidden="true">·</span><button data-guide="sources">Data &amp; sources</button><span aria-hidden="true">·</span><a href="https://github.com/mxbaylee/money-brackets" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+</div>
+<dialog id="method" aria-labelledby="guide-title">
+<div class="guidebar"><strong id="guide-title">How it works</strong><button class="dismiss" aria-label="Close" autofocus id="closeGuide">×</button></div>
+<div class="read">
+<section id="intro">
+<svg class="guidecoin" viewBox="0 0 330 300" aria-hidden="true"><use href="#coin"/></svg>
+<h2>Where do you <em>stand?</em></h2>
+<p>Describe your class, or skip the question. Enter a number or try a fictional example. Your answer never changes its financial bracket.</p>
+<p>Compare with the nearest available group first. Local income comparisons cover U.S. Census areas, including ZIP Code Tabulation Areas. They approximate postal boundaries. Some places lack reliable estimates. The U.S. net worth survey compares families nationwide.</p><p>For a wider view, compare your country and the world. We ask which adults share the household total before splitting it equally. Your location follows you between Income and Net Worth. Start over clears both.</p>
+<div class="guidepaths">
+<button data-guide="bias">Why the middle moves <span>→</span></button>
+<button data-guide="sources">Data &amp; sources <span>→</span></button>
+<button data-guide="privacy">What stays private? <span>→</span></button>
+<button data-guide="repo">GitHub project <span>→</span></button>
+</div>
+</section>
+<section id="bias" hidden>
+<h2>Middle class.<br><em>Compared to whom?</em></h2>
+<p>Think of the last time you called someone rich. Who came to mind? Now think of the people you see every day. How many of them have jobs or homes like yours?</p>
+<p>Many people think their income is closer to the middle than it is. Researchers call this <b>middle-income bias</b>. Higher earners tend to underestimate where they stand, while lower earners often overestimate it. The pattern varies across countries.</p>
+<a class="ref" href="https://www.oecd.org/en/publications/does-inequality-matter_3023ed40-en/full-report/component-6.html">Read the OECD research · Figure 3.17 ↗</a>
+<div class="example">
+<h3>One household. Two comparisons.</h3>
+<p>$150,000 a year in 2024 dollars</p>
+<div class="median"><span>98103 median</span><b>$131,154</b></div>
+<div class="track"><i style="width:87.436%"></i></div>
+<div class="median"><span>U.S. median</span><b>$80,734</b></div>
+<div class="track"><i style="width:53.823%"></i></div>
+<p>That income is <b>14% above</b> the local median and <b>86% above</b> the national median. Each full bar represents $150,000.</p>
+<a class="ref" href="https://api.censusreporter.org/1.0/data/show/acs2024_5yr?table_ids=B19013,B19001&amp;geo_ids=16000US3921000,05000US39113,04000US39,86000US98103,16000US5363000,05000US53033,04000US53,01000US">Check the Census figures · 2020–2024 (JSON) ↗</a>
+</div>
+<p>Feeling comfortable and having a financial advantage can go together. What choices does that extra income make possible? What would change if you had to live on the median?</p>
+<p>Income alone can’t tell us what you owe, who depends on you or how secure you feel. Your class is yours to describe.</p>
+<button class="guidejump" data-guide="sources">See the data and calculation →</button>
+</section>
+<section id="sources" hidden>
+<h2>Behind the <em>brackets</em></h2>
+<p>This calculator uses public surveys and modeled estimates. We group the bottom 30%, middle 40% and top 30% into lower, middle and upper financial brackets. We chose those cutoffs for this game. They’re one way to compare, and they don’t define social class.</p>
+<h3>Income close to home</h3><p>Places can straddle counties. We use 2020 ZIP area overlaps and 2024 Census geography. For a ZIP, choose only the places that apply. The U.S. aggregate excludes Puerto Rico.</p><a class="ref" href="https://www.census.gov/programs-surveys/acs/data/summary-file.2024.html">Census summary files ↗</a><p>Household comparisons use B19001 and B19013. Individual comparisons use B19325 for everyone aged 15 or older, including people with no income. Household medians never stand in for individual medians.</p>
+<p>The U.S. Census Bureau’s <b>2020–2024 American Community Survey</b> groups incomes into ranges. We can estimate a bracket from those counts. When a range crosses a cutoff, you may see two possible brackets. For net worth and per-adult estimates we also show both labels at an exact cutoff because small changes to the estimate could move you either way. A ZIP area approximates postal boundaries.</p>
+<div class="refs"><a href="https://api.census.gov/data/2024/acs/acs5/groups/B19001.html">Households ↗</a><a href="https://api.census.gov/data/2024/acs/acs5/groups/B19325.html">Individuals ↗</a><a href="https://api.census.gov/data/2024/acs/acs5/groups/B19013.html">Household medians ↗</a></div>
+<div class="example"><h3>Median household incomes</h3><p>Annual amounts in 2024 USD · ACS B19013</p><div class="median"><span>Dayton</span><b>$45,247</b></div><div class="median"><span>Montgomery County, OH</span><b>$66,139</b></div><div class="median"><span>Ohio</span><b>$71,389</b></div><div class="median"><span>98103</span><b>$131,154</b></div><div class="median"><span>Seattle</span><b>$123,860</b></div><div class="median"><span>King County</span><b>$124,746</b></div><div class="median"><span>Washington</span><b>$98,141</b></div><div class="median"><span>United States</span><b>$80,734</b></div><p>Subtract the median from the example income to get the annual gap. Divide that gap by the median to get the percentage above it. We use household counts from B19001 to decide the bracket separately.</p><a class="ref" href="https://api.censusreporter.org/1.0/data/show/acs2024_5yr?table_ids=B19013,B19001&amp;geo_ids=16000US3921000,05000US39113,04000US39,86000US98103,16000US5363000,05000US53033,04000US53,01000US">View the example data (JSON) ↗</a><a class="ref" href="https://api.censusreporter.org/1.0/data/show/acs2024_5yr?table_ids=B19001,B19013,B19325&amp;geo_ids=16000US3921000,05000US39113,04000US39,86000US98103,16000US5363000,05000US53033,04000US53,01000US,86000US98004,16000US5305210,86000US44122,16000US3971682,16000US3904500,05000US39035">All demo areas · ACS counts (JSON) ↗</a></div><h3>Net worth across the country</h3>
+<p>The Federal Reserve’s <b>2025 Survey of Consumer Finances</b> compares U.S. families, including financially independent people living alone. Net worth adds up assets and subtracts debts. This survey supports a national comparison.</p>
+<a class="ref" href="https://www.federalreserve.gov/econres/scfindex.htm">Survey of Consumer Finances ↗</a><p>We use the 2025 public summary extract. We weight family net worth across all five imputations. The approximate pooled median is $216,100. If the five separate imputations put a boundary on different sides of the amount, we show both possible brackets. This is a sensitivity check, not a sampling confidence interval.</p>
+<h3 id="widGuide" tabindex="-1">World Inequality Database</h3>
+<p>The <b>World Inequality Database (WID)</b> combines surveys, tax records and national accounts to estimate how income and wealth are distributed. Its comparator inspired our worldwide view.</p>
+<p>We split resources equally across adults, following the WID comparator. The underlying equal-split series can treat couples differently. This is an approximation. Use all adults aged 20 and over and a total that covers the same people. Conversions and annual thresholds use WID estimates. Missing factors suppress the affected result. World estimates are modeled, particularly for wealth. A grade of zero indicates an imputed series with limited direct evidence. Lower-quality estimates deserve extra caution. For local tables we convert currencies using annual market exchange rates. For worldwide rankings we use purchasing power for income and market exchange rates for wealth. The world result is approximate. WID includes some income people never receive in cash, such as the rental value of a home they own.</p>
+<div class="refs"><a href="https://wid.world/data-quality/">WID data quality ↗</a><a href="https://wid.world/income-comparator/">Try WID’s comparator ↗</a><a href="https://wid.world/how-does-our-income-comparator-work/">Method ↗</a><a href="https://wid.world/codes-dictionary/">Data definitions ↗</a></div>
+<details class="sourceDetails"><summary>Survey uncertainty and conversions</summary><p>We check both ends of the reported income range. Where available we extend them using approximate margins of error for the shares of people or households below each endpoint. We combine cell margins by root sum of squares and use the Census proportion formula. The result is a screening estimate. It does not account for all correlations between categories.</p><a class="ref" href="https://www2.census.gov/programs-surveys/acs/tech_docs/statistical_testing/2018_Instructions_for_Stat_Testing_ACS.pdf#page=3">Census statistical guidance ↗</a><p>WID series tptinc992j (2024) and thweal992j (2025) give the bracket boundaries. We express 2024 incomes in 2024 prices with the national income price index. We translate global PPP income cutoffs with 2025 purchasing power factors and the same price index. We convert 2025 wealth at annual market rates. We apply thresholds before rounding.</p><a class="ref" href="https://wid.world/data/">WID data explorer ↗</a></details><p class="stamp"><span id="releaseInfo"></span></p>
+<button class="guidejump" data-guide="bias">Read about middle-income bias →</button>
+<button class="guidejump" data-guide="repo">GitHub project →</button>
+</section>
+<section id="privacy" hidden>
+<h2>Your numbers stay <em>in this tab.</em></h2>
+<p>The calculator searches places and runs the comparisons on your device. It has no sign-in, analytics or saved profile. Your two amounts stay separate. Your location follows you between Income and Net Worth.</p>
+<h3>What leaves the calculator?</h3>
+<p><b>Only what you choose to share.</b> Anyone with a result link can read its brackets and infer a range. At a published cutoff, someone might even deduce the exact comparison amount. The source can reveal the country. A place name can make you identifiable. The result is editable and self-reported.</p>
+<p>The link includes the edition, type of comparison and selected brackets. You can opt into one place name. The amount, ZIP, number of adults, class answer and reactions stay out of the link.</p>
+<p>The image is separate. If you check the box to add your class answer, anyone seeing that image can read it. You can review the image before saving.</p>
+<h3>Clearing a visit</h3>
+<p>Start over clears the calculator in this tab. It can’t remove a downloaded image, a copied link, shared posts or browser history. External research links open other websites with their own privacy practices.</p>
+<button class="guidejump" data-guide="intro">How the calculator works →</button>
+</section>
+<section id="repo" hidden>
+<h2>Money Brackets<br><em>on GitHub</em></h2>
+<p>Review the calculation rules and data preparation scripts, or report a problem without posting personal information.</p>
+<a class="ref" href="https://github.com/mxbaylee/money-brackets">Open the GitHub repository ↗</a>
+<button class="guidejump" data-guide="sources">View the public data sources →</button>
+</section>
+<button class="guidejump" data-guide="intro" id="toc">← How it works</button>
+</div>
+</dialog>
+<dialog id="share" aria-labelledby="share-title">
+ <div class="dialogtop"><h2 id="share-title">Share my result</h2><button class="dismiss" aria-label="Close sharing" id="dismissShare">×</button></div>
+ <p class="explain">Social image · Save and attach to your post.</p>
+ <div id="cardPreview"><img id="cardArt" alt=""><span role="status" class="silent" id="readCard"></span></div>
+<label id="allowQuote"><input type="checkbox" id="quote"><span id="quoteName"></span></label>
+ <div class="sharingOpts">
+ <label id="whichUnit">Compare by <select id="set"></select></label>
+ <fieldset id="chooseRows"><legend>Include in the result</legend><div></div></fieldset>
+ <small id="omitted"></small><label id="namePlace">Place names <select id="geo"></select></label>
+ </div>
+ <div id="exactNote" role="alert" hidden><span></span> <a class="under" href="/invitation.png" download="money-brackets-invitation.png">Save an invitation without results ↓</a></div>
+ <p id="warning"></p>
+ <button class="key" id="saveCard">Save social card ↓</button>
+ <details id="linkPreview"><summary>Preview the shared result</summary><div id="linkCard"></div></details>
+ <div class="shareBtns"><button class="under" id="copy">Copy result link</button><a class="under" target="_blank" rel="noopener noreferrer" id="asFriend"><span>View shared result</span> ↗</a></div>
+ <p id="copyStatus" role="status"></p>
+ <label id="manual" hidden>Copy manually<input readonly id="copyText" autocomplete="off"></label>
+
+</dialog>
+
+<dialog id="global" aria-labelledby="gl-title">
+<div class="dialogtop"><h2 id="gl-title">Around the world</h2><button type="button" class="dismiss" aria-label="Close world comparison" id="closeWorld">×</button></div>
+<div id="globalIntro"></div>
+<form id="globalForm" autocomplete="off" novalidate>
+<div class="formRow" id="worldResidence"><label for="residence">Country of residence</label><select id="residence"></select></div>
+<fieldset class="formRow"><legend id="worldQuestion"></legend>
+<div class="worldOpts"><label><input type="radio" name="reuse" value="yes"><span id="reuseYes"></span></label><label><input type="radio" name="reuse" value="no"><span>Use a different total for the whole household</span></label><label><input type="radio" name="reuse" value="separate"><span>We keep our finances separate</span></label></div>
+</fieldset>
+<div class="formRow" id="newTotal" hidden><label for="allAmount" id="totalLabel"></label><input type="text" id="allAmount" maxlength="25" autocomplete="off" placeholder="Enter total"></div>
+<div class="formRow" id="countRow"><label for="adults">Adults aged 20 or over</label><input id="adults" type="text" inputmode="numeric" maxlength="4" placeholder="Number of adults"><p class="helper">We split resources equally across adults. It’s a rough estimate of what each person has available.</p></div>
+<p id="separateInfo" hidden>A shared total could overstate your resources. We’ll skip the per-adult comparison and keep your original result.</p><div id="globalError" role="alert"></div>
+<button class="key go">See comparison <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+<button class="under" type="button" id="worldNo"><span>Skip world comparison</span></button>
+</form>
+
+</dialog>
+<dialog id="availability" aria-labelledby="coverageHeading"><div class="dialogtop"><h2 id="coverageHeading">Available places</h2><button type="button" class="dismiss" id="closeScope" aria-label="Close coverage">×</button></div><div id="scopeList"></div><form method="dialog"><button class="key">Back to inputs</button></form></dialog>
+</body></html>
