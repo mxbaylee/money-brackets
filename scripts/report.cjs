@@ -1,8 +1,10 @@
 // Executed only on the default branch, after checking the downloaded data.
-module.exports = async ({ github, context, core, exec }) => {
+module.exports = async (
+  { github, context, core, exec },
+  report = require("../monitor-report.json"),
+) => {
   const repo = context.repo;
   const run = `https://github.com/${repo.owner}/${repo.repo}/actions/runs/${context.runId}`;
-  const report = require("../monitor-report.json");
   const dry =
     context.eventName === "workflow_dispatch" && process.env.APPLY !== "true";
   const issues = await github.paginate(github.rest.issues.listForRepo, {

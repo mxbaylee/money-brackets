@@ -170,3 +170,29 @@ test("state ambiguity and Back preserve the financial drafts", async ({
   await page.click("[data-tab=wealth]");
   await expect(page.locator("#amount")).toHaveValue(/225,?000/);
 });
+
+test("old editions keep original labels and unknown or ZIP-bearing links fail closed", async ({
+  page,
+}) => {
+  await page.route("**/data/editions.json", async (route) => {
+    const response = await route.fetch();
+    const catalog = await response.json();
+    catalog.editions["2001.1"] = {
+      ...catalog.editions[catalog.current],
+      names: { "16000US3921000": "Historical name" },
+      correctedBy: catalog.current,
+    };
+    await route.fulfill({ response, json: catalog });
+  });
+  await page.goto("./#/c/2001.1/h/lU.nM/16000US3921000");
+  await expect(page.locator("#shownCard")).toContainText("Historical name");
+  await expect(page.locator("#opened")).toContainText("Corrected in edition");
+  for (const suffix of [
+    "2001.1/h/lU/86000US98103",
+    "2001.1/f/lU",
+    "9999.1/a/nM.wU",
+  ]) {
+    await page.goto("./#/c/" + suffix);
+    await expect(page.locator("#invalidInvite")).toBeVisible();
+  }
+});

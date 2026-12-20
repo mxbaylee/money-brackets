@@ -9,12 +9,15 @@ permissions:
 
 jobs:
   check:
+    outputs:
+      edition: ${{ steps.edition.outputs.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -22,6 +25,10 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - id: edition
+        run: |
+          name=$(python3 scripts/edition.py)
+          echo "name=$name" >> "$GITHUB_OUTPUT"
       - run: npm ci
       - run: npm run build
       - run: npm test
@@ -48,3 +55,22 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+
+  archive:
+    needs: [check, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/github-script@v8
+        env:
+          EDITION: ${{ needs.check.outputs.edition }}
+        with:
+          script: |
+            const ref = 'tags/data-' + process.env.EDITION
+            try {
+              await github.rest.git.getRef({...context.repo, ref})
+            } catch (error) {
+              if (error.status !== 404) throw error
+              await github.rest.git.createRef({...context.repo, ref:'refs/'+ref, sha:context.sha})
+            }
