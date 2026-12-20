@@ -25,7 +25,7 @@ The decoder accepts a limited grammar, valid unit and geography combinations and
 
 ## Delivery and maintenance
 
-Run the commands in the [README](../README.md) from the repository root. The Pages workflow builds with Node 24 and Python 3.12, runs both unit suites and exercises the production build in Chromium with Playwright and axe. Pull requests run the checks. A passing main build publishes the Pages artifact. Keep the base path, canonical URL, social metadata and repository links in sync if moving the project.
+Run the commands in the [README](../README.md) from the repository root. The Pages workflow builds with Node 24 and Python 3.12, runs both unit suites and exercises the production build in Chromium, Firefox and WebKit with Playwright and axe. Pull requests run the checks. A passing main build publishes the Pages artifact. Keep the base path, canonical URL, social metadata and repository links in sync if moving the project.
 
 The [release guide](data.md) describes the monthly workflow. Data changes require review and receive an edition. Check timestamps can change independently. Archived cards use stored labels rather than rerunning calculations with new thresholds.
 

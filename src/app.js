@@ -36,6 +36,15 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
 
   const one = (s) => document.querySelector(s),
     all = (s) => document.querySelectorAll(s);
+  // WebKit can leave focus on the previous field after a pointer click.
+  // Give native dialogs a return target and radio groups an arrow-key origin.
+  all(
+    '[data-guide], #coverage, #preview, #directShare, #worldShare, #world, #jumpWorld, #globalOnly, #worldEdit, #thoughtWorld, input[type="radio"]',
+  ).forEach((control) => {
+    control.addEventListener("click", () =>
+      control.focus({ preventScroll: true }),
+    );
+  });
   const guide = one("#method");
   one("#closeGuide").onclick = () => guide.close();
   one("#edition").textContent = "Edition " + catalog.current;
