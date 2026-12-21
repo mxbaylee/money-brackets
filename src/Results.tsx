@@ -7,8 +7,15 @@ import {
   type Median,
   type Mode,
   type SCF,
+  type Distribution,
 } from "./statistics.ts";
-import { difference, medianLabel, scaleFor, usd } from "./comparisons.ts";
+import {
+  difference,
+  medianLabel,
+  relativeToMedian,
+  scaleFor,
+  usd,
+} from "./comparisons.ts";
 import { US } from "./places.ts";
 import "./results.css";
 
@@ -87,25 +94,17 @@ function IncomeChart({
   return (
     <div className="comparison">
       <div className="gap resultPad" role="status" aria-atomic="true">
-        <div className="resultTag" id="areaLabel">
-          {individual ? "Individual" : "Household"} income ·{" "}
-          {selected.key === US ? "U.S." : selected.name}
-        </div>
-        <h1
-          id="headline"
-          tabIndex={-1}
-          aria-describedby="sampleSum areaLabel gapDetail selectedBracket"
-        >
-          {gap.headline}
+        <h1 id="headline" tabIndex={-1} aria-describedby="sampleSum gapDetail">
+          <em>{selected.b}</em> in {where}
+          {where.endsWith(".") ? "" : "."}
         </h1>
         <p id="gapDetail">
+          <b>{gap.headline}</b>
+          {/^[A-Z]/.test(gap.detail) ? ". " : " "}
           {gap.detail}
           {gap.detail.endsWith(".") ? "" : "."}{" "}
           {gap.relative && <b>{gap.relative}.</b>}
         </p>
-        <span className="resultBadge" id="selectedBracket">
-          {selected.b} in {where}
-        </span>
       </div>
       <div className="resultPad">
         <h2 id="compareTitle">Your income and area medians</h2>
@@ -162,9 +161,10 @@ function IncomeChart({
         )}
       </div>
       <div className="resultFoot resultPad">
-        <h2 id="incomeBracket">
-          {selected.b} in {where}
-          {selected.key === US ? "" : "."}
+        <h2>
+          {selected.reason
+            ? "Why the estimate is uncertain"
+            : "How this bracket works"}
         </h2>
         <p id="caution">
           {selected.reason ||
@@ -235,7 +235,7 @@ function WealthChart({ result, scf }: { result: Wealth; scf: SCF }) {
           tabIndex={-1}
           aria-describedby="sampleSum wealthSummary"
         >
-          {bracket} bracket, {direction} the median.
+          <em>{bracket}</em> bracket, {direction} the median.
         </h1>
         <p id="wealthSummary">
           <b>{rankText} U.S. families</b> have less net worth than your{" "}
@@ -342,4 +342,99 @@ export function mountResults(
         ),
       ),
     );
+}
+
+type WorldResult = {
+  base: Distribution;
+  per: number;
+  // Units of the residence currency per unit of the entered currency.
+  rate: number;
+  country: string;
+  code: string;
+  rows: { k: "n" | "w"; b: string }[];
+};
+
+function WorldChart({ base, per, rate, country, code, rows }: WorldResult) {
+  if (!rows.length)
+    return <p>We don’t have a verified conversion for this comparison.</p>;
+  const currency = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: code,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  const format = (v: number) =>
+    currency.format(v).replace(/\.00$/, "").replace("-", "−");
+  const comparisons = rows.map(({ k, b }) => {
+    const side = k === "n" ? "country" : "world";
+    const median = base[`${side}Median`] / rate;
+    const [low, high] = base[side].map((cut) => cut / rate);
+    return { label: k === "n" ? country : "World", b, median, low, high };
+  });
+  const scale = scaleFor(
+    per,
+    comparisons.map(({ median }) => [median, median]),
+  );
+  return (
+    <>
+      <h2>How your share compares</h2>
+      <p className="chartHelp">
+        Estimated medians for adults aged 20+ · {code}
+      </p>
+      <div className="barRow">
+        <span className="barName">
+          <span>You</span>
+          <b>{format(per)}</b>
+        </span>
+        <Track personal bounds={[per, per]} scale={scale} />
+      </div>
+      {comparisons.map(({ label, b, median }) => {
+        const delta = per - median;
+        const relative = relativeToMedian(per, median);
+        return (
+          <div className="barRow" key={label}>
+            <span className="barName">
+              <span>{label} median</span>
+              <b>{format(median)}</b>
+            </span>
+            <Track bounds={[median, median]} scale={scale} />
+            <p className="chartHelp">
+              <b>{b}</b> ·{" "}
+              {Math.abs(delta) < 0.005 ? (
+                "At the median"
+              ) : (
+                <>
+                  {format(Math.abs(delta))} {delta > 0 ? "above" : "below"}
+                  {relative && ` (${relative})`}
+                </>
+              )}
+            </p>
+          </div>
+        );
+      })}
+      {per < 0 && (
+        <p className="chartHelp">
+          The vertical line marks zero. Negative amounts extend to the left.
+        </p>
+      )}
+      <details>
+        <summary>See middle bracket ranges</summary>
+        <p>The middle 40% of adults fall between these estimated cutoffs.</p>
+        {comparisons.map(({ label, low, high }) => (
+          <p key={label}>
+            <b>{label}</b> · {format(low)} to {format(high)}
+          </p>
+        ))}
+        {rows.some(({ b }) => !reliable(b)) && (
+          <p>At a cutoff, either neighboring bracket is possible.</p>
+        )}
+      </details>
+    </>
+  );
+}
+
+export function mountWorld(target: HTMLElement) {
+  const root = createRoot(target);
+  return (result: WorldResult | null) =>
+    flushSync(() => root.render(result && <WorldChart {...result} />));
 }

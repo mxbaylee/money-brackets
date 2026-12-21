@@ -251,7 +251,7 @@
 <div id="overlap" hidden></div>
 </div>
 <fieldset class="formRow" id="unitField"><legend>Whose income is it?</legend>
-<div class="segment"><label><input type="radio" name="unit" value="individual"><span>Individual</span></label><label><input type="radio" name="unit" value="household"><span>Household</span></label></div>
+<div class="segment"><label><input type="radio" name="unit" value="individual" checked><span>Individual</span></label><label><input type="radio" name="unit" value="household"><span>Household</span></label></div>
 <p class="helper" id="unitHelp">Choose the people included in your total.</p>
 </fieldset>
 <div class="formRow" id="wealthUnit" hidden><b>Family net worth</b><p class="helper">Count just yourself if you manage finances alone. Otherwise include everyone who shares your finances.</p></div>
@@ -433,9 +433,9 @@
 </section><section id="planet" class="page inset" hidden>
  <p id="internationalEcho"></p>
  <div id="planetMetric" class="kicker"></div>
- <h1 tabindex="-1" id="planetTitle"></h1>
- <div class="globeCard">
-  <div id="orbital"><div aria-hidden="true" class="atlas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 300" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <h1 tabindex="-1" id="planetTitle" aria-describedby="planetMetric math"></h1>
+ <div class="comparison worldChart">
+  <div id="orbital" class="resultPad"><div aria-hidden="true" class="atlas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 300" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
  <defs>
   <clipPath id="mb-full-ocean"><circle cx="205" cy="147" r="114"/></clipPath>
   <path id="mb-full-orbit" d="M14 147C14 190 100 224 205 224S396 190 396 147" transform="rotate(-18 205 147)"/>
@@ -494,11 +494,15 @@
  <use href="#mb-full-twinkle" fill="#fff8ce" stroke="var(--ink,#092e22)" stroke-width="3" transform="translate(109 231) scale(.78)"/>
 </svg>
 </div><div id="math"></div></div>
-  <div id="perAdult"><div id="worldResult"></div>
+  <div id="worldResult" class="resultPad"></div>
+  <div class="resultFoot resultPad">
+   <p id="distance"></p>
+   <p id="worldBasis" class="chartHelp"></p>
+   <details id="worldDetails"><summary>How we compare adults</summary><p id="worldNotes"></p>
    <button type="button" class="under" id="worldMethod" data-guide="sources" data-at="widGuide"><span>World Inequality Database</span> ↗</button>
+   </details>
   </div>
  </div>
- <p id="distance"></p>
  <div class="control">
  <button class="key" id="worldShare"><svg class="icon" aria-hidden="true"><use href="#upload"/></svg>Share my result</button>
  <button class="under" id="worldBack"><span>Back to results</span></button>
@@ -633,7 +637,7 @@
 <a class="ref" href="https://www.federalreserve.gov/econres/scfindex.htm">Survey of Consumer Finances ↗</a><p>We use the 2025 public summary extract. We weight family net worth across all five imputations. We estimate how many families have less net worth than you by weighting all five versions of each family’s finances and rounding to the nearest percentage point. The chart shows shares of families, so equal distances represent equal shares of families, even when dollar differences vary. If the five separate imputations put a boundary on different sides of the amount, we show both possible brackets. This is a sensitivity check, not a sampling confidence interval.</p>
 <h3 id="widGuide" tabindex="-1">World Inequality Database</h3>
 <p>The <b>World Inequality Database (WID)</b> combines surveys, tax records and national accounts to estimate how income and wealth are distributed. Its comparator inspired our worldwide view.</p>
-<p>We split resources equally across adults, following the WID comparator. The underlying equal-split series can treat couples differently. This is an approximation. Use all adults aged 20 and over and a total that covers the same people. Conversions and annual thresholds use WID estimates. Missing factors suppress the affected result. World estimates are modeled, particularly for wealth. A grade of zero indicates an imputed series with limited direct evidence. Lower-quality estimates deserve extra caution. For local tables we convert currencies using annual market exchange rates. For worldwide rankings we use purchasing power for income and market exchange rates for wealth. The world result is approximate. WID includes some income people never receive in cash, such as the rental value of a home they own.</p>
+<p>We split resources equally across adults, following the WID comparator. The underlying equal-split series can treat couples differently. This is an approximation. Count the adults aged 20 and over who share finances and use a combined total for those same adults. Conversions and annual thresholds use WID estimates. Missing factors suppress the affected result. World estimates are modeled, particularly for wealth. A grade of zero indicates an imputed series with limited direct evidence. Lower-quality estimates deserve extra caution. For local tables we convert currencies using annual market exchange rates. For worldwide rankings we use purchasing power for income and market exchange rates for wealth. The world result is approximate. WID includes some income people never receive in cash, such as the rental value of a home they own.</p>
 <div class="refs"><a href="https://wid.world/data-quality/">WID data quality ↗</a><a href="https://wid.world/income-comparator/">Try WID’s comparator ↗</a><a href="https://wid.world/how-does-our-income-comparator-work/">Method ↗</a><a href="https://wid.world/codes-dictionary/">Data definitions ↗</a></div>
 <details class="sourceDetails"><summary>Survey uncertainty and conversions</summary><p>The individual income chart shows the Census range containing the halfway point. For households we use the published median when available. Stripes show the width of a group. Survey sampling adds further uncertainty. We check both ends of the reported income range. Where available we extend them using approximate margins of error for the shares of people or households below each endpoint. We combine cell margins by root sum of squares and use the Census proportion formula. The result is a screening estimate. It does not account for all correlations between categories.</p><a class="ref" href="https://www2.census.gov/programs-surveys/acs/tech_docs/statistical_testing/2018_Instructions_for_Stat_Testing_ACS.pdf#page=3">Census statistical guidance ↗</a><p>WID series tptinc992j (2024) and thweal992j (2025) give the bracket boundaries. We express 2024 incomes in 2024 prices with the national income price index. We translate global PPP income cutoffs with 2025 purchasing power factors and the same price index. We convert 2025 wealth at annual market rates. We apply thresholds before rounding.</p><a class="ref" href="https://wid.world/data/">WID data explorer ↗</a></details><p class="stamp"><span id="releaseInfo"></span></p>
 <button class="guidejump" data-guide="bias">Read about middle-income bias →</button>
@@ -684,12 +688,18 @@
 <div id="globalIntro"></div>
 <form id="globalForm" autocomplete="off" novalidate>
 <div class="formRow" id="worldResidence"><label for="residence">Country of residence</label><select id="residence"></select></div>
-<fieldset class="formRow"><legend id="worldQuestion"></legend>
-<div class="worldOpts"><label><input type="radio" name="reuse" value="yes"><span id="reuseYes"></span></label><label><input type="radio" name="reuse" value="no"><span>Use a different total for the whole household</span></label><label><input type="radio" name="reuse" value="separate"><span>We keep our finances separate</span></label></div>
-</fieldset>
-<div class="formRow" id="newTotal" hidden><label for="allAmount" id="totalLabel"></label><input type="text" id="allAmount" maxlength="25" autocomplete="off" placeholder="Enter total"></div>
-<div class="formRow" id="countRow"><label for="adults">Adults aged 20 or over</label><input id="adults" type="text" inputmode="numeric" maxlength="4" placeholder="Number of adults"><p class="helper">We split resources equally across adults. It’s a rough estimate of what each person has available.</p></div>
-<p id="separateInfo" hidden>A shared total could overstate your resources. We’ll skip the per-adult comparison and keep your original result.</p><div id="globalError" role="alert"></div>
+<div class="formRow">
+<label for="adultSlider">How many adults share this money?</label>
+<p class="helper" id="countHint">Count adults aged 20+ who share finances, including you. Leave out financially independent roommates.</p>
+<div class="splitControls">
+<input type="range" id="adultSlider" min="1" max="10" step="1" value="1" aria-describedby="countHint">
+<input id="adults" aria-label="Exact number of adults, including you" type="text" inputmode="numeric" maxlength="4" value="1" aria-describedby="countHint">
+</div>
+</div>
+<div class="formRow"><label for="allAmount" id="totalLabel"></label><input type="text" id="allAmount" maxlength="25" autocomplete="off" placeholder="Enter total" aria-describedby="totalHint">
+<p class="helper" id="totalHint"></p></div>
+<output id="splitPreview" for="adultSlider adults allAmount" aria-live="polite"></output>
+<div id="globalError" role="alert"></div>
 <button class="key go">See comparison <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
 <button class="under" type="button" id="worldNo"><span>Skip world comparison</span></button>
 </form>

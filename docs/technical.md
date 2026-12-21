@@ -4,10 +4,11 @@ Money Brackets is a static GitHub Pages project under `/money-brackets/`. All ma
 
 ## Client
 
-- Vite builds the HTML, CSS, SVG art and scripts. TypeScript handles search, geographic relationships, data loading and bracket calculations. A React component manages optional area choices. The rest of the flow uses DOM events and native dialogs.
+- Vite builds the HTML, CSS, SVG art and scripts. TypeScript handles search, geographic relationships, data loading and bracket calculations. React manages optional area choices and the result charts. The rest of the flow uses DOM events and native dialogs.
 - The browser requests the same public tables before the form becomes interactive. Production builds gzip the two largest tables as binary files. Browsers without streaming decompression load JSON. Data failures show a retry action.
 - The location is shared in memory. Drafts remain separate by metric. Browser navigation carries the view and metric. Financial input, number of adults and self-description stay out of URLs, browser storage and requests. The host still receives ordinary static file requests. Browser extensions, history, screenshots, downloads and the clipboard are outside this guarantee.
 - Place matches come from the local search index. An exact ZIP area can overlap several places or counties. Only compatible, confirmed areas appear. Missing distributions have an explicit unavailable state.
+- For the world comparison, the shared total is divided by the adult count. We classify the unrounded amount in the residence currency. The chart converts the national and worldwide medians and thresholds back into the currency entered, using the same rate. With no residence, only worldwide wealth is available.
 - System appearance and reduced motion use CSS media queries. Screen text conveys the result independently of the illustrations. Native controls, labeled radio groups, a keyboard combobox and focus restoration support navigation.
 
 ## Sharing contract

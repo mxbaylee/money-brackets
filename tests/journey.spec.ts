@@ -28,19 +28,20 @@ test("local, world, preview and clean recipient", async ({ page, context }) => {
   const count = requests.length;
   await page.click(".answers button:nth-child(3)");
   await sample(page, "dayton");
-  await expect(page.locator("#incomeBracket")).toContainText("Upper in Dayton");
+  await expect(page.locator("#headline")).toContainText("Upper in Dayton");
   await expect(page.locator("#areas button")).toHaveCount(4);
   await expect(page.locator(".gap")).toContainText("2.3");
   await page.click("#reflect");
   await expect(page.locator("#lead")).toContainText("Friends");
   await page.click("#backResult");
   await page.click("#world");
-  await page.click("[value=yes]");
-  await page.keyboard.press("ArrowDown");
-  await page.keyboard.press("ArrowDown");
-  await expect(page.locator("[value=separate]")).toBeFocused();
-  await page.click("[value=yes]");
-  await page.fill("#adults", "2");
+  await expect(page.locator("#adultSlider")).toHaveValue("1");
+  await page.locator("#adultSlider").press("ArrowRight");
+  await expect(page.locator("#adults")).toHaveValue("2");
+  await expect(page.locator("#splitPreview")).toHaveText(
+    "$105,000 ÷ 2 = $52,500 per adult",
+  );
+  await check(page);
   await page.click("#globalForm .go");
   await expect(page.locator("#planetTitle")).toContainText("Upper worldwide");
   await expect(page.locator("#math")).toContainText("52,500");
@@ -106,11 +107,13 @@ test("skip, switch tabs, negative wealth, help and reset", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(page.locator(".how")).toBeFocused();
   await page.click("[data-tab=income]");
+  await expect(page.locator("[value=household]")).toBeChecked();
   await expect(page.locator("#amount")).toHaveValue("150,000");
   await page.click("#entryPage [data-clear]");
   await page.click("#skip");
   await expect(page.locator("#amount")).toHaveValue("");
   await expect(page.locator("#searchBox")).toHaveValue("");
+  await expect(page.locator("[value=individual]")).toBeChecked();
 });
 test("Mexico, residence, world and accessibility", async ({ page }) => {
   await ready(page);
@@ -123,10 +126,14 @@ test("Mexico, residence, world and accessibility", async ({ page }) => {
   await page.fill("#amount", "300000");
   await page.click("#moneyForm .go");
   await page.click("#globalOnly");
-  await page.click("[value=yes]");
   await page.fill("#adults", "2");
   await page.click("#globalForm .go");
   await expect(page.locator("#worldResult")).toContainText("Mexico");
+  await expect(page.locator("#worldResult .barName b")).toHaveText([
+    "MX$150,000",
+    "MX$112,208.62",
+    "MX$120,746.11",
+  ]);
   await check(page);
   await page.click("#worldShare");
   await expect(page.locator("#allowQuote")).toBeHidden();
@@ -143,7 +150,7 @@ test("ZIP spanning counties and uncertain bracket", async ({ page }) => {
   await expect(page.locator("#validation")).not.toBeEmpty();
   await page.selectOption("#areaPick", "skip");
   await page.click("#moneyForm .go");
-  await expect(page.locator("#incomeBracket")).toContainText("Middle or upper");
+  await expect(page.locator("#headline")).toContainText("Middle or upper");
   await check(page);
   await page.click("#reveal [data-edit]");
   await page.fill("#searchBox", "42223");
@@ -232,12 +239,15 @@ test("income bars and family wealth map explain the same dollar amount privately
   await page.click("#skip");
   await page.fill("#searchBox", "98122");
   await page.keyboard.press("Enter");
-  await page.click("[value=individual]");
+  await expect(page.locator("[value=individual]")).toBeChecked();
   await page.fill("#amount", "105000");
   await page.click("#moneyForm .go");
-  await expect(page.locator("#headline")).toHaveText("$40k–$50k");
+  await expect(page.locator("#headline")).toHaveText(
+    "Middle or upper in 98122.",
+  );
+  await expect(page.locator("#gapDetail")).toContainText("$40k–$50k");
   await expect(page.locator("#headline")).toHaveAccessibleDescription(
-    /105,000.*98122.*above.*Middle or upper/i,
+    /Individual income.*105,000.*above.*1.6–1.9×/i,
   );
   await expect(page.locator("#areas button").first()).toContainText(
     "$55k–$65k",
@@ -249,7 +259,8 @@ test("income bars and family wealth map explain the same dollar amount privately
   await us.focus();
   await page.keyboard.press("Enter");
   await expect(us).toBeFocused();
-  await expect(page.locator("#headline")).toHaveText("$70k–$75k");
+  await expect(page.locator("#headline")).toHaveText("Upper in the U.S.");
+  await expect(page.locator("#gapDetail")).toContainText("$70k–$75k");
   await expect(page.locator("#gapDetail")).toContainText("3–3.5×");
   await page.click("#reflect");
   await expect(page.locator(".c-gap")).toContainText("$70k–$75k");
@@ -265,7 +276,9 @@ test("income bars and family wealth map explain the same dollar amount privately
   await expect(page.locator(".rankFlag")).toContainText("38th percentile");
   await expect(page.locator(".activeBand")).toContainText("Middle");
   await expect(page.locator(".moneyRows")).toContainText("$216,100");
-  await expect(page.locator(".resultFoot")).toContainText("$111,100 below");
+  await expect(page.locator(".wealthChart .resultFoot")).toContainText(
+    "$111,100 below",
+  );
   await page.emulateMedia({ colorScheme: "dark" });
   await check(page);
   await page.click("#directShare");
@@ -300,9 +313,64 @@ test("wealth handles the median, uncertain cutoffs and both tails at phone width
     );
     expect(
       await page
-        .locator(".comparison")
+        .locator("#comparison .comparison")
         .evaluate((e) => e.scrollWidth <= e.clientWidth + 1),
     ).toBe(true);
     await page.click("#reveal [data-edit]");
   }
+});
+
+test("world net worth shows adult medians and keeps edits private", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await ready(page);
+  await page.click("#skip");
+  await page.click("[data-tab=wealth]");
+  await page.fill("#searchBox", "98122");
+  await page.keyboard.press("Enter");
+  await page.fill("#amount", "105000");
+  await page.click("#moneyForm .go");
+  await expect(page.locator("#headline em")).toHaveText("Middle");
+  await page.click("#world");
+  await page.fill("#adults", "0");
+  await page.click("#globalForm .go");
+  await expect(page.locator("#adults")).toBeFocused();
+  await page.fill("#adults", "14");
+  await page.locator("#adultSlider").press("ArrowLeft");
+  await page.locator("#adultSlider").press("ArrowRight");
+  await expect(page.locator("#adults")).toHaveValue("14");
+  await page.fill("#adults", "2");
+  await expect(page.locator("#adultSlider")).toHaveValue("2");
+  await page.click("#globalForm .go");
+  await expect(page.locator("#planetTitle em")).toHaveText(["Middle", "Upper"]);
+  await expect(page.locator("#worldResult .barName b")).toHaveText([
+    "$52,500",
+    "$94,071",
+    "$11,166.50",
+  ]);
+  await expect(page.locator("#worldResult")).toContainText("$41,571 below");
+  await expect(page.locator("#worldResult")).toContainText("4.7× the median");
+  await page.click("#worldResult summary");
+  await expect(page.locator("#worldResult details")).toContainText(
+    "$30,522.20",
+  );
+  await page.emulateMedia({ colorScheme: "dark" });
+  await check(page);
+  await page.click("#worldShare");
+  await expect(page.locator("#asFriend")).toHaveAttribute(
+    "href",
+    /#\/c\/\d{4}\.\d+\/w\/nM.wU$/,
+  );
+  await page.keyboard.press("Escape");
+  await page.click("#worldEdit");
+  await page.fill("#allAmount", "-5000");
+  await page.click("#globalForm .go");
+  await expect(page.locator("#worldResult")).toContainText("−$2,500");
+  await expect(page.locator("#planetTitle em")).toHaveText(["Lower", "Lower"]);
+  await page.click("#worldBack");
+  await expect(page.locator("#sampleSum")).toContainText("$105,000");
+  await page.click("#reveal [data-clear]");
+  await expect(page.locator("#worldResult")).toBeEmpty();
+  await expect(page.locator("#splitPreview")).toBeEmpty();
 });

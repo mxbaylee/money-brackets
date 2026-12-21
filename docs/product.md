@@ -12,7 +12,7 @@ These screens use a fictional household in Dayton, Ohio. The layout follows the 
 
 ## Two ways to read a result
 
-Income bars compare the same dollar amount with each area’s median, starting with the closest confirmed area. Selecting a row updates the difference and bracket. A striped end shows where the median could fall inside a Census group.
+The headline names the bracket and the selected area. Income bars compare the same dollar amount with each area’s median, starting with the closest confirmed area. Selecting a row updates the difference and bracket. A striped end shows where the median could fall inside a Census group.
 
 For family wealth, the marker shows the estimated share of U.S. families with less net worth. Here $105,000 falls near the 38th percentile. It is in the middle 40% and below the $216,100 median. The median is a reference point, and the bracket describes a range.
 
@@ -21,10 +21,10 @@ For family wealth, the marker shows the estimated share of U.S. families with le
 ## What someone should be able to do
 
 1. Choose Income or Net Worth. Describe yourself as lower, lower middle, middle, upper middle or upper class, or go straight to the calculator. All five choices have large targets. The intermediate choices have less visual emphasis.
-2. Browse the data or enter an amount. Specify individual or household income when both apply. A single person can be a family of one for the U.S. wealth comparison. Explain the unit on every result.
+2. Browse the data or enter an amount. Start with Individual selected. Keep a visitor’s Household choice when switching tabs. A single person can be a family of one for the U.S. wealth comparison. Explain the unit on every result.
 3. Choose where to compare. Keep a confirmed location when changing tabs, with separate financial drafts. Use the most specific confirmed geography first. Ask about overlapping areas and allow people to continue without guessing.
 4. See how the same amount compares across groups. Show the self-description as the visitor’s own words. Label the measured result as an income or wealth bracket. A surprising result in either direction should make sense without taking a quiz.
-5. Explore a country and the world on the same per-adult basis. Confirm the amount and the people sharing it before switching units. Explain the income purchasing power adjustment, the market rate for wealth and the limits of modeled estimates.
+5. Explore a country and the world on the same per-adult basis. Start at one adult. Move the slider or type the number of adults aged 20+ sharing finances, including yourself. Adjust the combined total and preview the split. Compare your share with national and worldwide medians in the currency entered. Changes here leave the original amount alone. Explain the income purchasing power adjustment, the market rate for wealth and the limits of modeled estimates.
 6. Share a result or start over. The recipient sees the result immediately and can try their own finances. A social image can include the sender’s self-description by explicit choice. The link always omits it.
 
 ## How to read the outcome

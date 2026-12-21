@@ -21,7 +21,9 @@ export type SCF = {
   implicates: number[][];
   rankCuts: number[];
 };
-type Distribution = {
+export type Distribution = {
+  countryMedian: number;
+  worldMedian: number;
   fx: number;
   country: number[];
   world: number[];

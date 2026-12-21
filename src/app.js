@@ -1,4 +1,4 @@
-import { mountResults } from "./Results.tsx";
+import { mountResults, mountWorld } from "./Results.tsx";
 import { difference, medianLabel } from "./comparisons.ts";
 import { mountOverlap } from "./Overlap.tsx";
 import { createIndex, normalize, DAYTON, SEATTLE, US } from "./places.ts";
@@ -131,6 +131,7 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     manualCurrency = false,
     drafts = {},
     viewed = false;
+  const renderWorld = mountWorld(one("#worldResult"));
   const renderResult = mountResults(one("#comparison"), scf, (i) => {
     place = i;
   });
@@ -309,7 +310,9 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     cash.value = d.raw || "";
     currency.value = d.currency || "";
     suggestCurrency();
-    all("[name=unit]").forEach((el) => (el.checked = d.unit === el.value));
+    all("[name=unit]").forEach(
+      (el) => (el.checked = (d.unit || "individual") === el.value),
+    );
     one("#unitField").hidden = wealth;
     one("#wealthUnit").hidden = !wealth;
     one("#introLine").textContent = wealth
@@ -347,15 +350,15 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     lastContext = "";
     response();
     one("#globalForm").reset();
-    one("#worldResult").replaceChildren();
+    one("#splitPreview").textContent = "";
+    one("#globalForm .go").firstChild.textContent = "See comparison ";
     clearPlanet();
     one("#globalIntro").replaceChildren();
     res.replaceChildren();
     for (const key of [
       "echo",
       "sampleSum",
-      "worldQuestion",
-      "reuseYes",
+      "totalHint",
       "response",
       "expected",
       "thoughtLabel",
@@ -653,7 +656,7 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     if (!resolve()) return;
     const k = chosen,
       co = countryFor(k),
-      u = unit() || "household";
+      u = unit();
     save();
     viewed = true;
     let copy = "";
@@ -676,11 +679,7 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
       copy =
         "<h2>" +
         unitName(u) +
-        "</h2><p>U.S. Census · ACS 2020–2024 · 2024 USD. The estimates below are ranges that contain each cutoff. " +
-        (!unit()
-          ? "Showing household data. Choose Individual on the form to change the comparison."
-          : "") +
-        "</p>";
+        "</h2><p>U.S. Census · ACS 2020–2024 · 2024 USD. The estimates below are ranges that contain each cutoff.</p>";
       copy += order()
         .map((k, i) => {
           const r = ranges(k, u);
@@ -1316,48 +1315,75 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
 
   const res = one("#residence"),
     adults = one("#adults"),
+    slider = one("#adultSlider"),
     allAmount = one("#allAmount");
-  function world() {
-    adultShare = null;
+  function adultCount() {
+    return /^\d{1,4}$/.test(adults.value) ? Number(adults.value) : 0;
+  }
+  function updateSplit() {
     clearError();
+    const count = adultCount(),
+      total = parseValue(allAmount.value);
+    slider.max = Math.max(Number(slider.max), count);
+    slider.value = count || 1;
+    slider.setAttribute(
+      "aria-valuetext",
+      count === 1
+        ? "1 adult"
+        : count
+          ? count + " adults"
+          : "Enter an adult count",
+    );
+    one("#globalForm .go").firstChild.textContent = count
+      ? "Compare " + count + (count === 1 ? " adult " : " adults ")
+      : "See comparison ";
+    one("#totalHint").textContent =
+      count > 1
+        ? selected.u === "individual"
+          ? "Use the combined income of everyone counted above."
+          : "Include only the amounts shared by these adults."
+        : "For one adult, use only your own amount.";
+    one("#splitPreview").textContent =
+      count && total !== null
+        ? money(total, selected.code) +
+          " ÷ " +
+          count +
+          " = " +
+          money(total / count, selected.code) +
+          " per adult"
+        : "";
+  }
+  slider.oninput = () => {
+    adults.value = slider.value;
+    updateSplit();
+  };
+  adults.oninput = allAmount.oninput = updateSplit;
+  allAmount.onblur = () => formatAmount(allAmount);
+  res.onchange = clearError;
+  function world() {
     one("#globalForm").reset();
-    one("#globalForm").hidden = false;
-    one("#newTotal").hidden = true;
+    slider.max = 10;
     res.replaceChildren(
       new Option(wealth ? "World only" : "Select a country", ""),
       ...Object.entries(countries).map(([id, [name]]) => new Option(name, id)),
     );
-    res.value = selected.co || countryFor(chosen);
+    res.value = lastSplit?.co ?? (selected.co || countryFor(chosen));
     one("#worldResidence").hidden = !!selected.co;
-    one("#globalIntro").innerHTML =
-      "<p><b>" +
-      money(selected.input, selected.code) +
-      " · " +
-      unitName(selected.u) +
-      "</b><br>Compare per adult, aged 20 or over. " +
-      (selected.co ? "Residence · " + countries[selected.co][0] : "") +
-      "</p>";
-    one("#worldQuestion").textContent =
-      selected.u === "individual"
-        ? "Is this your whole household’s income and are you its only adult?"
-        : "Does everyone in your household share finances, and does this amount cover everyone?";
-    one("#reuseYes").textContent =
-      selected.u === "individual"
-        ? "Yes, I’m the only adult and this is all of it"
-        : "Yes, we share this total";
+    one("#globalIntro").textContent = selected.co
+      ? "Residence · " + countries[selected.co][0]
+      : "";
     one("#totalLabel").textContent =
-      "Household " +
-      (wealth ? "net worth" : "annual income before tax") +
+      (wealth ? "Combined net worth" : "Combined annual income before tax") +
       " · " +
       localYear() +
       " " +
       selected.code;
-    one("#countRow").hidden = false;
-    one("#worldResult").textContent = "";
-    one("#separateInfo").hidden = true;
-    one("#globalForm .go").firstChild.textContent = "See comparison ";
-    one("#global").showModal();
-    one("#global").scrollTop = 0;
+    adults.value = lastSplit?.count ?? "1";
+    allAmount.value = lastSplit?.total ?? String(selected.input);
+    formatAmount(allAmount);
+    updateSplit();
+    globalModal.showModal();
+    globalModal.scrollTop = 0;
   }
   let lastSplit = null,
     globalReady = false,
@@ -1365,6 +1391,10 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
   const globalModal = one("#global");
   function clearPlanet() {
     lastSplit = null;
+    renderWorld(null);
+    slider.max = 10;
+    slider.removeAttribute("aria-valuetext");
+    one("#worldDetails").open = false;
     globalReady = false;
     adultShare = null;
     for (const id of [
@@ -1373,7 +1403,8 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
       "planetMetric",
       "math",
       "distance",
-      "worldResult",
+      "worldBasis",
+      "worldNotes",
     ])
       one("#" + id).replaceChildren();
     one("#world span").textContent = "Compare worldwide";
@@ -1387,7 +1418,7 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     worldOrigin = current;
     world();
   }
-  function publishWorld({ co, n, count, per, local, wr, any, line }) {
+  function publishWorld({ co, n, count, per, local, wr, base, rate }) {
     const x = selected;
     const moneyType = wealth ? "Net worth" : "Income",
       name = co ? countries[co][0] : "";
@@ -1408,64 +1439,50 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
       worldOrigin === "limited" && identity
         ? "You chose “" + identity + "” for yourself."
         : "";
-    const amt = "<strong>" + money(per, x.code) + "</strong><b>per adult</b>";
-    const division =
+    one("#math").innerHTML =
+      "<strong>" +
+      money(per, x.code) +
+      " per adult</strong><small>" +
       money(n, x.code) +
       " ÷ " +
       count +
       (count === 1 ? " adult" : " adults") +
-      " · " +
-      x.code;
-    one("#math").innerHTML = amt + "<small>" + division + "</small>";
-    const intro = (co ? line("country", name) : "") + line("world", "World");
-    const estimate = any
-      ? (co && x.code !== countries[co][1]
-          ? "About " +
-            money(local, countries[co][1]) +
-            " per adult in local currency. "
-          : "") +
-        (wealth
-          ? "World wealth uses market exchange rates. Estimates are especially uncertain for wealth."
-          : "This estimate adjusts world income for purchasing power. The World Inequality Database also counts benefits like the rental value of a home you own.")
-      : "We lack a verified conversion for one or more comparisons.";
-    const quality = wid[co || "US"][metricName()];
-    const grades =
-      "WID data quality · " +
-      (co ? name + " " + quality.countryQuality + " · " : "") +
-      "World " +
-      quality.worldQuality;
-    const notes = wr.some((r) => !reliable(r.b))
-      ? "<p>At a cutoff, either neighboring bracket is possible.</p>"
-      : "";
-    one("#worldResult").innerHTML =
-      "<h2>Compared with adults aged 20+</h2>" +
-      intro +
-      notes +
-      "<p>" +
-      estimate +
-      "</p><p>" +
-      grades +
-      ". " +
-      (quality.worldQuality === 0 || quality.countryQuality === 0
-        ? "Grade 0 wealth is modeled from income inequality with limited direct evidence."
-        : "See the source for limitations.") +
-      "</p>";
+      "</small>";
+    renderWorld({ base, rate, per, country: name, code: x.code, rows: wr });
     one("#distance").textContent =
-      (worldOrigin === "reveal"
-        ? "We switched from " +
+      worldOrigin === "reveal"
+        ? "Your earlier result compared " +
           {
-            family: "families",
+            family: "U.S. families",
             individual: "people aged 15+",
             household: "households",
           }[x.u] +
-          " to adults aged 20+. "
+          ". Here we divide the shared total equally among adults aged 20+."
+        : "We divide the shared total equally among adults aged 20+.";
+    one("#worldBasis").textContent = wealth
+      ? "World wealth uses market exchange rates. " +
+        (country && base.countryQuality === 0
+          ? "Both estimates rely heavily on modeling."
+          : "The worldwide estimate relies heavily on modeling.")
+      : "The world income comparison adjusts for local purchasing power.";
+    one("#worldDetails").open = false;
+    one("#worldNotes").textContent =
+      (co && local !== null && x.code !== countries[co][1]
+        ? "Your share is about " +
+          money(local, countries[co][1]) +
+          " in local currency. "
         : "") +
-      (count > 1
-        ? "We split the household total equally. "
-        : "One adult receives the whole household total in this estimate. ") +
-      (country && globe && country.b !== globe.b
-        ? "The same amount per adult falls in different brackets at home and worldwide."
-        : "Your costs and debts can change what that amount means for you.");
+      (wealth
+        ? ""
+        : "WID also counts benefits such as the rental value of a home you own. ") +
+      "WID data quality · " +
+      (country ? name + " " + base.countryQuality + " · " : "") +
+      "World " +
+      base.worldQuality +
+      ". " +
+      (base.worldQuality === 0 || (country && base.countryQuality === 0)
+        ? "Grade 0 wealth is modeled from income inequality with limited direct evidence."
+        : "See the source for limitations.");
     one("#worldBack span").textContent =
       worldOrigin === "limited"
         ? "Back to my inputs"
@@ -1475,7 +1492,6 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     one("#globalOnly").firstChild.textContent = "View world result ";
     lastSplit = {
       co,
-      answer: one("[name=reuse]:checked").value,
       count: adults.value,
       total: allAmount.value,
     };
@@ -1490,17 +1506,7 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     if (worldOrigin === "limited") entry();
     else show("reveal");
   };
-  one("#worldEdit").onclick = () => {
-    clearError();
-    res.value = lastSplit.co;
-    adults.value = lastSplit.count;
-    allAmount.value = lastSplit.total;
-    const prev = one("[name=reuse][value=" + lastSplit.answer + "]");
-    prev.checked = true;
-    prev.onchange();
-    globalModal.showModal();
-    globalModal.scrollTop = 0;
-  };
+  one("#worldEdit").onclick = world;
   one("#thoughtWorld").onclick = () => {
     if (globalReady) {
       show("planet");
@@ -1510,49 +1516,22 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     world();
   };
 
-  all("[name=reuse]").forEach(
-    (el) =>
-      (el.onchange = () => {
-        clearError();
-        one("#newTotal").hidden = el.value !== "no";
-        const separate = el.value === "separate";
-        one("#countRow").hidden =
-          separate || (selected.u === "individual" && el.value === "yes");
-        one("#separateInfo").hidden = !separate;
-        one("#globalForm .go").firstChild.textContent = separate
-          ? "Skip this comparison "
-          : "See comparison ";
-      }),
-  );
-
-  allAmount.onblur = () => formatAmount(allAmount);
   one("#globalForm").onsubmit = (e) => {
     e.preventDefault();
     clearError();
     const no = (el, t) => invalid(el, t, "#globalError"),
       co = res.value;
-    if (one("[name=reuse]:checked")?.value === "separate") {
-      globalModal.close();
-      clearPlanet();
-      if (current === "planet") {
-        if (worldOrigin === "limited") entry();
-        else show("reveal");
-      }
-      return;
-    }
     if (!wealth && !co)
       return no(res, "Select a residence for purchasing power adjustment.");
-    const reuse = one("[name=reuse]:checked")?.value;
-    if (!reuse) return no(one("[name=reuse]"), "Choose which total to use.");
-    const n = reuse === "yes" ? selected.input : parseValue(allAmount.value);
+    const count = adultCount();
+    if (!count)
+      return no(adults, "Enter a whole number of adults, at least one.");
+    const n = parseValue(allAmount.value);
     if (n === null)
       return no(
         allAmount,
-        "Enter the full household total, including zero or a negative amount if applicable.",
+        "Enter the shared total, including zero or a negative amount if applicable.",
       );
-    const count = one("#countRow").hidden ? 1 : Number(adults.value);
-    if (!one("#countRow").hidden && (!/^\d+$/.test(adults.value) || count < 1))
-      return no(adults, "Enter a whole number of adults, at least one.");
     if (!selected.co) {
       setLocation(co === "US" ? US : co);
       one("#where").textContent = co
@@ -1562,31 +1541,22 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
         ? "Your country is set for both tabs. Edit inputs to see the available comparisons."
         : "Choose a country for a national comparison.";
     }
-    const base = wid[co || "US"][metricName()],
-      usd = toUSD(n, selected.code),
+    const residence = wid[co || "US"],
+      base = residence[metricName()],
       per = n / count,
-      local =
-        usd === null
-          ? null
-          : selected.code === wid[co || "US"].currency
-            ? per
-            : (usd * base.fx) / count;
-    const line = (side, name) =>
-      '<div class="worldLine"><span>' +
-      name +
-      "</span><b>" +
-      (base[side] && local !== null
-        ? bracket(local, base[side])
-        : "Conversion unavailable") +
-      "</b></div>";
-    const any = local !== null && !!base.world;
+      rate =
+        selected.code === residence.currency
+          ? 1
+          : base.fx / sourceFX(selected.code),
+      local = Number.isFinite(rate) && rate > 0 ? per * rate : null;
     const wr = [];
     if (co && local !== null && base.country)
       wr.push({ k: "n", b: bracket(local, base.country), id: co });
-    if (any) wr.push({ k: "w", b: bracket(local, base.world) });
+    if (local !== null && base.world)
+      wr.push({ k: "w", b: bracket(local, base.world) });
     adultShare = wr.length ? { u: wealth ? "w" : "a", rows: wr } : null;
     one("#worldShare").hidden = !adultShare;
-    publishWorld({ co, n, count, per, local, wr, any, line });
+    publishWorld({ co, n, count, per, local, wr, base, rate });
   };
   one("#scopeList").innerHTML =
     "<p><b>Countries and currencies</b><br>" +

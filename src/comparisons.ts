@@ -21,6 +21,13 @@ export function medianLabel(bounds: Median) {
   if (hi == null) return usd(lo) + " or more";
   return lo === hi ? usd(lo) : compact(lo) + "–" + compact(hi);
 }
+export function relativeToMedian(value: number, median: number) {
+  if (median <= 0 || value < 0 || value === median) return "";
+  const ratio = value / median;
+  if (ratio >= 2) return ratio.toFixed(1) + "× the median";
+  const pct = (100 * Math.abs(value - median)) / median;
+  return (pct < 1 ? "Under 1" : Math.round(pct)) + "%";
+}
 // Compare against both ends of a grouped median. No midpoint interpolation.
 export function difference(value: number, bounds: Median) {
   const lo = bounds?.[0],
@@ -60,14 +67,8 @@ export function difference(value: number, bounds: Median) {
   let relative = "";
   if (lo > 0 && v >= 0) {
     if (lo === hi) {
-      const pct = (100 * min) / lo;
-      relative =
-        v / lo >= 2
-          ? (v / lo).toFixed(1) + "× the median"
-          : (pct < 1 ? "Under 1" : Math.round(pct)) +
-            "% " +
-            direction +
-            " the median";
+      relative = relativeToMedian(v, lo);
+      if (relative.endsWith("%")) relative += " " + direction + " the median";
     } else if (above && v / hi >= 1.1) {
       const first = +(v / hi).toFixed(1),
         last = +(v / lo).toFixed(1);
