@@ -1,4 +1,9 @@
-import { difference, medianLabel, scaleFor } from "../src/comparisons.ts";
+import {
+  difference,
+  multiple,
+  relativeToMedian,
+  scaleFor,
+} from "../src/comparisons.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -7,7 +12,12 @@ import {
   estimate,
   familyBracket,
   familyRank,
-  medianBounds,
+  surveyMedian,
+  incomeTier,
+  incomeCuts,
+  incomeLabel,
+  worldBracket,
+  worldCuts,
   parseValue,
   type ACS,
   type Countries,
@@ -41,19 +51,12 @@ test("parse signed numbers without merging ambiguous separators", () => {
 test("same income, different comparison groups", () => {
   const rows = related(geo, DAYTON, { county: "05000US39113" }).order;
   assert.deepEqual(
-    rows.map((k) => estimate(acs, k, 105000, "household").b),
-    ["Upper", "Middle or upper", "Middle or upper", "Middle"],
+    rows.map((k) => estimate(acs, k, 105000, "household")!.b),
+    ["Upper", "Middle", "Middle", "Middle"],
   );
-  assert.equal(estimate(acs, SEATTLE, 150000, "household").b, "Middle");
-  assert.equal(estimate(acs, US, 150000, "household").b, "Upper");
-  assert.equal(
-    estimate(acs, "86000US98004", 250000, "household").b,
-    "Middle or upper",
-  );
-  assert.equal(
-    estimate(acs, "absent", 0, "individual").b,
-    "Insufficient detail",
-  );
+  assert.equal(estimate(acs, SEATTLE, 150000, "household")?.b, "Middle");
+  assert.equal(estimate(acs, US, 150000, "household")?.b, "Middle");
+  assert.equal(estimate(acs, "absent", 0, "individual"), null);
 });
 test("search, accented aliases and geographic ambiguity", () => {
   const i = createIndex(geo, wid);
@@ -88,8 +91,17 @@ test("consistent per-adult thresholds in the same currency", () => {
       assert.equal(bracket(80000 / 2, m.world), bracket(40000, m.world));
     }
   }
-  assert.equal(bracket(52500, wid.US.income.country), "Middle");
-  assert.equal(bracket(52500, wid.US.income.world), "Upper");
+  assert.equal(worldBracket(52500, wid.US.income, "country", false), "Middle");
+  assert.equal(worldBracket(95000, wid.US.income, "country", false), "Middle");
+  assert.equal(worldBracket(24000, wid.US.income, "world", false), "Upper");
+  assert.equal(worldBracket(52500, wid.US.wealth, "country", true), "Middle");
+  for (const c of Object.values(wid))
+    for (const side of ["world", "country"] as const) {
+      const m =
+        side === "world" ? c.income.worldMedian : c.income.countryMedian;
+      assert.deepEqual(worldCuts(c.income, side, false), incomeCuts(m));
+      assert.deepEqual(worldCuts(c.wealth, side, true), c.wealth[side]);
+    }
 });
 test("converted thresholds tolerate machine roundoff", () => {
   const low = 25815.6;
@@ -117,39 +129,55 @@ test("one place can cover all or part of a ZIP area", () => {
   );
 });
 
-test("individual income ranges and household medians stay distinct", () => {
-  const local = medianBounds(acs, "86000US98122", "individual");
-  assert.deepEqual(local, [55000, 65000]);
-  assert.equal(medianLabel(local), "$55k–$65k");
-  assert.deepEqual(difference(105000, local), {
-    headline: "$40k–$50k",
-    detail: "above the estimated median",
-    relative: "1.6–1.9× the median",
-  });
-  assert.equal(difference(60000, local).headline, "Within the median range");
-  assert.equal(difference(15000, local).headline, "$40k–$50k");
-  assert.equal(difference(15000, local).detail, "below the estimated median");
+test("income tiers include both endpoints and honor cents before rounding", () => {
+  assert.deepEqual(incomeCuts(60000), [40000, 120000]);
   assert.deepEqual(
-    medianBounds(acs, "86000US98122", "household"),
-    [106886, 106886],
+    [-100, 0, 39999.99, 40000, 120000, 120000.01].map((x) =>
+      incomeTier(x, 60000),
+    ),
+    ["Lower", "Lower", "Lower", "Middle", "Middle", "Upper"],
   );
-  assert.equal(
-    difference(105000, medianBounds(acs, US, "individual")).relative,
-    "3–3.5× the median",
-  );
-  assert.equal(
-    difference(216099.999, [216100, 216100]).headline,
-    "At the median",
-  );
+  assert.equal(incomeTier(44719.33, 67079), "Lower");
+  assert.equal(incomeTier(44719.34, 67079), "Middle");
+  assert.throws(() => incomeTier(1, 0));
+  assert.equal(relativeToMedian(134000, 67079), "Nearly 100%");
+  assert.equal(relativeToMedian(0, 67079), "100%");
+  assert.equal(multiple(134000, 67079), "Just under 2×");
+  assert.equal(multiple(120000, 60000), "2×");
+  assert.equal(multiple(120000.01, 60000), "Just over 2×");
 });
-test("open groups and missing data never invent an exact median", () => {
-  assert.equal(difference(20000, [100000, null]).headline, "At least $80,000");
-  assert.equal(difference(105000, [100000, null]).headline, "Median range");
-  assert.equal(difference(105000, [null, 2500]).headline, "Over $102,500");
-  assert.equal(difference(0, null).headline, "Median unavailable");
-  const scale = scaleFor(-10000, [[40000, 90000], [100000, null], null]);
+test("individual and household medians, margins and nearby cutoffs", () => {
+  const key = "86000US98122";
+  assert.deepEqual(surveyMedian(acs, key, "individual"), [67079, 3052]);
+  assert.deepEqual(surveyMedian(acs, key, "household"), [106886, 9522]);
+  assert.deepEqual(
+    [100000, 105000, 134000, 135000, 500000].map(
+      (x) => estimate(acs, key, x, "individual")!.b,
+    ),
+    ["Middle", "Middle", "Middle or upper", "Middle or upper", "Upper"],
+  );
+  assert.equal(estimate(acs, key, 134000, "individual")!.point, "Middle");
+  assert.equal(estimate(acs, key, 135000, "individual")!.point, "Upper");
+  assert.equal(estimate(acs, US, 105000, "individual")!.b, "Upper");
+  assert.equal(
+    incomeLabel(estimate(acs, key, 44000, "individual")!.b),
+    "Near the lower cutoff",
+  );
+  assert.equal(
+    estimate({ rows: { x: [null, [100, 90]] } }, "x", 110, "individual")?.b,
+    "Insufficient detail",
+  );
+  assert.equal(
+    difference(105000, 106886, 9522).headline,
+    "Close to the median",
+  );
+  assert.equal(difference(105000, 67079, 3052).headline, "$37,921");
+  assert.equal(difference(216099.999, 216100).headline, "At the median");
+});
+test("negative values share one zero with positive medians", () => {
+  const scale = scaleFor(-10000, [40000, 90000]);
   assert.deepEqual([-10000, 0, 40000, 90000].map(scale), [0, 10, 50, 100]);
-  assert.equal(scaleFor(0, [null])(0), 0);
+  assert.equal(scaleFor(0, [])(0), 0);
 });
 test("SCF weighted rank counts families with less and preserves ties", () => {
   const scf = data("scf");

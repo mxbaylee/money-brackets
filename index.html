@@ -275,14 +275,6 @@
 <div class="card readbox" id="rangeData"></div>
 <div class="control"><button class="key" data-edit>Back to my inputs</button><button class="under" data-guide="sources"><span>Data &amp; sources</span> ↗</button></div>
 </section>
-<section class="page inset" id="limited" hidden>
-<div class="kicker">Country &amp; world</div>
-<h1 tabindex="-1" id="limitedHeading">Look <em>worldwide.</em></h1>
-<div class="card readbox"><h2 id="where"></h2><p id="coverageNote"></p><p id="nextHelp"></p>
-<button id="globalOnly" class="key go">Compare worldwide <svg class="icon" aria-hidden="true"><use href="#globe"/></svg></button>
-</div>
-<div class="control"><button class="under" data-edit><span>Edit inputs</span></button><button class="under" id="otherExample"><span>Try a sample</span></button><button class="under" data-clear><span>Start over</span></button></div>
-</section>
 <section id="pick" class="page inset" hidden>
 <div class="kicker">Choose an example</div>
 <h1 tabindex="-1">Meet the <em id="picktitle">households.</em></h1>
@@ -420,8 +412,9 @@
 <div id="echo" hidden></div>
 <div class="revealIntro"><div id="sampleSum" class="kicker"></div></div>
 <div id="comparison"></div>
+<div id="domestic">
 <div class="control">
-<button id="world" class="key"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span>Compare worldwide</span> →</button>
+<button id="world" class="key"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span>Jump to worldwide</span> ↓</button>
 <button class="under" id="reflect"><span>What could change?</span></button>
 <button class="under" id="directShare"><span>Share my result</span></button>
 </div>
@@ -430,12 +423,15 @@
 <button class="under" data-edit><span>Edit inputs</span></button>
 <button class="under" data-clear><span>Start over</span></button>
 </div>
-</section><section id="planet" class="page inset" hidden>
- <p id="internationalEcho"></p>
- <div id="planetMetric" class="kicker"></div>
- <h1 tabindex="-1" id="planetTitle" aria-describedby="planetMetric math"></h1>
+</div>
+<div id="limited" hidden>
+ <h1 tabindex="-1" aria-describedby="coverageNote">Around the <em>world.</em></h1>
+ <p id="coverageNote"></p>
+</div>
+<section id="planet" aria-labelledby="gl-title">
  <div class="comparison worldChart">
-  <div id="orbital" class="resultPad"><div aria-hidden="true" class="atlas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 300" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <div id="global" class="resultPad">
+   <div id="orbital"><div aria-hidden="true" class="atlas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 300" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
  <defs>
   <clipPath id="mb-full-ocean"><circle cx="205" cy="147" r="114"/></clipPath>
   <path id="mb-full-orbit" d="M14 147C14 190 100 224 205 224S396 190 396 147" transform="rotate(-18 205 147)"/>
@@ -493,10 +489,30 @@
  <path d="M307 83l-17 3M311 93l-14 5" stroke="var(--glint,#21835b)" stroke-width="3.6"/>
  <use href="#mb-full-twinkle" fill="#fff8ce" stroke="var(--ink,#092e22)" stroke-width="3" transform="translate(109 231) scale(.78)"/>
 </svg>
-</div><div id="math"></div></div>
+</div>
+    <div><h2 id="gl-title" tabindex="-1">Around the world</h2><p id="distance" class="chartHelp"></p></div>
+   </div>
+<form id="globalForm" autocomplete="off" novalidate>
+<div class="formRow" id="worldResidence"><label for="residence">Country of residence</label><select id="residence"></select></div>
+<div class="formRow">
+<label for="adultSlider">How many adults share this money?</label>
+<p class="helper" id="countHint">Count adults aged 20+ who share finances, including you. Leave out financially independent roommates.</p>
+<div class="splitControls">
+<input type="range" id="adultSlider" min="1" max="10" step="1" value="1" aria-describedby="countHint">
+<input id="adults" aria-label="Exact number of adults, including you" type="text" inputmode="numeric" maxlength="4" value="1" aria-describedby="countHint">
+</div>
+</div>
+<div class="formRow"><label for="allAmount" id="totalLabel"></label><input type="text" id="allAmount" maxlength="25" autocomplete="off" placeholder="Enter total" aria-describedby="totalHint">
+<p class="helper" id="totalHint"></p></div>
+<output id="splitPreview" for="adultSlider adults allAmount" aria-live="off"></output>
+<div id="globalError"></div>
+<div id="splitStatus" role="status" aria-atomic="true"></div>
+</form>
+   <h2 id="planetTitle"></h2>
+  </div>
+  <div id="worldPrompt" class="resultPad" hidden></div>
   <div id="worldResult" class="resultPad"></div>
-  <div class="resultFoot resultPad">
-   <p id="distance"></p>
+  <div class="resultPad worldFoot">
    <p id="worldBasis" class="chartHelp"></p>
    <details id="worldDetails"><summary>How we compare adults</summary><p id="worldNotes"></p>
    <button type="button" class="under" id="worldMethod" data-guide="sources" data-at="widGuide"><span>World Inequality Database</span> ↗</button>
@@ -504,11 +520,13 @@
   </div>
  </div>
  <div class="control">
- <button class="key" id="worldShare"><svg class="icon" aria-hidden="true"><use href="#upload"/></svg>Share my result</button>
- <button class="under" id="worldBack"><span>Back to results</span></button>
- <button class="under" id="worldEdit"><span>Edit world inputs</span></button>
+ <button class="key" id="worldShare"><svg class="icon" aria-hidden="true"><use href="#upload"/></svg>Share per-adult result</button>
+ <button class="under" id="worldBack"><span>Back to first chart ↑</span></button>
+ <button class="under" data-edit><span>Edit inputs</span></button>
+ <button class="under" id="otherExample"><span>Try a sample</span></button>
+ <button class="under" data-clear><span>Start over</span></button>
  </div>
- <div class="util"><button class="under" data-guide="bias" id="planetBias"><span>Why the middle moves</span> ↗</button><button class="under" data-clear><span>Start over</span></button></div>
+</section>
 </section>
 
 <section id="thought" class="page inset" hidden>
@@ -599,7 +617,7 @@
 <svg class="guidecoin" viewBox="0 0 330 300" aria-hidden="true"><use href="#coin"/></svg>
 <h2>Where do you <em>stand?</em></h2>
 <p>Describe your class, or skip the question. Enter a number or try a fictional example. Your answer never changes its financial bracket.</p>
-<p>Compare with the nearest available group first. Local income comparisons cover U.S. Census areas, including ZIP Code Tabulation Areas. They approximate postal boundaries. Some places lack reliable estimates. The U.S. net worth survey compares families nationwide.</p><p>For a wider view, compare your country and the world. We ask which adults share the household total before splitting it equally. Your location follows you between Income and Net Worth. Start over clears both.</p>
+<p>Compare with the nearest available group first. Local income comparisons cover U.S. Census areas, including ZIP Code Tabulation Areas. They approximate postal boundaries. Some places lack reliable estimates. The U.S. net worth survey compares families nationwide.</p><p>The worldwide section starts with one adult. Adjust the shared total and adult count to see an equal split across adults aged 20+. Your original comparison stays the same. Your location follows you between Income and Net Worth. Start over clears both.</p>
 <div class="guidepaths">
 <button data-guide="bias">Why the middle moves <span>→</span></button>
 <button data-guide="sources">Data &amp; sources <span>→</span></button>
@@ -620,7 +638,7 @@
 <div class="median"><span>U.S. median</span><b>$80,734</b></div>
 <div class="track"><i style="width:53.823%"></i></div>
 <p>That income is <b>14% above</b> the local median and <b>86% above</b> the national median. Each full bar represents $150,000.</p>
-<a class="ref" href="https://api.censusreporter.org/1.0/data/show/acs2024_5yr?table_ids=B19013,B19001&amp;geo_ids=16000US3921000,05000US39113,04000US39,86000US98103,16000US5363000,05000US53033,04000US53,01000US">Check the Census figures · 2020–2024 (JSON) ↗</a>
+<a class="ref" href="https://api.censusreporter.org/1.0/data/show/acs2024_5yr?table_ids=B19013&amp;geo_ids=16000US3921000,05000US39113,04000US39,86000US98103,16000US5363000,05000US53033,04000US53,01000US">Check the Census figures · 2020–2024 (JSON) ↗</a>
 </div>
 <p>Feeling comfortable and having a financial advantage can go together. What choices does that extra income make possible? What would change if you had to live on the median?</p>
 <p>Income alone can’t tell us what you owe, who depends on you or how secure you feel. Your class is yours to describe.</p>
@@ -628,18 +646,22 @@
 </section>
 <section id="sources" hidden>
 <h2>Behind the <em>brackets</em></h2>
-<p>This calculator uses public surveys and modeled estimates. We group the bottom 30%, middle 40% and top 30% into lower, middle and upper financial brackets. We chose those cutoffs for this game. They’re one way to compare, and they don’t define social class.</p>
-<h3>Income close to home</h3><p>Places can straddle counties. We use 2020 ZIP area overlaps and 2024 Census geography. We include a place automatically when it covers all the land in a ZIP area. For partial matches, choose only the places that apply. The U.S. aggregate excludes Puerto Rico.</p><a class="ref" href="https://www.census.gov/programs-surveys/acs/data/summary-file.2024.html">Census summary files ↗</a><p>Household comparisons use B19001 and B19013. Individual comparisons use B19325 for everyone aged 15 or older, including people with no income. Household medians never stand in for individual medians.</p>
-<p>The U.S. Census Bureau’s <b>2020–2024 American Community Survey</b> groups incomes into ranges. We can estimate a bracket from those counts. When a range crosses a cutoff, you may see two possible brackets. For net worth and per-adult estimates we also show both labels at an exact cutoff because small changes to the estimate could move you either way. A ZIP area approximates postal boundaries.</p>
-<div class="refs"><a href="https://api.census.gov/data/2024/acs/acs5/groups/B19001.html">Households ↗</a><a href="https://api.census.gov/data/2024/acs/acs5/groups/B19325.html">Individuals ↗</a><a href="https://api.census.gov/data/2024/acs/acs5/groups/B19013.html">Household medians ↗</a></div>
-<div class="example"><h3>Median household incomes</h3><p>Annual amounts in 2024 USD · ACS B19013</p><div class="median"><span>Dayton</span><b>$45,247</b></div><div class="median"><span>Montgomery County, OH</span><b>$66,139</b></div><div class="median"><span>Ohio</span><b>$71,389</b></div><div class="median"><span>98103</span><b>$131,154</b></div><div class="median"><span>Seattle</span><b>$123,860</b></div><div class="median"><span>King County</span><b>$124,746</b></div><div class="median"><span>Washington</span><b>$98,141</b></div><div class="median"><span>United States</span><b>$80,734</b></div><p>Subtract the median from the example income to get the annual gap. Divide that gap by the median to get the percentage above it. We use household counts from B19001 to decide the bracket separately.</p><a class="ref" href="https://api.censusreporter.org/1.0/data/show/acs2024_5yr?table_ids=B19013,B19001&amp;geo_ids=16000US3921000,05000US39113,04000US39,86000US98103,16000US5363000,05000US53033,04000US53,01000US">View the example data (JSON) ↗</a><a class="ref" href="https://api.censusreporter.org/1.0/data/show/acs2024_5yr?table_ids=B19001,B19013,B19325&amp;geo_ids=16000US3921000,05000US39113,04000US39,86000US98103,16000US5363000,05000US53033,04000US53,01000US,86000US98004,16000US5305210,86000US44122,16000US3971682,16000US3904500,05000US39035">All demo areas · ACS counts (JSON) ↗</a></div><h3>Net worth across the country</h3>
+<p>These brackets describe finances. They can’t determine social class or what you can afford.</p>
+<h3>How we define the middle</h3>
+<p><b>Income</b> falls in the middle from two-thirds through twice the estimated median for each group. Below that range is lower income. Above twice the median is upper income. For a $60,000 median, the middle runs from $40,000 through $120,000.</p>
+<p>We adapted the multipliers from Pew Research Center. Pew uses a national household benchmark adjusted for household size and, in metro comparisons, living costs. We compare directly with each area’s own median, without those adjustments. The income chart measures multiples of the median. Its widths don’t represent shares of people.</p>
+<a class="ref" href="https://www.pewresearch.org/2024/05/31/middle-class-methodology/">Pew’s methodology ↗</a>
+<p><b>Net worth</b> uses the bottom 30%, middle 40% and top 30% of the wealth distribution. These percentages are our choice. Wealth and annual income measure different things.</p>
+<h3>Income close to home</h3><p>Places can straddle counties. We use 2020 ZIP area overlaps and 2024 Census geography. We include a place automatically when it covers all the land in a ZIP area. For partial matches, choose only the places that apply. The U.S. aggregate excludes Puerto Rico.</p><a class="ref" href="https://www.census.gov/programs-surveys/acs/data/summary-file.2024.html">Census summary files ↗</a><p>The U.S. Census Bureau’s <b>2020–2024 American Community Survey</b> supplies separate medians for households of all sizes and for people aged 15+ with income. You can enter zero or a loss. The comparison group for individuals excludes people with no income. If a median is unavailable, we show the closest available group.</p>
+<div class="refs"><a href="https://api.census.gov/data/2024/acs/acs5/groups/B19326.html">Individual medians ↗</a><a href="https://api.census.gov/data/2024/acs/acs5/groups/B19013.html">Household medians ↗</a></div>
+<div class="example"><h3>Median household incomes</h3><p>Annual amounts in 2024 USD · ACS B19013</p><div class="median"><span>Dayton</span><b>$45,247</b></div><div class="median"><span>Montgomery County, OH</span><b>$66,139</b></div><div class="median"><span>Ohio</span><b>$71,389</b></div><div class="median"><span>98103</span><b>$131,154</b></div><div class="median"><span>Seattle</span><b>$123,860</b></div><div class="median"><span>King County</span><b>$124,746</b></div><div class="median"><span>Washington</span><b>$98,141</b></div><div class="median"><span>United States</span><b>$80,734</b></div><p>Subtract the median from the example income to get the annual gap. Divide that gap by the median to get the percentage above it. Use the same household median to calculate both bracket boundaries.</p><a class="ref" href="https://api.censusreporter.org/1.0/data/show/acs2024_5yr?table_ids=B19013&amp;geo_ids=16000US3921000,05000US39113,04000US39,86000US98103,16000US5363000,05000US53033,04000US53,01000US">View the example data (JSON) ↗</a><a class="ref" href="https://api.censusreporter.org/1.0/data/show/acs2024_5yr?table_ids=B19001,B19013,B19325&amp;geo_ids=16000US3921000,05000US39113,04000US39,86000US98103,16000US5363000,05000US53033,04000US53,01000US,86000US98004,16000US5305210,86000US44122,16000US3971682,16000US3904500,05000US39035">All demo areas · ACS counts (JSON) ↗</a></div><h3>Net worth across the country</h3>
 <p>The Federal Reserve’s <b>2025 Survey of Consumer Finances</b> compares U.S. families, including financially independent people living alone. Net worth adds up assets and subtracts debts. This survey supports a national comparison.</p>
 <a class="ref" href="https://www.federalreserve.gov/econres/scfindex.htm">Survey of Consumer Finances ↗</a><p>We use the 2025 public summary extract. We weight family net worth across all five imputations. We estimate how many families have less net worth than you by weighting all five versions of each family’s finances and rounding to the nearest percentage point. The chart shows shares of families, so equal distances represent equal shares of families, even when dollar differences vary. If the five separate imputations put a boundary on different sides of the amount, we show both possible brackets. This is a sensitivity check, not a sampling confidence interval.</p>
 <h3 id="widGuide" tabindex="-1">World Inequality Database</h3>
 <p>The <b>World Inequality Database (WID)</b> combines surveys, tax records and national accounts to estimate how income and wealth are distributed. Its comparator inspired our worldwide view.</p>
 <p>We split resources equally across adults, following the WID comparator. The underlying equal-split series can treat couples differently. This is an approximation. Count the adults aged 20 and over who share finances and use a combined total for those same adults. Conversions and annual thresholds use WID estimates. Missing factors suppress the affected result. World estimates are modeled, particularly for wealth. A grade of zero indicates an imputed series with limited direct evidence. Lower-quality estimates deserve extra caution. For local tables we convert currencies using annual market exchange rates. For worldwide rankings we use purchasing power for income and market exchange rates for wealth. The world result is approximate. WID includes some income people never receive in cash, such as the rental value of a home they own.</p>
 <div class="refs"><a href="https://wid.world/data-quality/">WID data quality ↗</a><a href="https://wid.world/income-comparator/">Try WID’s comparator ↗</a><a href="https://wid.world/how-does-our-income-comparator-work/">Method ↗</a><a href="https://wid.world/codes-dictionary/">Data definitions ↗</a></div>
-<details class="sourceDetails"><summary>Survey uncertainty and conversions</summary><p>The individual income chart shows the Census range containing the halfway point. For households we use the published median when available. Stripes show the width of a group. Survey sampling adds further uncertainty. We check both ends of the reported income range. Where available we extend them using approximate margins of error for the shares of people or households below each endpoint. We combine cell margins by root sum of squares and use the Census proportion formula. The result is a screening estimate. It does not account for all correlations between categories.</p><a class="ref" href="https://www2.census.gov/programs-surveys/acs/tech_docs/statistical_testing/2018_Instructions_for_Stat_Testing_ACS.pdf#page=3">Census statistical guidance ↗</a><p>WID series tptinc992j (2024) and thweal992j (2025) give the bracket boundaries. We express 2024 incomes in 2024 prices with the national income price index. We translate global PPP income cutoffs with 2025 purchasing power factors and the same price index. We convert 2025 wealth at annual market rates. We apply thresholds before rounding.</p><a class="ref" href="https://wid.world/data/">WID data explorer ↗</a></details><p class="stamp"><span id="releaseInfo"></span></p>
+<details class="sourceDetails"><summary>Survey uncertainty and conversions</summary><p>Census medians come with a 90% margin of error. We check the bracket at both ends of that range. If it changes, stripes show where a cutoff could fall. The middle estimate still uses the published median. This check measures sensitivity to sampling uncertainty. We classify before rounding. For worldwide income we use the same multipliers on the WID median per adult, without a Census margin. At an exact WID wealth cutoff, both nearby labels are possible.</p><a class="ref" href="https://www2.census.gov/programs-surveys/acs/tech_docs/statistical_testing/2018_Instructions_for_Stat_Testing_ACS.pdf#page=3">Census statistical guidance ↗</a><p>WID series tptinc992j (2024) and thweal992j (2025) supply income medians and wealth cutoffs. We express 2024 incomes in 2024 prices with the national income price index. We translate global PPP income cutoffs with 2025 purchasing power factors and the same price index. We convert 2025 wealth at annual market rates. We apply thresholds before rounding.</p><a class="ref" href="https://wid.world/data/">WID data explorer ↗</a></details><p class="stamp"><span id="releaseInfo"></span></p>
 <button class="guidejump" data-guide="bias">Read about middle-income bias →</button>
 <button class="guidejump" data-guide="repo">GitHub project →</button>
 </section>
@@ -683,27 +705,5 @@
 
 </dialog>
 
-<dialog id="global" aria-labelledby="gl-title">
-<div class="dialogtop"><h2 id="gl-title">Around the world</h2><button type="button" class="dismiss" aria-label="Close world comparison" id="closeWorld">×</button></div>
-<div id="globalIntro"></div>
-<form id="globalForm" autocomplete="off" novalidate>
-<div class="formRow" id="worldResidence"><label for="residence">Country of residence</label><select id="residence"></select></div>
-<div class="formRow">
-<label for="adultSlider">How many adults share this money?</label>
-<p class="helper" id="countHint">Count adults aged 20+ who share finances, including you. Leave out financially independent roommates.</p>
-<div class="splitControls">
-<input type="range" id="adultSlider" min="1" max="10" step="1" value="1" aria-describedby="countHint">
-<input id="adults" aria-label="Exact number of adults, including you" type="text" inputmode="numeric" maxlength="4" value="1" aria-describedby="countHint">
-</div>
-</div>
-<div class="formRow"><label for="allAmount" id="totalLabel"></label><input type="text" id="allAmount" maxlength="25" autocomplete="off" placeholder="Enter total" aria-describedby="totalHint">
-<p class="helper" id="totalHint"></p></div>
-<output id="splitPreview" for="adultSlider adults allAmount" aria-live="polite"></output>
-<div id="globalError" role="alert"></div>
-<button class="key go">See comparison <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-<button class="under" type="button" id="worldNo"><span>Skip world comparison</span></button>
-</form>
-
-</dialog>
 <dialog id="availability" aria-labelledby="coverageHeading"><div class="dialogtop"><h2 id="coverageHeading">Available places</h2><button type="button" class="dismiss" id="closeScope" aria-label="Close coverage">×</button></div><div id="scopeList"></div><form method="dialog"><button class="key">Back to inputs</button></form></dialog>
 </body></html>

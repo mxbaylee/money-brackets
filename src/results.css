@@ -1,5 +1,4 @@
-#reveal,
-#planet {
+#reveal {
   width: min(94%, 650px);
   margin-top: 6px;
 }
@@ -142,8 +141,7 @@
 }
 .personalFill,
 .medianFill,
-.origin,
-.dollarTrack .striped {
+.origin {
   position: absolute;
   height: 100%;
   top: 0;
@@ -160,29 +158,6 @@
   border-left: 2px solid var(--heading);
   top: -2px;
   height: 18px;
-}
-.striped {
-  background: repeating-linear-gradient(
-    125deg,
-    var(--chart-stripe) 0 3px,
-    var(--chart-green) 3px 6px
-  );
-  border-right: 2px solid var(--chart-green);
-}
-.dollarTrack .striped {
-  right: 0;
-}
-.chartKey {
-  margin-top: 10px;
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-}
-.chartKey span {
-  flex: none;
-  width: 19px;
-  height: 12px;
-  border-radius: 3px;
 }
 .resultFoot p + p {
   margin-top: 12px;
@@ -271,24 +246,6 @@
 .moneyRows {
   margin: 4px auto 16px;
 }
-.moneyRows div {
-  padding: 11px 0;
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 2px 12px;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-}
-.moneyRows dd {
-  font-variant-numeric: tabular-nums;
-  font-weight: 800;
-  margin: 0;
-}
-.moneyRows .youRow {
-  color: var(--accent);
-  font-weight: 850;
-}
 @media (forced-colors: active) {
   .dollarTrack,
   .bracketBands .activeBand {
@@ -310,46 +267,87 @@
   text-wrap: balance;
 }
 
+#planet {
+  scroll-margin-top: 20px;
+  margin: 30px auto 0;
+}
+#coverageNote {
+  margin: auto;
+  max-width: 54ch;
+  text-wrap: balance;
+}
 #planetTitle {
-  font-size: clamp(1.8rem, 5vw, 2.85rem);
-  line-height: 1.17;
-  margin: 10px auto 22px;
+  font-size: clamp(1.55rem, 7.2cqw, 2.2rem);
+  line-height: 1.2;
+  margin: 22px 0 0;
+  text-align: center;
+  text-wrap: balance;
 }
 #planetTitle span {
   display: block;
+}
+#global {
+  background: linear-gradient(var(--chart-tint), var(--panel));
 }
 #orbital {
   display: flex;
   align-items: center;
   gap: 3cqw;
-  background: var(--chart-tint);
-  padding-block: 12px;
+  margin-bottom: 20px;
+}
+#gl-title {
+  font-size: clamp(1.35rem, 6.8cqw, 2rem);
+}
+#distance {
+  margin: 0;
 }
 .atlas {
-  flex: 0 0 25%;
+  flex: 0 0 24%;
 }
 .atlas svg {
   display: block;
   width: 100%;
   color: var(--glint);
 }
-#math {
+#adultSlider {
   min-width: 0;
-  overflow-wrap: anywhere;
 }
-#math strong {
-  display: block;
-  color: var(--heading);
-  font-size: clamp(1.2rem, 5.2cqw, 1.9rem);
-  line-height: 1.14;
-  font-weight: 900;
-  letter-spacing: -0.03em;
+#global #splitPreview {
+  margin-bottom: 0;
+  background: var(--chart-tint);
 }
-#math small {
-  display: block;
-  margin-top: 5px;
-  font-size: 0.95rem;
-  font-weight: 600;
+#worldBasis {
+  margin: 0;
+}
+#splitStatus {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#reveal .comparison.worldChart > .worldFoot.resultPad {
+  grid-column: 1 / -1;
+  border-left: none;
+  border-top: 1px solid var(--line);
+  padding-block: 15px;
+}
+.worldFoot details {
+  margin-top: 2px;
+}
+#worldResult:empty {
+  display: none;
+}
+#worldPrompt {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+#worldResult:empty + .worldFoot {
+  display: none;
 }
 .worldChart .barRow .chartHelp {
   margin-top: 6px;
@@ -372,6 +370,144 @@
   font-size: 0.95rem;
   margin: 6px 0;
 }
-.worldChart .resultFoot {
-  background: var(--chart-tint);
+
+.comparison {
+  overflow-wrap: anywhere;
+}
+.comparison .barRow .chartHelp {
+  display: block;
+  margin-top: 5px;
+  font-weight: 550;
+}
+.gap .chartHelp {
+  margin-bottom: 10px;
+}
+.incomeMap {
+  margin-top: 19px;
+}
+.incomeMap .rankFlag {
+  padding: 54px 0 6px;
+}
+.incomeMap .chartHelp,
+.adultMap .chartHelp {
+  margin-top: 6px;
+}
+.incomeBands {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 3fr);
+  position: relative;
+  isolation: isolate;
+}
+.incomeBands div {
+  font-size: clamp(0.77rem, 4cqw, 1rem);
+  padding: 14px 0;
+}
+.striped {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 2px;
+  background: repeating-linear-gradient(
+    125deg,
+    #d6901138 0 4px,
+    transparent 4px 8px
+  );
+  border-inline: 1px dashed var(--muted);
+  z-index: -1;
+}
+.ruler {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  font-size: 0.88rem;
+  font-weight: 750;
+  color: var(--muted);
+  margin: 8px 0 17px;
+  align-items: baseline;
+}
+.ruler span:nth-child(2),
+.ruler span:nth-child(3) {
+  grid-column: span 2;
+  text-align: center;
+  position: relative;
+}
+.ruler span:nth-child(2)::before,
+.ruler span:nth-child(3)::before {
+  content: "";
+  height: 8px;
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  border-left: 2px solid var(--heading);
+}
+.ruler span:last-child {
+  text-align: right;
+}
+.comparison .caution {
+  background: var(--panel);
+  border-left: 4px solid var(--action);
+  border-radius: 5px 12px 12px 5px;
+  padding: 12px 14px;
+  margin: 15px 0 0;
+  font-size: 0.97rem;
+}
+.comparison .national {
+  margin-top: 12px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  font-size: 0.98rem;
+}
+.adultMap {
+  border-bottom: 1px solid var(--line);
+  margin: 0 0 18px;
+  padding-bottom: 17px;
+}
+.adultMap .resultTag {
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.adultMap .incomeMap {
+  margin-top: 0;
+}
+#reveal .incomeChart .gap {
+  background: linear-gradient(var(--chart-tint), var(--panel));
+}
+@media (min-width: 900px) {
+  #reveal {
+    width: min(94%, 1060px);
+  }
+  #reveal .comparison {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #reveal .comparison > .resultPad {
+    container-type: inline-size;
+    padding: clamp(22px, 2.55vw, 32px);
+  }
+  #reveal .comparison > .resultPad + .resultPad {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+  #reveal .wealthChart .resultFoot {
+    background: var(--chart-tint);
+  }
+  #reveal .wealthChart .dollarTrack {
+    background: var(--panel);
+  }
+  #reveal .wealthChart .barRow {
+    margin: 10px 0;
+  }
+  #reveal .incomeMap {
+    margin-top: 28px;
+  }
+  #reveal .incomeMap .rankFlag {
+    margin-top: 10px;
+  }
+  #reveal .incomeBands div {
+    padding-block: 20px;
+  }
+  #reveal .ruler {
+    margin-bottom: 24px;
+  }
+  #reveal .incomeMap .chartHelp {
+    margin-top: 12px;
+  }
 }

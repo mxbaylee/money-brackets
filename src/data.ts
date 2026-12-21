@@ -49,13 +49,21 @@ export async function datasets() {
     load<Record<string, string>>("status"),
   ]);
   if (
-    !acs.rows["01000US"] ||
+    acs.rows["01000US"]?.length !== 2 ||
+    !acs.rows["01000US"].every(
+      (pair) =>
+        Array.isArray(pair) &&
+        pair.length === 2 &&
+        pair.every(Number.isFinite) &&
+        pair[0] > pair[1] &&
+        pair[1] >= 0,
+    ) ||
     !wid.US ||
     !geo.states ||
     !scf.pooled ||
     scf.rankCuts?.length !== 100 ||
-    acs.rows["01000US"][2]?.[4] == null ||
-    !catalog.editions[catalog.current]
+    catalog.current !== import.meta.env.VITE_EDITION ||
+    catalog.editions[catalog.current]?.method !== "income-median-v1"
   )
     throw Error("Incomplete data");
   return { acs, geo, wid, scf, catalog, status };

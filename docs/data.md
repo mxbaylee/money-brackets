@@ -1,29 +1,37 @@
 # Data release guide
 
-[Edition 2026.3](https://github.com/mxbaylee/money-brackets/tree/data-2026.3) was published on December 20, 2026. The edition date, the period an estimate represents and the last time downloads were checked have different meanings.
+Edition 2026.4 changes how income is classified. U.S. comparisons use published medians and their 90% margins of error. Worldwide comparisons use the country and world income medians per adult. Wealth retains the 30th and 70th percentile boundaries. The publication date, survey period and last source check are tracked separately.
 
-Edition 2026.3 adds median income groups and weighted family wealth ranks. It preserves all published bracket labels and cutoffs. For each ACS distribution we find the first income band where the cumulative share reaches 50%. The income chart stripes that band, with no interpolation. Open-ended medians use a one-sided comparison when possible. For households a usable published B19013 median takes priority.
+Income cards from editions 2026.1 through 2026.3 retain their original 30/40/30 labels. Those editions used B19325 for people aged 15+ including people with no income, B19001 for households and WID percentile thresholds for per-adult comparisons. The [2026.3 archive](https://github.com/mxbaylee/money-brackets/tree/data-2026.3) includes the previous builder and uncertainty calculation.
 
 The wealth builder stores weighted quantiles at 0.5%, 1.5%, through 99.5%. Counting thresholds strictly below the submitted amount approximates the percentage of families with less net worth, rounded to a whole point. Retain repeated thresholds so families tied with the visitor stay out of that count. The bracket uses the separate estimates for the 30th and 70th percentiles before rounding. The rank stays on the visitor’s device.
 
-Edition 2026.2 added a flag for ZIP areas whose entire land area is in one matching place. The browser includes that place automatically. For a single partial match, the visitor can opt in. Edition 2026.1 links keep the original results. Income and wealth thresholds are unchanged.
+Edition 2026.2 added a flag for ZIP areas whose entire land area is in one matching place. The browser includes that place automatically. For a single partial match, the visitor can opt in. Edition 2026.1 links keep the original results. Edition 2026.2 kept the same income and wealth thresholds.
 
 ## Definitions and coverage
 
 | Builder | Observation and source | Treatment |
 | --- | --- | --- |
-| acs.py | [2020–2024 ACS five-year summary files](https://www.census.gov/programs-surveys/acs/data/summary-file.2024.html) | B19001 households, B19013 household medians and B19325 individuals aged 15+, including people with no income. All in 2024 U.S. dollars. |
+| acs.py | [2020–2024 ACS five-year summary files](https://www.census.gov/programs-surveys/acs/data/summary-file.2024.html) | B19013 household medians and B19326 individual medians for people aged 15+ with income. Both use the first estimate and margin pair. All in 2024 U.S. dollars. |
 | geo.py | [Census relationships](https://www.census.gov/geographies/reference-files/2020/geo/relationship-files.html) and ACS geography | Positive land overlap with 2020 ZIP Code Tabulation Areas. The 2024 geography file supplies current place and county relationships. |
 | scf.py | [2025 Survey of Consumer Finances summary extract](https://www.federalreserve.gov/econres/scfindex.htm) | U.S. family net worth, weighted by WGT. Each family has five versions with different imputations. |
 | wid.py | [WID bulk release](https://wid.world/bulk_download/) of December 18, 2026 | 2024 pretax income and 2025 personal net wealth for equal-split adults aged 20+. Uses 49 selected countries, 39 currencies and separate world series. |
 
 The geographic index contains 52 states or equivalents including the District of Columbia and Puerto Rico, 3,222 counties or equivalents, 32,330 places and 33,772 ZIP areas. With the U.S. total, there are 69,377 income rows. A row does not guarantee usable estimates for both units. The U.S. total excludes Puerto Rico. A postal ZIP may have no corresponding Census area.
 
-Use the 30th and 70th percentile boundaries. For ACS the calculator screens the entire reported income interval. It combines margins of error for grouped counts, applies the [Census proportion approximation](https://www2.census.gov/programs-surveys/acs/tech_docs/statistical_testing/2021_Instructions_for_Stat_Testing_ACS.pdf) and widens inconsistent bounds to preserve order. Both adjacent labels are displayed if uncertainty crosses one boundary. Spanning both gives insufficient detail. This screen omits some correlations. It cannot produce an exact personal percentile.
+### Income
+
+Middle income includes amounts from two-thirds through twice the median of the selected group. Compare before rounding. The multipliers follow [Pew Research Center](https://www.pewresearch.org/2024/05/31/middle-class-methodology/). Pew adjusts for household size and, in metropolitan comparisons, local prices. Money Brackets applies these multipliers directly to each group’s own median. [The OECD](https://www.oecd.org/en/publications/2019/05/under-pressure-the-squeezed-middle-class_f3fa7167/full-report/component-5.html) also uses 200% as its upper boundary, with a 75% lower boundary. These are conventions for describing income.
+
+For an ACS median M and its [90% margin of error](https://www.census.gov/help/topics/faq.do-i-need-to-consider-the-margins-of-error-when-comparing-acs-estimates.html) E, classify at M, M − E and M + E. If the endpoints disagree, show the affected cutoff range, the central estimate and the possible brackets. When both boundaries are crossed, mark all three possible. These checks describe sensitivity to survey sampling. Census special values, negative margins and nonpositive lower endpoints are unusable. Keep the geography and show the nearest available comparison instead. Of 33,772 ZIP areas, 31,679 have individual medians and 30,414 have household medians.
+
+For WID income use the same multipliers on the median after the existing conversions. WID supplies modeled estimates without ACS sampling margins. Preserve the source quality notes.
+
+### Wealth and per-adult data
 
 For SCF the pooled weighted median summarizes all five imputations. The minimum and maximum cutoffs across the five separate estimates define the ambiguous regions. This sensitivity check does not include the full survey sampling error. The family comparison is national only.
 
-WID uses tptinc992j and thweal992j thresholds. Compare household resources divided equally among adults with the residence country and world on the same basis. The income concept can include noncash components. Translate worldwide income using purchasing power and adjust prices to 2024. Use market rates for wealth and currency conversions. Compare before rounding. At an exact threshold allow both adjacent labels. Follow the [definitions](https://wid.world/codes-dictionary/) and [data quality guide](https://wid.world/data-quality/). In this edition the world and 47 national wealth estimates have grade zero, with substantial modeling and limited direct evidence. The worldwide distribution is WID’s published world series, independent of which countries are offered in the picker.
+WID uses the tptinc992j median and thweal992j percentile thresholds. Compare household resources divided equally among adults with the residence country and world on the same basis. The income concept can include noncash components. Translate worldwide income using purchasing power and adjust prices to 2024. Use market rates for wealth and currency conversions. Compare before rounding. At an exact threshold allow both adjacent labels. Follow the [definitions](https://wid.world/codes-dictionary/) and [data quality guide](https://wid.world/data-quality/). In this edition the world and 47 national wealth estimates have grade zero, with substantial modeling and limited direct evidence. The worldwide distribution is WID’s published world series, independent of which countries are offered in the picker.
 
 ## Rebuild
 

@@ -1,19 +1,7 @@
-/** Inside-bin and exact-boundary classifications are prepared independently. */
 export type Mode = "individual" | "household";
-type Series = [
-  total: number,
-  low: number,
-  high: number,
-  codes: string,
-  medianBin: number,
-];
-export type Row = [
-  median: number | null,
-  households: Series | null,
-  individuals: Series | null,
-];
-export type ACS = Record<Mode, (number | null)[]> & {
-  rows: Record<string, Row>;
+type SurveyMedian = [median: number, margin: number] | null;
+export type ACS = {
+  rows: Record<string, [household: SurveyMedian, individual: SurveyMedian]>;
 };
 export type SCF = {
   year: number;
@@ -44,71 +32,80 @@ export const buckets: Record<string, string> = {
 };
 export const reliable = (b: string) => ["Lower", "Middle", "Upper"].includes(b);
 
+export function surveyMedian(acs: ACS, key: string, mode: Mode) {
+  return acs.rows[key]?.[mode === "household" ? 0 : 1] ?? null;
+}
+
+// Both boundaries belong to the middle. Allow only floating point noise in
+// conversions, never round the income or median before classifying.
+export function incomeCuts(median: number): [number, number] {
+  if (!(median > 0 && Number.isFinite(median)))
+    throw Error("Missing income median");
+  return [(2 * median) / 3, 2 * median];
+}
+function atCut(value: number, cut: number) {
+  return (
+    Math.abs(value - cut) <= 4 * Number.EPSILON * Math.max(1, Math.abs(cut))
+  );
+}
+export function incomeTier(value: number, median: number) {
+  if (!Number.isFinite(value)) throw Error("Invalid income");
+  const [low, high] = incomeCuts(median);
+  if (value < low && !atCut(value, low)) return buckets.L;
+  if (value > high && !atCut(value, high)) return buckets.U;
+  return buckets.M;
+}
 export function estimate(acs: ACS, key: string, value: number, mode: Mode) {
-  const row = acs.rows[key];
-  const series = row?.[mode === "household" ? 1 : 2];
-  if (!series)
-    return {
-      b: buckets.X,
-      reason:
-        "The survey has no usable estimate for this group. Try a wider area.",
-    };
-  const bins = acs[mode];
-  const idx = bins.findLastIndex((v) => v === null || v <= value);
-  const code = series[3][2 * idx - (idx > 0 && bins[idx] === value ? 1 : 0)];
-  const b = buckets[code.toUpperCase()];
-  if (!b) throw Error("Invalid comparison table");
-  let reason = "";
-  if (!reliable(b)) {
-    const lo = bins[idx],
-      hi = bins[idx + 1];
-    const label = (value: number) => "$" + value.toLocaleString("en-US");
-    const group =
-      lo == null
-        ? "under " + label(hi!)
-        : hi == null
-          ? "of " + label(lo) + " or more"
-          : "from " + label(lo) + " to " + label(hi - 1);
-    const cutoff =
-      b === buckets.X
-        ? "both cutoffs"
-        : b === buckets.B
-          ? "the cutoff for the top 30%"
-          : "the cutoff for the bottom 30%";
-    reason =
-      code === code.toUpperCase()
-        ? `Survey uncertainty reaches ${cutoff}. We can’t assign a single bracket.`
-        : `The Census groups incomes ${group} together. That range and its survey uncertainty span ${cutoff}, so we can’t assign a single bracket.`;
-  }
-  return { b, reason };
+  const pair = surveyMedian(acs, key, mode);
+  if (!pair) return null;
+  const [median, margin] = pair;
+  const point = incomeTier(value, median);
+  const low = incomeTier(value, median + margin),
+    high = incomeTier(value, median - margin);
+  // Keep uncertainty in the shared label as well as on screen.
+  const b =
+    low === high
+      ? point
+      : low === buckets.M
+        ? buckets.B
+        : high === buckets.M
+          ? buckets.A
+          : buckets.X;
+  return { b, point, median, margin };
 }
-export type Median = [number | null, number | null] | null;
-export function medianBounds(acs: ACS, key: string, mode: Mode): Median {
-  const row = acs.rows[key];
-  if (!row) return null;
-  if (mode === "household" && row[0] != null) return [row[0], row[0]];
-  const i = row[mode === "individual" ? 2 : 1]?.[4];
-  if (i == null) return null;
-  return [acs[mode][i], acs[mode][i + 1] ?? null];
+export function incomeLabel(b: string) {
+  if (b === buckets.A) return "Near the lower cutoff";
+  if (b === buckets.B) return "Near the upper cutoff";
+  if (b === buckets.X) return "Uncertain bracket";
+  return b;
 }
+
+export function worldCuts(
+  base: Distribution,
+  side: "country" | "world",
+  wealth: boolean,
+) {
+  return wealth ? base[side] : incomeCuts(base[`${side}Median`]);
+}
+export function worldBracket(
+  value: number,
+  base: Distribution,
+  side: "country" | "world",
+  wealth: boolean,
+) {
+  return wealth
+    ? bracket(value, base[side])
+    : incomeTier(value, base[`${side}Median`]);
+}
+
 export function familyRank(scf: SCF, value: number) {
   return scf.rankCuts.filter((cut) => cut < value).length;
-}
-export function rangeBins(acs: ACS, key: string, mode: Mode) {
-  const series = acs.rows[key]?.[mode === "household" ? 1 : 2];
-  if (!series) return null;
-  return [series[1], series[2]].map((index) => [
-    acs[mode][index],
-    acs[mode][index + 1],
-  ]);
 }
 export function bracket(value: number, [low, high]: number[]) {
   if (!Number.isFinite(value) || !Number.isFinite(low) || !(low < high))
     throw Error("Missing or invalid threshold");
-  const equal = (cut: number) =>
-    Math.abs(value - cut) <= 4 * Number.EPSILON * Math.max(1, Math.abs(cut));
-  if (equal(low)) return buckets.A;
-  if (equal(high)) return buckets.B;
+  if (atCut(value, low)) return buckets.A;
+  if (atCut(value, high)) return buckets.B;
   return value < low ? buckets.L : value < high ? buckets.M : buckets.U;
 }
 export function familyBracket(scf: SCF, value: number) {

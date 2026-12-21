@@ -68,12 +68,12 @@ def difference(key, old, new):
     for id_ in changed[:5]:
         if key == 'wid' and id_ in old:
             for metric in ('income', 'wealth'):
-                for level in ('country', 'world'):
-                    a, b = [v[id_][metric][level] for v in (old, new)]
+                for level in ('country', 'world', 'countryMedian', 'worldMedian'):
+                    a, b = [v[id_][metric].get(level) for v in (old, new)]
                     if a != b:
                         lines.append(f'{id_} {metric} {level} {a} → {b}')
         elif key == 'acs':
-            lines.append(f'{id_} median and distribution bins {old.get(id_)} → {new[id_]}')
+            lines.append(f'{id_} household and individual medians with margins {old.get(id_)} → {new[id_]}')
     return '\n\n'.join(lines)
 
 

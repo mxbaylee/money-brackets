@@ -1,5 +1,5 @@
 {
-  "current": "2026.3",
+  "current": "2026.4",
   "editions": {
     "2026.1": {
       "published": "2026-12-20",
@@ -23,6 +23,14 @@
       "income": 2024,
       "wealth": 2025,
       "method": "30/40/30",
+      "correctedBy": null
+    },
+    "2026.4": {
+      "published": "2026-12-20",
+      "acs": "2020–2024",
+      "income": 2024,
+      "wealth": 2025,
+      "method": "income-median-v1",
       "correctedBy": null
     }
   }

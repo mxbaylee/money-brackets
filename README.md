@@ -4,7 +4,9 @@
 
 Would the same amount put you in different brackets at home and around the world? Pick how you see yourself, or skip the question and use the calculator. The question is optional and never affects a calculation.
 
-Money Brackets runs in your browser. It uses Census income distributions for U.S. areas, Federal Reserve family wealth estimates, and country and world estimates from the World Inequality Database. The lower 30%, middle 40% and upper 30% are an editorial choice. They describe a financial comparison and cannot determine social class or affordability.
+Each tab has one results page. Start close to home, then adjust the shared total and number of adults to see how your share compares nationally and worldwide. Changes in the worldwide section leave the original chart alone.
+
+Money Brackets runs in your browser. It uses Census income medians for U.S. areas, Federal Reserve family wealth estimates, and country and world estimates from the World Inequality Database. Middle income ranges from two-thirds to twice each comparison group’s median. Wealth brackets cover the bottom 30%, middle 40% and top 30%. These choices describe financial position. They cannot determine social class or affordability. [See the methodology](docs/data.md).
 
 ## Privacy
 

@@ -1700,10 +1700,12 @@ body:not([data-stage="home"]) .horizon {
   line-height: 1.1;
   text-wrap: balance;
 }
-.inset h1 em {
+.inset h1 em,
+#planetTitle em {
   position: relative;
 }
-.inset h1 em:after {
+.inset h1 em:after,
+#planetTitle em:after {
   content: "";
   position: absolute;
   inset: auto -2% -5% -2%;
@@ -1886,18 +1888,12 @@ body:not([data-stage="home"]) .horizon {
 #response:not(:empty) {
   margin-top: 15px;
 }
-#global .under {
-  width: 100%;
-  justify-content: center;
-  margin-top: 8px;
-}
 .recipient {
   background: var(--unit);
   border-radius: 15px;
   padding: 18px;
   margin-top: 16px;
 }
-#global h2,
 #share h2 {
   font-size: 28px;
 }
@@ -2475,8 +2471,7 @@ input::placeholder {
 .key.go:hover {
   background: var(--hover);
 }
-#moneyForm .under,
-#globalForm .under {
+#moneyForm .under {
   display: flex;
   justify-content: center;
   margin: 11px auto 0;
@@ -2515,7 +2510,6 @@ input::placeholder {
 .readbox summary:focus-visible {
   outline: 3px solid var(--focus);
 }
-#global,
 #availability {
   width: min(94%, 500px);
   padding: 23px 26px;
@@ -2531,19 +2525,12 @@ input::placeholder {
 .dialogtop .dismiss {
   flex: none;
 }
-#global h2,
 #availability h2 {
   font-size: 27px;
 }
-#global p,
 #availability p {
   font-size: 16px;
   line-height: 1.4;
-}
-#globalIntro:not(:empty) {
-  margin: 8px 0 18px;
-  color: var(--accent);
-  font-weight: 650;
 }
 .splitControls {
   display: flex;
@@ -2681,7 +2668,6 @@ input::placeholder {
     padding: 12px 15px;
     min-height: 50px;
   }
-  #global,
   #availability {
     padding: 18px;
   }
@@ -2765,13 +2751,6 @@ input::placeholder {
 #reveal .aux {
   margin-top: 3px;
 }
-#global .dialogtop {
-  position: sticky;
-  top: -23px;
-  z-index: 3;
-  background: var(--panel);
-  padding-block: 6px;
-}
 .sourceDetails summary {
   font-size: 16px;
   text-decoration: underline;
@@ -2787,9 +2766,6 @@ input::placeholder {
   }
   .leftside {
     grid-template-columns: 24% 76%;
-  }
-  #global .dialogtop {
-    top: -18px;
   }
 }
 #locationMenu:focus-visible {
@@ -3507,8 +3483,7 @@ body:is(
 #quick {
   margin-top: -46px;
 }
-#worldBack,
-#worldEdit {
+#worldBack {
   font-size: 16px;
 }
 #planet .control {
@@ -3518,15 +3493,6 @@ body:is(
   margin: 0 0 8px;
   padding: 14px 20px;
 }
-#planetTitle span {
-  display: inline;
-}
-#internationalEcho:empty {
-  display: none;
-}
-#internationalEcho {
-  margin-bottom: 10px;
-}
 #planet #worldMethod {
   font-size: 16px;
   text-align: left;
@@ -3534,14 +3500,6 @@ body:is(
 }
 #thoughtWorld {
   font-size: 16px;
-}
-#worldNudge {
-  font-size: 15px;
-  margin: 6px auto 12px;
-  text-wrap: balance;
-}
-#planet .util {
-  gap: 10px 20px;
 }
 #start .kicker {
   letter-spacing: 2.1px;
@@ -3567,13 +3525,6 @@ body:is(
   line-height: 1.35;
 }
 @media (max-width: 760px) {
-  #planet h1 {
-    font-size: clamp(30px, 7.5vw, 40px);
-    margin: 8px auto 16px;
-  }
-  #planetTitle span {
-    display: block;
-  }
   #planet .control {
     gap: 5px 16px;
     justify-content: center;

@@ -1,13 +1,15 @@
 import { mountResults, mountWorld } from "./Results.tsx";
-import { difference, medianLabel } from "./comparisons.ts";
+import { difference, usd } from "./comparisons.ts";
 import { mountOverlap } from "./Overlap.tsx";
 import { createIndex, normalize, DAYTON, SEATTLE, US } from "./places.ts";
 import {
   estimate,
-  medianBounds,
-  bracket,
+  surveyMedian,
+  incomeCuts,
+  incomeLabel,
+  worldCuts,
+  worldBracket,
   familyBracket,
-  rangeBins,
   parseValue,
   reliable,
   buckets,
@@ -42,7 +44,7 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
   // WebKit can leave focus on the previous field after a pointer click.
   // Give native dialogs a return target and radio groups an arrow-key origin.
   all(
-    '[data-guide], #coverage, #preview, #directShare, #worldShare, #world, #globalOnly, #worldEdit, #thoughtWorld, input[type="radio"]',
+    '[data-guide], #coverage, #preview, #directShare, #worldShare, #world, #thoughtWorld, input[type="radio"]',
   ).forEach((control) => {
     control.addEventListener("click", () =>
       control.focus({ preventScroll: true }),
@@ -185,10 +187,6 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
         pick();
         return;
       }
-      if (step === "planet" && globalReady) {
-        show(step);
-        return;
-      }
       if (
         step === "thought" &&
         one("#thoughtLabel").textContent &&
@@ -198,20 +196,7 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
         show(step);
         return;
       }
-      if (
-        step === "reveal" &&
-        selected &&
-        (selected.rows.length || selected.bracket)
-      ) {
-        show(step);
-        return;
-      }
-      if (
-        step === "limited" &&
-        selected &&
-        !selected.rows.length &&
-        !selected.bracket
-      ) {
+      if (step === "reveal" && selected) {
         show(step);
         return;
       }
@@ -231,7 +216,6 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     document.title =
       "Money Brackets · " +
       ({
-        planet: "World comparison",
         opened: "Shared brackets",
         invalidInvite: "Challenge unavailable",
         home: "Compare",
@@ -240,7 +224,6 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
         thought: "Reflection",
         pick: "Sample round",
         browsePage: "Explore",
-        limited: "Coverage",
       }[page] || "Demo");
     heading.focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -271,7 +254,7 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
   function updateUnit() {
     one("#unitHelp").textContent =
       unit() === "individual"
-        ? "Your own income. U.S. comparisons include people aged 15+ with no income."
+        ? "Your own income. U.S. comparisons include people aged 15+ with income."
         : unit() === "household"
           ? "Include income from everyone aged 15+ in the home, including roommates."
           : "Choose whose income the amount covers.";
@@ -296,7 +279,14 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     clearError();
   };
   function save() {
+    const previous = drafts[metricName()];
+    const keepSplit =
+      previous &&
+      previous.unit === unit() &&
+      previous.currency === currency.value &&
+      parseValue(previous.raw) === parseValue(cash.value);
     drafts[metricName()] = {
+      split: keepSplit ? previous.split : undefined,
       raw: cash.value,
       unit: unit(),
       currency: currency.value,
@@ -351,9 +341,7 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     response();
     one("#globalForm").reset();
     one("#splitPreview").textContent = "";
-    one("#globalForm .go").firstChild.textContent = "See comparison ";
     clearPlanet();
-    one("#globalIntro").replaceChildren();
     res.replaceChildren();
     for (const key of [
       "echo",
@@ -362,9 +350,7 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
       "response",
       "expected",
       "thoughtLabel",
-      "where",
       "coverageNote",
-      "nextHelp",
       "rangeData",
       "basis",
       "totalLabel",
@@ -631,26 +617,6 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     return fx > 0 ? n / fx : null;
   };
   const localYear = () => (wealth ? "2025" : "2024");
-  function rowFor(key, value, u) {
-    return {
-      key,
-      name: areaName(key),
-      bounds: medianBounds(acs, key, u),
-      ...estimate(acs, key, value, u),
-    };
-  }
-  function ranges(key, u) {
-    const bins = rangeBins(acs, key, u);
-    if (!bins) return ["Unavailable", "Unavailable"];
-    return bins.map(([lo, hi]) =>
-      hi == null
-        ? money(lo) + " or more"
-        : lo == null
-          ? "below " + money(hi)
-          : money(lo) + " to " + money(hi - 1),
-    );
-  }
-
   function browsePlace() {
     clearError();
     if (!resolve()) return;
@@ -679,24 +645,20 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
       copy =
         "<h2>" +
         unitName(u) +
-        "</h2><p>U.S. Census · ACS 2020–2024 · 2024 USD. The estimates below are ranges that contain each cutoff.</p>";
+        "</h2><p>U.S. Census · ACS 2020–2024 · 2024 USD. The middle bracket runs from two-thirds to twice each area’s median. Amounts are rounded for display.</p>";
       copy += order()
-        .map((k, i) => {
-          const r = ranges(k, u);
-          return (
-            "<details " +
-            (!i ? "open" : "") +
-            "><summary>" +
-            areaName(k) +
-            (u === "individual" ? " · People aged 15+" : "") +
-            " · Median " +
-            medianLabel(medianBounds(acs, k, u)) +
-            "</summary><p>Lower to middle boundary · " +
-            r[0] +
-            "<br>Middle to upper boundary · " +
-            r[1] +
-            "</p></details>"
-          );
+        .map((key, i) => {
+          const pair = surveyMedian(acs, key, u);
+          const desc =
+            areaName(key) +
+            (u === "individual" ? " · People aged 15+ with income" : "");
+          if (!pair)
+            return (
+              "<p>" + desc + " · No usable median. See a wider area below.</p>"
+            );
+          const [m, margin] = pair;
+          const [lo, hi] = incomeCuts(m);
+          return `<details ${i === 0 ? "open" : ""}><summary>${desc} · Median ${usd(m)}</summary><p>Median margin of error · ±${usd(margin)}<br>Middle bracket · about ${usd(lo)} to ${usd(hi)}</p></details>`;
         })
         .join("");
     } else {
@@ -721,7 +683,9 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
             "<p>" +
             (side === "country" ? "Country" : "World") +
             " · " +
-            off[side].map((t) => money(t, code)).join(" and ") +
+            worldCuts(off, side, wealth)
+              .map((t) => money(t, code))
+              .join(" and ") +
             "<br>Median · " +
             money(off[side + "Median"], code) +
             " · WID grade " +
@@ -757,32 +721,33 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     const co = countryFor(chosen),
       total = toUSD(n, c);
     selected = { co, code: c, input: n, total, u: unit(), rows: [] };
-    if (co !== "US" || total === null) {
-      one("#where").textContent = co
-        ? countries[co][0]
-        : "No residence selected";
-      one("#coverageNote").textContent = !co
-        ? "Add a country for a national comparison. " +
-          (wealth
-            ? "You can also compare net worth worldwide without naming a country."
-            : "We need a country to adjust income for purchasing power.")
-        : "There is no local " +
-          (wealth ? "net worth" : "income") +
-          " table for this selection. A separate comparison covers adults in " +
-          countries[co][0] +
-          " and worldwide.";
-      one("#nextHelp").textContent =
-        money(n, c) + " · " + unitName(unit()) + " · " + localYear() + " " + c;
-      show("limited");
-      return;
-    }
-    if (!wealth) selected.rows = order().map((k) => rowFor(k, total, unit()));
-    else selected.bracket = familyBracket(scf, total);
+    selected.domestic = co === "US" && total !== null;
+    if (selected.domestic && !wealth) {
+      selected.missing = [];
+      for (const key of order()) {
+        const row = estimate(acs, key, total, unit());
+        if (row) selected.rows.push({ key, name: areaName(key), ...row });
+        else selected.missing.push(areaName(key));
+      }
+    } else if (selected.domestic) selected.bracket = familyBracket(scf, total);
     display();
   };
   function display() {
     const x = selected;
-    renderResult(x);
+    renderResult(x.domestic ? x : null);
+    one("#domestic").hidden = !x.domestic;
+    one("#limited").hidden = x.domestic;
+    one("#worldBack").hidden = !x.domestic;
+    one("#otherExample").hidden = x.domestic;
+    one("#gl-title").textContent = x.domestic
+      ? "Around the world"
+      : "Your share per adult";
+    one("#distance").textContent = x.domestic
+      ? "This split only changes the per-adult comparison. Your " +
+        (wealth ? "family net worth" : x.u + " income") +
+        " above stays the same."
+      : "We divide the shared total equally among adults aged 20+.";
+    if (!x.domestic) updateCoverage(x.co);
     one("#echo").hidden = !identity;
     one("#echo").textContent = identity
       ? "You chose “" +
@@ -799,21 +764,24 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
       localYear() +
       " " +
       x.code;
-    one("#source").textContent = wealth
-      ? "Federal Reserve · SCF 2025"
-      : "U.S. Census · ACS 2020–2024";
-    one("#basis").textContent =
-      "Estimated brackets · " +
-      (x.code !== "USD"
-        ? "Converted to " +
-          money(x.total) +
-          " USD at the " +
-          localYear() +
-          " market rate. "
-        : "") +
-      (wealth
-        ? "Weighted survey estimates. Sample uncertainty remains."
-        : "Grouped survey data. Margins of error are approximate where available.");
+    if (x.domestic) {
+      one("#source").textContent = wealth
+        ? "Federal Reserve · SCF 2025"
+        : "U.S. Census · ACS 2020–2024";
+      one("#basis").textContent =
+        "Estimated brackets · " +
+        (x.code !== "USD"
+          ? "Converted to " +
+            money(x.total) +
+            " USD at the " +
+            localYear() +
+            " market rate. "
+          : "") +
+        (wealth
+          ? "Weighted survey estimates. Sample uncertainty remains."
+          : "Income uses two-thirds to twice the median. Margins of error reflect survey sampling.");
+    }
+    initWorld();
     show("reveal");
   }
   const topics = all(".c-hand button"),
@@ -857,12 +825,12 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
       ? {
           name: "United States",
           key: US,
-          bounds: [scf.pooled[1], scf.pooled[1]],
+          median: scf.pooled[1],
           b: x.bracket,
         }
       : x.rows[place];
     const area = r.key === US ? "the U.S." : r.name,
-      gap = difference(x.total, r.bounds);
+      gap = difference(x.total, r.median, r.margin);
     one("#thoughtLabel").textContent =
       unitName(x.u) + " · " + area + " · " + localYear() + " USD";
     one("#thinkTitle").innerHTML = wealth
@@ -873,16 +841,15 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
       : "Friends and coworkers can shape what feels normal. Rent, debt and care costs can change what an income buys.";
     one(".c-gap strong").textContent = gap.headline;
     one(".c-gap p").textContent = gap.detail;
-    one(".c-gap small").textContent = r.bounds
-      ? "Compare " +
-        money(x.total) +
-        " with " +
-        medianLabel(r.bounds) +
-        ". " +
-        (wealth
-          ? "Some assets can be hard to spend."
-          : "What might change if you had the other income?")
-      : "Try a wider area for a median estimate.";
+    one(".c-gap small").textContent =
+      "Compare " +
+      money(x.total) +
+      " with " +
+      usd(r.median) +
+      ". " +
+      (wealth
+        ? "Some assets can be hard to spend."
+        : "What might change if you had the other income?");
     one(".biaslink").hidden = wealth;
     if (r.key !== lastContext) {
       response();
@@ -1003,6 +970,11 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     obj?.unknown
       ? "This edition isn’t available here. Ask for a newer result or try your own comparison."
       : "This code is incomplete or invalid. Ask for a fresh copy.";
+  function usesMedian(ed, u) {
+    return (
+      "iha".includes(u) && catalog.editions[ed].method === "income-median-v1"
+    );
+  }
   function ticket({ ed, u, rows }) {
     const uncertain = rows.some((r) => r.b.includes(" or ")),
       missing = rows.some((r) => r.b === bucket.X);
@@ -1017,12 +989,16 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
             levelName[k] +
             (name ? "<small>" + name + "</small>" : "") +
             "</span><strong>" +
-            b +
+            (usesMedian(ed, u) ? incomeLabel(b) : b) +
             "</strong></div>",
         )
         .join("") +
       (uncertain
-        ? '<div class="miniNote">Two possible brackets mean the data can’t resolve a cutoff.</div>'
+        ? '<div class="miniNote">' +
+          (usesMedian(ed, u)
+            ? "The survey margin spans a bracket cutoff. "
+            : "") +
+          "Either neighboring bracket is possible.</div>"
         : "") +
       (missing
         ? '<div class="miniNote">The survey can’t narrow this result to one or two brackets.</div>'
@@ -1141,10 +1117,16 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     const card = decode(s);
     if (!card || card.unknown) throw Error("Unsupported comparison");
     const href = location.href.split(/[?#]/)[0] + "#/c/" + s.slice(3);
-    renderPost(card);
+    renderPost(
+      usesMedian(card.ed, card.u)
+        ? {
+            ...card,
+            rows: card.rows.map((r) => ({ ...r, b: incomeLabel(r.b) })),
+          }
+        : card,
+    );
     one("#linkCard").innerHTML = ticket(card);
-    const exact =
-      "faw".includes(card.u) && card.rows.some((r) => r.b.includes(" or "));
+    const exact = card.rows.some((r) => !reliable(r.b));
     one("#exactNote").hidden = !exact;
     one("#exactNote span").textContent = exact
       ? "A result near a published cutoff can reveal a narrow range or the exact comparison amount." +
@@ -1231,7 +1213,7 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
       .map(
         ({ k, b }) =>
           "<span><em>" +
-          b +
+          (usesMedian(ed, u) ? incomeLabel(b) : b) +
           "</em> " +
           { l: "locally", n: "nationally", w: "worldwide" }[k] +
           ".</span>",
@@ -1265,15 +1247,23 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
     const source = "hi".includes(u)
       ? version.acs +
         " · U.S. Census ACS " +
-        (u === "i" ? "B19325, people aged 15+." : "B19001, households.")
+        (usesMedian(ed, u)
+          ? u === "i"
+            ? "B19326, people aged 15+ with income."
+            : "B19013, households."
+          : u === "i"
+            ? "B19325, people aged 15+."
+            : "B19001, households.")
       : u === "f"
         ? year + " · Federal Reserve SCF, families."
         : year +
           " · World Inequality Database, modeled estimates for adults aged 20+.";
     one("#sourceNote").innerHTML =
-      "<p>Our " +
-      version.method +
-      " split defines financial brackets. It cannot determine social class. Anyone can edit a shared result.</p><p>Data covers " +
+      "<p>" +
+      (usesMedian(ed, u)
+        ? "Middle income ranges from two-thirds to twice each group’s median."
+        : "Brackets cover the lower 30%, middle 40% and upper 30%.") +
+      " These estimates cannot determine social class. Anyone can edit a shared result.</p><p>Data covers " +
       source +
       " " +
       year +
@@ -1320,11 +1310,28 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
   function adultCount() {
     return /^\d{1,4}$/.test(adults.value) ? Number(adults.value) : 0;
   }
-  function updateSplit() {
+  let announcement;
+  function scheduleSplitSummary() {
+    clearTimeout(announcement);
+    announcement = setTimeout(() => {
+      one("#splitStatus").textContent =
+        one("#globalError").textContent ||
+        [
+          one("#splitPreview").textContent,
+          one("#planetTitle").textContent || one("#worldPrompt").textContent,
+        ].join(". ");
+    }, 450);
+  }
+  function updateSplit(event) {
     clearError();
     const count = adultCount(),
       total = parseValue(allAmount.value);
-    slider.max = Math.max(Number(slider.max), count);
+    if (event) scheduleSplitSummary();
+    drafts[metricName()].split = {
+      count: adults.value,
+      amount: allAmount.value,
+    };
+    if (!event || event.target === adults) slider.max = Math.max(10, count);
     slider.value = count || 1;
     slider.setAttribute(
       "aria-valuetext",
@@ -1334,15 +1341,14 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
           ? count + " adults"
           : "Enter an adult count",
     );
-    one("#globalForm .go").firstChild.textContent = count
-      ? "Compare " + count + (count === 1 ? " adult " : " adults ")
-      : "See comparison ";
     one("#totalHint").textContent =
       count > 1
         ? selected.u === "individual"
           ? "Use the combined income of everyone counted above."
           : "Include only the amounts shared by these adults."
-        : "For one adult, use only your own amount.";
+        : count
+          ? "This assumes one adult. Use only your own amount."
+          : "Include only the amounts shared by these adults.";
     one("#splitPreview").textContent =
       count && total !== null
         ? money(total, selected.code) +
@@ -1352,80 +1358,136 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
           money(total / count, selected.code) +
           " per adult"
         : "";
+
+    const co = res.value;
+    if (!count || total === null || (!co && !wealth)) {
+      renderWorld(null);
+      one("#planetTitle").replaceChildren();
+      one("#worldBasis").replaceChildren();
+      one("#worldNotes").replaceChildren();
+      one("#worldDetails").hidden = true;
+      one("#worldShare").hidden = true;
+      adultShare = null;
+      const field = !count ? adults : total === null ? allAmount : null;
+      if (field) {
+        field.setAttribute("aria-invalid", "true");
+        field.setAttribute("aria-errormessage", "globalError");
+        one("#globalError").textContent = !count
+          ? "Enter a whole number of adults, at least one."
+          : "Enter a shared total, such as 45,000. Zero and negative amounts are valid.";
+      }
+      one("#worldPrompt").hidden = false;
+      one("#worldPrompt").textContent =
+        !co && !wealth
+          ? "Choose a country to compare income."
+          : "Your per-adult comparison will appear here when the amount and adult count are valid.";
+      return;
+    }
+    one("#worldPrompt").hidden = true;
+    one("#worldDetails").hidden = false;
+    const residence = wid[co || "US"],
+      base = residence[metricName()],
+      per = total / count,
+      rate =
+        selected.code === residence.currency
+          ? 1
+          : base.fx / sourceFX(selected.code),
+      local = Number.isFinite(rate) && rate > 0 ? per * rate : null;
+    const wr = [];
+    if (co && local !== null && base.country)
+      wr.push({
+        k: "n",
+        b: worldBracket(local, base, "country", wealth),
+        id: co,
+      });
+    if (local !== null && base.world)
+      wr.push({ k: "w", b: worldBracket(local, base, "world", wealth) });
+    adultShare = wr.length ? { u: wealth ? "w" : "a", rows: wr } : null;
+    one("#worldShare").hidden = !adultShare;
+
+    publishWorld({ co, per, local, wr, base, rate });
   }
-  slider.oninput = () => {
+  slider.oninput = (event) => {
     adults.value = slider.value;
-    updateSplit();
+    updateSplit(event);
   };
   adults.oninput = allAmount.oninput = updateSplit;
   allAmount.onblur = () => formatAmount(allAmount);
-  res.onchange = clearError;
-  function world() {
+  one("#globalForm").onsubmit = (e) => e.preventDefault();
+  function updateCoverage(co) {
+    one("#coverageNote").textContent =
+      co === "US"
+        ? "Edit inputs to include U.S. survey results."
+        : co
+          ? "For " +
+            countries[co][0] +
+            ", we can compare adults nationally and worldwide. Local data is unavailable."
+          : wealth
+            ? "Add a country for a national comparison, or compare worldwide only."
+            : "We use your country of residence to adjust income for purchasing power.";
+  }
+  res.onchange = (event) => {
+    if (!selected.co) {
+      setLocation(res.value === "US" ? US : res.value);
+      updateCoverage(res.value);
+    }
+    updateSplit(event);
+  };
+  function initWorld() {
     one("#globalForm").reset();
     slider.max = 10;
     res.replaceChildren(
       new Option(wealth ? "World only" : "Select a country", ""),
       ...Object.entries(countries).map(([id, [name]]) => new Option(name, id)),
     );
-    res.value = lastSplit?.co ?? (selected.co || countryFor(chosen));
+    res.value = selected.co || "";
     one("#worldResidence").hidden = !!selected.co;
-    one("#globalIntro").textContent = selected.co
-      ? "Residence · " + countries[selected.co][0]
-      : "";
     one("#totalLabel").textContent =
       (wealth ? "Combined net worth" : "Combined annual income before tax") +
       " · " +
       localYear() +
       " " +
       selected.code;
-    adults.value = lastSplit?.count ?? "1";
-    allAmount.value = lastSplit?.total ?? String(selected.input);
+    const split = drafts[metricName()].split;
+    adults.value = split?.count ?? "1";
+    allAmount.value = split?.amount ?? String(selected.input);
     formatAmount(allAmount);
     updateSplit();
-    globalModal.showModal();
-    globalModal.scrollTop = 0;
   }
-  let lastSplit = null,
-    globalReady = false,
-    worldOrigin = "reveal";
-  const globalModal = one("#global");
   function clearPlanet() {
-    lastSplit = null;
+    clearTimeout(announcement);
+    one("#splitStatus").replaceChildren();
     renderWorld(null);
     slider.max = 10;
     slider.removeAttribute("aria-valuetext");
     one("#worldDetails").open = false;
-    globalReady = false;
-    adultShare = null;
     for (const id of [
-      "internationalEcho",
       "planetTitle",
-      "planetMetric",
-      "math",
       "distance",
       "worldBasis",
       "worldNotes",
+      "globalError",
     ])
       one("#" + id).replaceChildren();
-    one("#world span").textContent = "Compare worldwide";
-    one("#globalOnly").firstChild.textContent = "Compare worldwide ";
   }
-  function openPlanet() {
-    if (globalReady) {
-      show("planet");
-      return;
-    }
-    worldOrigin = current;
-    world();
+  function jumpToWorld() {
+    one("#gl-title").focus({ preventScroll: true });
+    one("#planet").scrollIntoView({ block: "start" });
   }
-  function publishWorld({ co, n, count, per, local, wr, base, rate }) {
+  one("#world").onclick = jumpToWorld;
+  one("#worldBack").onclick = () => {
+    one("#headline").focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  };
+  one("#thoughtWorld").onclick = () => {
+    show("reveal");
+    jumpToWorld();
+  };
+  function publishWorld({ co, per, local, wr, base, rate }) {
     const x = selected;
-    const moneyType = wealth ? "Net worth" : "Income",
-      name = co ? countries[co][0] : "";
+    const name = co ? countries[co][0] : "";
     const country = wr.find((r) => r.k === "n"),
       globe = wr.find((r) => r.k === "w");
-    one("#planetMetric").textContent =
-      moneyType + " per adult · " + localYear() + " " + x.code;
     const part = (b, where) => "<span><em>" + b + "</em> " + where + ".</span>";
     one("#planetTitle").innerHTML =
       (country
@@ -1435,37 +1497,21 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
           ) + " "
         : "") + (globe ? part(globe.b, "worldwide") : "") ||
       "No supported comparison";
-    one("#internationalEcho").textContent =
-      worldOrigin === "limited" && identity
-        ? "You chose “" + identity + "” for yourself."
-        : "";
-    one("#math").innerHTML =
-      "<strong>" +
-      money(per, x.code) +
-      " per adult</strong><small>" +
-      money(n, x.code) +
-      " ÷ " +
-      count +
-      (count === 1 ? " adult" : " adults") +
-      "</small>";
-    renderWorld({ base, rate, per, country: name, code: x.code, rows: wr });
-    one("#distance").textContent =
-      worldOrigin === "reveal"
-        ? "Your earlier result compared " +
-          {
-            family: "U.S. families",
-            individual: "people aged 15+",
-            household: "households",
-          }[x.u] +
-          ". Here we divide the shared total equally among adults aged 20+."
-        : "We divide the shared total equally among adults aged 20+.";
+    renderWorld({
+      base,
+      rate,
+      per,
+      country: name,
+      code: x.code,
+      rows: wr,
+      wealth,
+    });
     one("#worldBasis").textContent = wealth
       ? "World wealth uses market exchange rates. " +
         (country && base.countryQuality === 0
           ? "Both estimates rely heavily on modeling."
           : "The worldwide estimate relies heavily on modeling.")
       : "The world income comparison adjusts for local purchasing power.";
-    one("#worldDetails").open = false;
     one("#worldNotes").textContent =
       (co && local !== null && x.code !== countries[co][1]
         ? "Your share is about " +
@@ -1483,81 +1529,7 @@ export function start({ acs, geo: geography, wid, scf, catalog, status }) {
       (base.worldQuality === 0 || (country && base.countryQuality === 0)
         ? "Grade 0 wealth is modeled from income inequality with limited direct evidence."
         : "See the source for limitations.");
-    one("#worldBack span").textContent =
-      worldOrigin === "limited"
-        ? "Back to my inputs"
-        : "Back to " + (wealth ? "family net worth" : x.u + " income");
-    one("#planetBias").hidden = wealth;
-    one("#world span").textContent = "View world result";
-    one("#globalOnly").firstChild.textContent = "View world result ";
-    lastSplit = {
-      co,
-      count: adults.value,
-      total: allAmount.value,
-    };
-    globalReady = true;
-    globalModal.close();
-    show("planet");
   }
-  one("#globalOnly").onclick = one("#world").onclick = openPlanet;
-  one("#closeWorld").onclick = one("#worldNo").onclick = () =>
-    globalModal.close();
-  one("#worldBack").onclick = () => {
-    if (worldOrigin === "limited") entry();
-    else show("reveal");
-  };
-  one("#worldEdit").onclick = world;
-  one("#thoughtWorld").onclick = () => {
-    if (globalReady) {
-      show("planet");
-      return;
-    }
-    worldOrigin = "reveal";
-    world();
-  };
-
-  one("#globalForm").onsubmit = (e) => {
-    e.preventDefault();
-    clearError();
-    const no = (el, t) => invalid(el, t, "#globalError"),
-      co = res.value;
-    if (!wealth && !co)
-      return no(res, "Select a residence for purchasing power adjustment.");
-    const count = adultCount();
-    if (!count)
-      return no(adults, "Enter a whole number of adults, at least one.");
-    const n = parseValue(allAmount.value);
-    if (n === null)
-      return no(
-        allAmount,
-        "Enter the shared total, including zero or a negative amount if applicable.",
-      );
-    if (!selected.co) {
-      setLocation(co === "US" ? US : co);
-      one("#where").textContent = co
-        ? countries[co][0]
-        : "No residence selected";
-      one("#coverageNote").textContent = co
-        ? "Your country is set for both tabs. Edit inputs to see the available comparisons."
-        : "Choose a country for a national comparison.";
-    }
-    const residence = wid[co || "US"],
-      base = residence[metricName()],
-      per = n / count,
-      rate =
-        selected.code === residence.currency
-          ? 1
-          : base.fx / sourceFX(selected.code),
-      local = Number.isFinite(rate) && rate > 0 ? per * rate : null;
-    const wr = [];
-    if (co && local !== null && base.country)
-      wr.push({ k: "n", b: bracket(local, base.country), id: co });
-    if (local !== null && base.world)
-      wr.push({ k: "w", b: bracket(local, base.world) });
-    adultShare = wr.length ? { u: wealth ? "w" : "a", rows: wr } : null;
-    one("#worldShare").hidden = !adultShare;
-    publishWorld({ co, n, count, per, local, wr, base, rate });
-  };
   one("#scopeList").innerHTML =
     "<p><b>Countries and currencies</b><br>" +
     Object.values(countries)
